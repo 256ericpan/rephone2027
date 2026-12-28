@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rePhone 2027 · redefine the next phone, for every species, to every where.</title>
+<meta name="description" content="rePhone 2027：一台 Agent 中转站 ＋ 隐私保险箱 ＋ 现场感官终端。第一波面向开发者社区：开源、Omarchy、可替换的背包、Agent Native。填一张 3 分钟的 Early Access 实验卡。">
+<meta property="og:title" content="rePhone 2027 · 第一波 · 开发者社区">
+<meta property="og:description" content="先改一条规则，再决定要不要申请。开源 / Omarchy / 可替换的背包 / Agent Native。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/body-2027.jpg">
+<meta name="theme-color" content="#01343A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2301343A'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23B9D936'%3ErP%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --teal:#01343A; --teal-2:#0B4A50; --lime:#B9D936; --lime-soft:#EAF3D7; --lime-line:#C9D8A8;
+    --bg:#F5F7F1; --card:#FFFFFF; --ink:#16282A; --muted:#5C6B66; --line:#D7E0CC;
+    --src:#247342; --omarchy:#6B4A9C; --pack:#A14C23; --agent:#0E7490;
+    --call:#B4553A; --digest:#B08A2E; --log:#5E7A2E; --unknown:#5C6B66;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.08em}
+  img{display:block;max-inline-size:100%;block-size:auto}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .container{inline-size:min(1180px,100% - 2.5rem);margin-inline:auto}
+  .skip{position:absolute;inset-block-start:-100px;inset-inline-start:1rem;background:var(--teal);color:#fff;padding:10px 14px;border-radius:8px;z-index:99}
+  .skip:focus{inset-block-start:1rem}
+  .mono{font-family:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",monospace}
+
+  /* status ribbon */
+  .status{background:var(--teal);color:#fff;font-size:11.5px;letter-spacing:.02em}
+  .status .container{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:8px}
+  .status .dot{inline-size:7px;block-size:7px;border-radius:50%;background:var(--lime);flex:none}
+  .status b{color:var(--lime)}
+  .status .right{margin-inline-start:auto;color:rgba(255,255,255,.72)}
+
+  /* header */
+  .site-header{position:sticky;inset-block-start:0;z-index:40;background:rgba(245,247,241,.92);backdrop-filter:blur(14px);border-block-end:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:1rem;padding-block:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;color:var(--teal);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+  .brand .mark{inline-size:28px;block-size:28px;border-radius:8px;background:var(--teal);display:grid;place-items:center;color:var(--lime);font-size:12px;font-weight:800;flex:none}
+  .nav-links{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;list-style:none;margin:0;padding:0;font-size:13px}
+  .nav-links a{text-decoration:none;color:var(--muted);padding-block:4px}
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--teal);text-decoration:underline}
+  .nav-actions{margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-block-size:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--teal);text-decoration:none;font-size:13px;font-weight:700;cursor:pointer}
+  .btn:hover,.btn:focus-visible{border-color:var(--teal);transform:translateY(-1px)}
+  .btn.primary{background:var(--lime);border-color:#8FA63A;color:var(--teal)}
+  .btn.dark{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.ghost{background:transparent}
+  .btn.small{min-block-size:34px;padding:4px 12px;font-size:12px}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* hero */
+  .hero{padding-block:clamp(2.2rem,5vw,4rem) 3rem;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--teal);background:var(--lime-soft);border:1px solid rgba(143,166,58,.45);padding:6px 12px;border-radius:999px;margin-block-end:1rem}
+  h1{font-size:clamp(2.1rem,1.45rem + 2.4vw,3.9rem);line-height:1.07;letter-spacing:-.03em;margin:0 0 .9rem;color:var(--teal);font-weight:850}
+  .hero .latin{font-size:clamp(.82rem,.75rem + .25vw,.98rem);letter-spacing:.02em;color:var(--teal-2);font-weight:600;margin:0 0 1rem;font-family:"JetBrains Mono",Consolas,monospace}
+  .lede{font-size:clamp(1rem,.95rem + .25vw,1.14rem);color:var(--muted);max-inline-size:54ch;margin:0 0 .6rem}
+  .hero-note{font-size:12.5px;color:var(--muted);margin:0 0 1.2rem;max-inline-size:54ch}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-block-end:1rem}
+  .fineprint{font-size:12px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-block-start:1.6rem}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .stat b{display:block;color:var(--teal);font-size:clamp(.92rem,.85rem + .3vw,1.1rem);letter-spacing:-.02em;line-height:1.25}
+  .stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;margin-block-start:2px}
+  .hero-media{position:relative}
+  .hero-media .frame{position:relative;border:1px solid var(--line);border-radius:22px;background:#fff;padding:10px;box-shadow:0 24px 70px rgba(1,52,58,.12)}
+  .hero-media img{border-radius:14px;inline-size:100%}
+  .hero-media .badge{position:absolute;inset-block-start:20px;inset-inline-start:20px;background:rgba(1,52,58,.86);color:#fff;font-size:10.5px;padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);letter-spacing:.04em}
+  .hero-media figcaption{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:11px;color:var(--muted);padding-block-start:8px}
+  .hero-media .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block-start:10px}
+  .hero-media .mini img{border:1px solid var(--line);border-radius:12px;inline-size:100%;cursor:zoom-in;background:#fff}
+  .hero-media .mini figcaption{grid-column:1/-1;padding:0}
+
+  /* sections */
+  .section{padding-block:clamp(2.8rem,5.5vw,4.6rem);border-block-start:1px solid var(--line)}
+  .section-head{max-inline-size:820px;margin-block-end:1.8rem}
+  .kicker{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--green,#5E7A2E);margin:0 0 .55rem;font-family:"JetBrains Mono",Consolas,monospace}
+  h2{font-size:clamp(1.55rem,1.2rem + 1.15vw,2.45rem);line-height:1.14;letter-spacing:-.03em;margin:0 0 .7rem;color:var(--teal)}
+  h3{font-size:1.05rem;margin:0;color:var(--teal);letter-spacing:-.015em}
+  .section p{color:var(--muted)}
+  .section .lead{font-size:14.5px;color:var(--muted);margin:0}
+
+  /* keyword cards */
+  .kw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .kw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;position:relative;overflow:hidden}
+  .kw::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;inset-inline-end:0;block-size:4px;background:var(--accent)}
+  .kw .top{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+  .kw .en{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);font-family:"JetBrains Mono",Consolas,monospace}
+  .kw h3{font-size:1.28rem;line-height:1.25}
+  .kw p{font-size:13.5px;color:var(--muted);margin:0}
+  .kchips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.15rem 0}
+  .kchips span{font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .kw .act{font-size:12.5px;color:var(--teal);font-weight:700;margin-block-start:auto;padding-block-start:.35rem}
+  .kw .truth{font-size:11.5px;color:var(--muted);border-block-start:1px dashed var(--line);padding-block-start:.5rem}
+  .kw .truth b{color:#7A6A2A;font-weight:700}
+
+  /* simulator */
+  .sim{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:1rem;align-items:stretch}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
+  .sim h3{font-size:1rem;margin-block-end:.55rem}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .seg button:hover{border-color:var(--teal)}
+  .field-note{font-size:12px;color:var(--muted);margin:.3rem 0 .75rem}
+  .sim-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-block:.45rem;border-block-start:1px dashed var(--line)}
+  .sim-row:first-of-type{border-block-start:0}
+  .sim-row .label{font-size:12.5px;color:var(--teal);font-weight:700}
+  .sim-row .hint{font-size:11px;color:var(--muted)}
+  .toggle{display:flex;align-items:center;gap:.5rem;font-size:12.5px;color:var(--teal);font-weight:700;cursor:pointer}
+  .toggle input{inline-size:18px;block-size:18px;accent-color:var(--teal)}
+  .result{border-radius:16px;border:1px solid var(--line);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;background:#fff;transition:background .2s}
+  .result .code{font-family:"JetBrains Mono",Consolas,monospace;font-size:clamp(2rem,1.4rem+2vw,2.9rem);font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--c,var(--teal))}
+  .result .zh{font-size:14px;font-weight:700;color:var(--teal)}
+  .result .desc{font-size:12.5px;color:var(--muted)}
+  .result .trace{font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",Consolas,monospace;background:var(--bg);border-radius:8px;padding:6px 9px;margin-block-start:auto}
+  .result[data-code="CALL"]{--c:var(--call);background:linear-gradient(180deg,#fff 40%,#FBEDE8)}
+  .result[data-code="DIGEST"]{--c:var(--digest);background:linear-gradient(180deg,#fff 40%,#FAF3DF)}
+  .result[data-code="LOG"]{--c:var(--log);background:linear-gradient(180deg,#fff 40%,#F0F5E2)}
+  .result[data-code="UNKNOWN"]{--c:var(--unknown);background:linear-gradient(180deg,#fff 40%,#EEF1F0)}
+  .sim-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:.9rem;align-items:center}
+  .footnote{font-size:11.5px;color:var(--muted);margin-block-start:.9rem}
+
+  /* journey */
+  .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.05rem;display:flex;flex-direction:column;gap:.35rem;min-block-size:100%}
+  .stage .idrow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .stage .sid{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;font-weight:800;color:var(--lime);background:var(--teal);border-radius:6px;padding:1px 7px}
+  .stage .date{font-size:11px;color:var(--muted);font-family:"JetBrains Mono",Consolas,monospace}
+  .stage h3{font-size:1.02rem;margin-block-start:.15rem}
+  .stage p{font-size:12.5px;color:var(--muted);margin:0}
+  .stage .take{font-size:11.5px;color:var(--teal);font-weight:700;margin-block-start:auto;padding-block-start:.45rem}
+  .journey-note{font-size:12px;color:var(--muted);margin-block-start:.9rem}
+
+  /* tables (specs / roadmap) */
+  .tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+  table.spec{width:100%;border-collapse:collapse;font-size:13px;min-inline-size:640px}
+  table.spec th,table.spec td{padding:9px 12px;text-align:left;border-block-end:1px solid var(--line);vertical-align:top}
+  table.spec th{background:var(--bg);font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:800;text-transform:uppercase;white-space:nowrap}
+  table.spec tr:last-child td{border-block-end:0}
+  table.spec td:first-child{font-weight:700;color:var(--teal);white-space:nowrap}
+  table.spec td:last-child{color:var(--muted);font-size:12px}
+  .badge2{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+  .badge2.ok{background:var(--lime-soft);color:var(--teal)}
+  .badge2.wip{background:#FBEADF;color:#A14C23}
+  .badge2.plan{background:#E0F2F6;color:#0E7490}
+  .badge2.tbd{background:#EEF1F0;color:var(--muted)}
+  .tblnote{font-size:11.5px;color:var(--muted);margin-block-start:.6rem}
+
+  /* community showcase */
+  .show-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem;align-items:start}
+  .build-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem}
+  .build-card .btag{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--green,#5E7A2E);text-transform:uppercase}
+  .build-card h3{font-size:1.15rem}
+  .build-card p{font-size:12.8px;color:var(--muted);margin:0}
+  .build-card .meta{font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",Consolas,monospace}
+  .build-card .demo{display:flex;flex-wrap:wrap;gap:.4rem;margin-block-start:.3rem}
+  .build-card .demo span{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--teal)}
+  .steps3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+  .steps3 li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--muted)}
+  .steps3 b{color:var(--teal)}
+
+  /* faq */
+  .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.2rem;align-items:start}
+  details.faq2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 1rem;margin-block-end:.5rem}
+  details.faq2 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-weight:700;color:var(--teal);font-size:13.5px;padding-block:.78rem}
+  details.faq2 summary::-webkit-details-marker{display:none}
+  details.faq2 summary::after{content:"+";color:var(--green,#5E7A2E);font-size:20px;line-height:1}
+  details.faq2[open] summary::after{content:"–"}
+  details.faq2 .faq-body{padding-block:0 .85rem;font-size:12.8px;color:var(--muted)}
+  details.faq2 .faq-body p{margin:0 0 .4rem}
+
+  /* application */
+  .app-shell{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:1.2rem;align-items:start}
+  .app-aside{background:var(--teal);color:#fff;border-radius:20px;padding:1.35rem;display:flex;flex-direction:column;gap:.85rem}
+  .app-aside h3{color:#fff;font-size:1.05rem}
+  .app-aside p{color:rgba(255,255,255,.76);font-size:12.5px}
+  .app-aside ol{margin:0;padding-inline-start:1.1rem;font-size:12.5px;color:rgba(255,255,255,.82);display:flex;flex-direction:column;gap:.3rem}
+  .app-aside .kv{font-size:11.5px;color:rgba(255,255,255,.6);border-block-start:1px solid rgba(255,255,255,.15);padding-block-start:.7rem;margin-block-start:.2rem}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.25rem}
+  .stepper{display:flex;gap:6px;flex-wrap:wrap;margin-block-end:.9rem;list-style:none;padding:0}
+  .stepper li{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:#fff}
+  .stepper li[aria-current="step"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .stepper li.done{background:var(--lime-soft);border-color:var(--lime-line);color:var(--teal)}
+  .step-panel h3{font-size:1.1rem;margin-block-end:.25rem}
+  .step-panel .sub{font-size:12.5px;color:var(--muted);margin:0 0 .8rem}
+  fieldset{border:0;margin:0;padding:0;min-inline-size:0}
+  legend{font-size:12.5px;font-weight:700;color:var(--teal);padding:0;margin-block-end:.35rem}
+  .field{margin-block-end:.8rem}
+  .field label.flabel,.field .flabel{display:block;font-size:12.5px;font-weight:700;color:var(--teal);margin-block-end:.25rem}
+  .field .hint{display:block;font-size:11px;color:var(--muted);margin-block-start:.2rem}
+  input[type=text],input[type=email],select,textarea{inline-size:100%;border:1px solid #C9D3C2;border-radius:10px;padding:9px 11px;background:#fff;font-size:14px;min-block-size:42px}
+  textarea{min-block-size:74px;resize:vertical}
+  input[type=text]:focus-visible,input[type=email]:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-color:var(--teal)}
+  :is(input,textarea,select):user-invalid{border-color:var(--call)}
+  .radio-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .radio-card{position:relative;display:block;border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;background:#fff;font-size:13px}
+  .radio-card input{position:absolute;opacity:0;pointer-events:none}
+  .radio-card b{display:block;color:var(--teal);font-size:13px}
+  .radio-card span{font-size:11px;color:var(--muted)}
+  .radio-card:has(input:checked){border-color:var(--teal);background:var(--lime-soft);box-shadow:inset 0 0 0 1px var(--teal)}
+  .radio-card:has(input:focus-visible){outline:2px solid var(--lime);outline-offset:2px}
+  .checkline{display:flex;gap:.5rem;align-items:flex-start;font-size:12.5px;color:var(--teal);padding-block:3px}
+  .checkline input{inline-size:17px;block-size:17px;accent-color:var(--teal);margin-block-start:2px;flex:none}
+  .form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block-start:.9rem}
+  .form-actions .spacer{margin-inline-start:auto}
+  .step-error{font-size:12.5px;color:var(--call);font-weight:700;min-block-size:1.4em;margin-block-start:.5rem}
+  .form-note{font-size:11.5px;color:var(--muted);margin-block-start:.75rem;border-block-start:1px dashed var(--line);padding-block-start:.65rem}
+  .success{display:flex;flex-direction:column;gap:.7rem}
+  .success .id{font-family:"JetBrains Mono",Consolas,monospace;font-size:clamp(1.5rem,1.2rem+1vw,2.1rem);font-weight:800;color:var(--teal);letter-spacing:-.02em}
+  .success .ring{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--teal);background:var(--lime-soft);border:1px solid var(--lime-line);border-radius:12px;padding:9px 12px}
+  .success .ring b{font-family:"JetBrains Mono",Consolas,monospace;font-size:16px}
+  .success pre{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-block-size:260px;white-space:pre-wrap;word-break:break-word;color:var(--teal)}
+  .success ul{margin:.1rem 0 0;padding-inline-start:1.1rem;font-size:12.5px;color:var(--muted)}
+  .success li+li{margin-block-start:3px}
+
+  /* truth & links */
+  .truth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+  .truth-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+  .truth-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+  .truth-list b{color:var(--teal)}
+  .gh-card{background:var(--teal);color:#fff;border-radius:18px;padding:1.25rem;display:flex;flex-direction:column;gap:.6rem}
+  .gh-card h3{color:#fff;font-size:1.1rem}
+  .gh-card p{color:rgba(255,255,255,.78);font-size:12.5px;margin:0}
+  .gh-card .repo{font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;color:var(--lime);word-break:break-all}
+  .gh-card .btn{background:var(--lime);border-color:var(--lime);color:var(--teal);align-self:flex-start}
+
+  footer{padding-block:2rem 3rem;border-block-start:1px solid var(--line);margin-block-start:2rem}
+  .footer-grid{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+  .footer-grid p{font-size:11.5px;color:var(--muted);max-inline-size:64ch;margin:0}
+  .footer-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+  .footer-links a{text-decoration:none;color:var(--teal)}
+
+  .lightbox{position:fixed;inset:0;background:rgba(1,30,33,.86);display:none;align-items:center;justify-content:center;padding:2rem;z-index:100;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-inline-size:94vw;max-block-size:90vh;border-radius:12px;background:#fff}
+
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr}
+    .hero-media{order:-1}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kw-grid{grid-template-columns:1fr}
+    .sim{grid-template-columns:1fr}
+    .journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .app-shell{grid-template-columns:1fr}
+    .truth-grid{grid-template-columns:1fr}
+    .show-grid{grid-template-columns:1fr}
+    .faq-grid{grid-template-columns:1fr}
+    .nav-links{order:3;flex-basis:100%;gap:.6rem}
+  }
+  @media (max-width:620px){
+    .journey{grid-template-columns:1fr}
+    .radio-cards{grid-template-columns:1fr}
+    .hero-media .mini{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .nav-actions .btn{padding:8px 10px;font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .btn:hover,.btn:focus-visible{transform:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="status">
+  <div class="container">
+    <span class="dot" aria-hidden="true"></span>
+    <span><b>第一波 · 开发者社区</b> · 概念稿 · 产品能力待实测</span>
+    <span class="right">申请开放 2027-01-01 → 01-31 23:59（北京时间）· 不收费 · 不保证名额</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="rePhone 2027 顶部">
+        <span class="mark" aria-hidden="true">rP</span>
+        <span>rePhone 2027</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#keywords">四个关键词</a></li>
+        <li><a href="#simulator">试一条规则</a></li>
+        <li><a href="#journey">申请 → 发货</a></li>
+        <li><a href="#specs">规格</a></li>
+        <li><a href="#roadmap">路线图</a></li>
+        <li><a href="#community">社区作品</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#application">实验卡</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn small ghost" href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn small primary" href="#application">填写实验卡</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="container hero" id="top" aria-labelledby="hero-title">
+    <div>
+      <div class="eyebrow">REDEFINE THE NEXT PHONE · FOR EVERY SPECIES · TO EVERY WHERE</div>
+      <h1 id="hero-title">重新定义手机，<br>为每一个物种，到每一个地方。</h1>
+      <p class="latin">redefine the next phone, for every species, to every where.</p>
+      <p class="lede">一台 <b>Agent 中转站 ＋ 隐私保险箱 ＋ 现场感官终端</b>。拿起就是对话，接屏就是工作站，拔网就是保险箱，插上 LoRa 就是网络中枢。</p>
+      <p class="hero-note">第一波面向开发者社区：先看四件事——<b>开源</b>、<b>Omarchy</b>、<b>可替换的背包</b>、<b>Agent Native</b>。先改一条规则，再决定要不要申请。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#application">填写实验卡 · Join early access</a>
+        <a class="btn" href="#simulator">先试一条规则 ↓</a>
+      </div>
+      <p class="fineprint">入选后付费购买 Early Access 样机（价格待定）；申请阶段不收款。2027 Q1 按样机就绪情况发货。</p>
+      <div class="stats" aria-label="关键参数">
+        <div class="stat"><b>135 × 80 × 16.5</b><span>mm · 2027 ID 参考（概念稿）</span></div>
+        <div class="stat"><b>RK3576</b><span>8 核 · 6 TOPS NPU · 8nm</span></div>
+        <div class="stat"><b>10 × 5 键</b><span>＋方向键 · Omarchy 键位</span></div>
+        <div class="stat"><b>2 × M.2</b><span>可拆 L 形盖 · 可替换背包</span></div>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <div class="frame">
+        <span class="badge">CONCEPT · 2027 ID 参考</span>
+        <img src="assets/body-2027.jpg" width="1708" height="958" alt="rePhone 2027 概念参考：透明磨砂壳、荧光黄绿按键、上屏下全键盘；背面可拆扩展模块与双摄">
+      </div>
+      <div class="mini">
+        <img src="assets/hand-2027.jpg" width="2047" height="1151" alt="rePhone 2027 单手握持概念参考" loading="lazy" data-zoom>
+      </div>
+      <figcaption><span>2027 ID 参考 · 概念稿</span><span>尺寸以新版工程与实测为准</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="keywords" aria-labelledby="kw-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">01 · WHY THESE FOUR</p>
+        <h2 id="kw-title">第一波，先把四件事讲清楚。</h2>
+        <p class="lead">不先讲“跨物种”。先给开发者能核对的东西：文件、键位、槽位、规则。</p>
+      </div>
+      <div class="kw-grid">
+        <article class="kw" style="--accent:var(--src)">
+          <div class="top"><span class="en">OPEN SOURCE</span></div>
+          <h3>不是口号，是四个能打开的文件夹。</h3>
+          <div class="kchips"><span>规则与任务</span><span>设备适配</span><span>系统与应用</span><span>外壳与扩展</span></div>
+          <p>按四层开放：规则与任务 → 设备适配 → 系统与应用 → 外壳与扩展。第一层「规则与任务」的离线模拟器 <span class="mono">call-me-when</span>、3 份 recipe、FORMAT 用例与 TASKS 01–08 正在整理，将随仓库分批开放，许可逐项确认。</p>
+          <p class="act">现在先做：关注仓库更新；想先看到哪份文件，来 Issues 说一声。<a href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">GitHub ↗</a></p>
+          <p class="truth"><b>现在能说的：</b>没有硬件也能完成第一次贡献（网页规则模拟器）。<b>不能说：</b>“已开源”——文件、许可与开放范围还在逐项确认。</p>
+        </article>
+        <article class="kw" style="--accent:var(--omarchy)">
+          <div class="top"><span class="en">OMARCHY</span></div>
+          <h3>给 Omarchy 用户的随身终端键位。</h3>
+          <div class="kchips"><span>Super / Ctrl / Alt / Shift</span><span>方向键 ＋ Fn 层</span><span>btop · Tokyo Night</span></div>
+          <p>10 列 × 5 行全键盘，荧光黄绿大键点缀；屏幕里的 Activity Monitor 就是 <span class="mono">btop</span>（Tokyo Night）。</p>
+          <p class="act">现在先做：在实验卡里投出「最想留下 / 最想改」的一颗键。<a href="#application">去投票 ↓</a></p>
+          <p class="truth"><b>现在能说的：</b>键位是设计方向。<b>不能说：</b>键位已定稿 / 官方支持 Omarchy 发行版；btop 截图为演示环境，不是样机性能证据。</p>
+        </article>
+        <article class="kw" style="--accent:var(--pack)">
+          <div class="top"><span class="en">SWAPPABLE BACKPACK</span></div>
+          <h3>一块 L 形盖，盖下两个 M.2 位。</h3>
+          <div class="kchips"><span>Vision 月蛾访灯</span><span>Audio 屋顶蜂箱</span><span>Radio 野雪教练</span><span>DIY 维修台</span><span>Compute 本地推理</span></div>
+          <p>可拆 L 形盖同时覆盖背面与顶部，两个 M.2 位。两槽怎么分由你定：选方向、写两槽占用、报净空与天线。</p>
+          <p class="act">现在先做：在实验卡里给出你的「两槽配置」。<a href="#application">去填配置 ↓</a></p>
+          <p class="truth"><b>现在能说的：</b>候选方向与结构位置。<b>不能说：</b>可互换 / 已认证——无针脚表、无兼容列表；模组外凸与天线另计。</p>
+        </article>
+        <article class="kw" style="--accent:var(--agent)">
+          <div class="top"><span class="en">AGENT NATIVE</span></div>
+          <h3>键盘派活，规则决定它何时找你。</h3>
+          <div class="kchips"><span>CALL</span><span>DIGEST</span><span>LOG</span><span>UNKNOWN</span></div>
+          <p>给 Agent 一台自己的手机：你带手机走，它留在现场。什么时候该打断你，由你写规则决定；记录缺失时返回 UNKNOWN——不把缺失当零。</p>
+          <p class="act">现在先做：改一条规则，看结果。<a href="#simulator">试一条规则 ↓</a></p>
+          <p class="truth"><b>现在能说的：</b>离线规则模拟。<b>不能说：</b>真实来电 / 真机常驻——模拟不充真机，页面上传不了通话。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="simulator" aria-labelledby="sim-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">02 · TRY A RULE</p>
+        <h2 id="sim-title">先改一条规则。</h2>
+        <p class="lead">这是 <span class="mono">call-me-when</span> 的网页版：选一个场景，改阈值 / 勿扰 / 记录缺失，看你的 Agent 会怎么做。</p>
+      </div>
+      <div class="sim">
+        <div class="panel">
+          <h3>场景</h3>
+          <div class="seg" role="group" aria-label="选择场景" id="scenario-seg">
+            <button type="button" data-scenario="tests" aria-pressed="false">开发板测试</button>
+            <button type="button" data-scenario="rebot" aria-pressed="true">机械臂分拣</button>
+            <button type="button" data-scenario="field" aria-pressed="false">晨间观察</button>
+          </div>
+          <p class="field-note" id="scenario-desc">三颗螺钉，还有一件没放进料盘。</p>
+
+          <div class="sim-row">
+            <div><span class="label" id="count-label">未入盘件数</span><br><span class="hint">0–3，三项合成观察里出问题的数量</span></div>
+            <div class="seg" role="group" aria-label="数量" id="count-seg">
+              <button type="button" data-count="0" aria-pressed="false">0</button>
+              <button type="button" data-count="1" aria-pressed="true">1</button>
+              <button type="button" data-count="2" aria-pressed="false">2</button>
+              <button type="button" data-count="3" aria-pressed="false">3</button>
+            </div>
+          </div>
+          <div class="sim-row">
+            <div><span class="label">阈值 threshold</span><br><span class="hint">达到这个数量就提醒</span></div>
+            <div class="seg" role="group" aria-label="阈值" id="threshold-seg">
+              <button type="button" data-threshold="1" aria-pressed="false">1</button>
+              <button type="button" data-threshold="2" aria-pressed="true">2</button>
+              <button type="button" data-threshold="3" aria-pressed="false">3</button>
+            </div>
+          </div>
+          <div class="sim-row">
+            <label class="toggle"><input type="checkbox" id="quiet"> 勿扰（quiet）</label>
+            <label class="toggle"><input type="checkbox" id="missing"> 记录缺失（missing）</label>
+          </div>
+        </div>
+        <div class="result" id="result" data-code="LOG" role="status" aria-live="polite">
+          <span class="code" id="res-code">LOG</span>
+          <span class="zh" id="res-zh">只记日志</span>
+          <span class="desc" id="res-desc">没有达到阈值 —— 不打扰，先记下来。</span>
+          <span class="trace" id="res-trace">missing=false → count(1) &lt; threshold(2) → LOG</span>
+        </div>
+      </div>
+      <div class="sim-actions">
+        <button class="btn primary" type="button" id="carry-rule">把这条规则带进实验卡 ↓</button>
+        <span class="fineprint">离线模拟：不发起真实通话、不上传数据、不控制机械臂。</span>
+      </div>
+      <p class="footnote">判断顺序（与 <span class="mono">call-me-when</span> 规则一致）：① missing → <b>UNKNOWN</b>；② count &lt; threshold → <b>LOG</b>；③ quiet → <b>DIGEST</b>；④ 否则 → <b>CALL</b>。</p>
+    </div>
+  </section>
+
+  <section class="section" id="journey" aria-labelledby="journey-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">03 · FROM APPLICATION TO SHIPPING</p>
+        <h2 id="journey-title">从申请到发货：六个阶段。</h2>
+        <p class="lead">申请不是填表，是跑一次 3 分钟实验；等待不是空等，是共创；发货不是结束，是第一份可复现实验的开始。</p>
+      </div>
+      <div class="journey">
+        <article class="stage">
+          <div class="idrow"><span class="sid">S1</span><span class="date">1/1 – 1/31</span></div>
+          <h3>发现 · 申请</h3>
+          <p>试规则 → 实验卡 → 四主题投票 → 每周三 30 分钟答疑。1/31 23:59 截止。</p>
+          <span class="take">带走 ▸ 规则结果卡 ＋ 申请编号</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S2</span><span class="date">1/25 – 2/10</span></div>
+          <h3>评审 · 确认</h3>
+          <p>双人独立评分（痛点 30 / 必须上硬件 25 / 7 天实验 25 / 复测材料 20）· 面谈 · 入选 / 候补 / 未入选通知。</p>
+          <span class="take">带走 ▸ 入选 / 候补通知</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S3</span><span class="date">2 月 – T−7</span></div>
+          <h3>等待 · 共创 <span class="mono" style="font-size:11px;color:var(--muted)">Build While Waiting</span></h3>
+          <p>5 张任务卡：复测 / 键位卡 / 背包提案卡 / 我的「什么时候找我」/ 认领一题。双周进度信，不承诺发货日。</p>
+          <span class="take">带走 ▸ 等待期任务卡</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S4</span><span class="date">T−7</span></div>
+          <h3>发货前确认</h3>
+          <p>确认收件信息、背包选项、键位与语言；随箱一张开箱任务卡：第一行键入「05:17，两声短鸣」、第一条规则。</p>
+          <span class="take">带走 ▸ 开箱任务卡</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S5</span><span class="date">T → D21</span></div>
+          <h3>收货 · 第一周实验</h3>
+          <p>D2 首启回访 → D7 第一份可复现实验 → D21 失败过程作品。失败也可署名。</p>
+          <span class="take">带走 ▸ 第一份可复现记录</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S6</span><span class="date">D21 – D90</span></div>
+          <h3>回流 · 放大</h3>
+          <p>作品墙 · 48 小时换手 · 键位卡 / 背包提案 / 规则卡变成下一版依据。</p>
+          <span class="take">带走 ▸ 作品卡署名 · 下一批</span>
+        </article>
+      </div>
+      <p class="journey-note">T ＝ 发货周（2027 Q1，按样机就绪情况）；D ＝ 收货日。所有时间以官方确认为准。</p>
+    </div>
+  </section>
+
+  <section class="section" id="specs" aria-labelledby="specs-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">04 · SPECIFICATIONS</p>
+        <h2 id="specs-title">规格（概念稿 · 设计目标）。</h2>
+        <p class="lead">参数口径来自 PRD 与 2027 最新 ID 参考；标「待定 / 选型中」的项以实测与确认为准。</p>
+      </div>
+      <div class="tablewrap">
+        <table class="spec">
+          <thead><tr><th>参数</th><th>值</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>机身尺寸</td><td>135 × 80 × 16.5 mm</td><td>2027 ID 参考 · 概念稿</td></tr>
+            <tr><td>主控 SoC</td><td>RK3576 · 8nm · 4×A72 + 4×A53 · Mali-G52</td><td>PRD</td></tr>
+            <tr><td>NPU</td><td>6 TOPS（INT8 · 面向感知；不是 transformer 加速器）</td><td>设计目标</td></tr>
+            <tr><td>系统</td><td>Linux + DSH Runtime（Node.js + Cordis）</td><td>PRD</td></tr>
+            <tr><td>键盘</td><td>10 列 × 5 行 + 方向键 · Omarchy 键位 + Fn 层</td><td>设计方向 · 未定稿</td></tr>
+            <tr><td>屏幕</td><td>约 4.0″ 触控 · 主选 1080×1240 AMOLED（on-cell）</td><td>选型中</td></tr>
+            <tr><td>无线</td><td>Wi-Fi 6 + BT 5.2 · NFC</td><td>PRD</td></tr>
+            <tr><td>扩展</td><td>1× mPCIe（30×51）+ 2× M.2 full-size · 可拆 L 形盖</td><td>结构位置 · 待复核</td></tr>
+            <tr><td>摄像头</td><td>被动双目 · 2× 800 万像素（候选 IMX219 / IMX415）· 无 ToF</td><td>12-16 方案</td></tr>
+            <tr><td>音频</td><td>4 麦阵列（背面正方形 · 40–60mm 间距）· XMOS3800 方案</td><td>方案中</td></tr>
+            <tr><td>电池</td><td>目标 ≥5000mAh；当前结构方案 3500mAh</td><td>待定</td></tr>
+            <tr><td>散热</td><td>无风扇被动 · 握持区 ≤45℃ 目标 · 25℃ 环境不降频</td><td>待实测</td></tr>
+            <tr><td>接口</td><td>USB-C ×2（顶部全功能 + 侧边充电/低速）· HDMI · 3× SMA 天线位（选配）</td><td>PRD</td></tr>
+            <tr><td>状态</td><td>概念稿 · 开发中；所有指标为设计目标，尚待实测</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tblnote">概念参考图：<span class="mono">assets/body-2027.jpg</span> · <span class="mono">assets/hand-2027.jpg</span>（2027 最新 ID 参考，非量产图）。</p>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">05 · ROADMAP &amp; STATUS</p>
+        <h2 id="roadmap-title">路线图与状态。</h2>
+        <p class="lead">像 reBot Arm 的路线图一样，把「已经能拿到什么」和「还只是计划」分开写。</p>
+      </div>
+      <div class="tablewrap">
+        <table class="spec">
+          <thead><tr><th>阶段</th><th>状态</th><th>证据 / 下一步</th></tr></thead>
+          <tbody>
+            <tr><td>规则预览 <span class="mono">call-me-when</span></td><td><span class="badge2 ok">✅ 可试</span></td><td>本页「试一条规则」：CALL / DIGEST / LOG / UNKNOWN，六组用例</td></tr>
+            <tr><td>工业设计评审（ID / 键位 / 背包）</td><td><span class="badge2 wip">🔄 进行中</span></td><td>2027 ID 参考 135×80×16.5；两个 M.2 位；5 个候选背包方向；键位未定稿</td></tr>
+            <tr><td>公告 · Early Access 开放</td><td><span class="badge2 plan">📅 2027-01-01</span></td><td>确认报名页与条款后发出</td></tr>
+            <tr><td>申请截止</td><td><span class="badge2 plan">📅 2027-01-31 23:59</span></td><td>UTC+8；2 月 1 日 00:00 停收</td></tr>
+            <tr><td>Early Access 发货</td><td><span class="badge2 plan">🎯 目标 2027 Q1</span></td><td>视入选与样机就绪情况</td></tr>
+            <tr><td>工程发布（硬件源文件 / 固件 / SDK / BOM）</td><td><span class="badge2 tbd">⏳ 待定</span></td><td>许可逐项确认后分批开放</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tblnote">状态含义：✅ 现在就能拿到 / 🔄 正在做 / 📅 已排期但未发生 / ⏳ 尚未确定。</p>
+    </div>
+  </section>
+
+  <section class="section" id="community" aria-labelledby="community-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">06 · COMMUNITY SHOWCASE</p>
+        <h2 id="community-title">社区作品墙。</h2>
+        <p class="lead">像 reBot Arm 的作品墙一样：每张卡写清作者、复测者、版本、输入、预期 / 实际与失败反例。现在只有团队示例——第一个独立作品，可以是你。</p>
+      </div>
+      <div class="show-grid">
+        <article class="build-card">
+          <span class="btag">BUILD 00 · TEAM EXAMPLE · SIMULATION</span>
+          <h3>When should Johnny call?</h3>
+          <p class="meta">团队示例 · 合成数据 · 无硬件连接</p>
+          <p>三次抓取中有一次未入盘。阈值为 2 时只记日志；降到 1 时变成「模拟来电」；勾选勿扰 → 稍后摘要；记录缺失 → UNKNOWN。把阈值改一个数、把 JSON 交给另一个人复测，就是一次完整的贡献。</p>
+          <div class="demo"><span>rebot.json</span><span>threshold 2 → 1</span><span>quiet</span><span>missing</span></div>
+          <p class="meta">状态：模拟复现 · 尚无独立外部复测</p>
+        </article>
+        <div>
+          <ol class="steps3">
+            <li><b>① 跑一遍</b> — 在本页「试一条规则」选「机械臂分拣」，把阈值从 2 改成 1，看结果从 LOG 变成 CALL。</li>
+            <li><b>② 找个人复测</b> — 不许口头提示，让没看过演示的人按说明做一遍，记下第一个卡点。</li>
+            <li><b>③ 交一张作品卡</b> — 作者与复测者 / 版本 / 输入 / 预期与实际 / 失败反例 / 许可范围。到 GitHub Issues 交卡；失败也可署名。</li>
+          </ol>
+          <p class="tblnote">作品墙规则：模拟与真机分列；独立复现 ≠ 作者自测；同一作品换标题只计一次。<a href="https://github.com/256ericpan/rephone2027/issues" target="_blank" rel="noopener">去 Issues ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">07 · FAQ</p>
+        <h2 id="faq-title">常见问题。</h2>
+        <p class="lead">还不知道答案的部分，我们写“待定”。</p>
+      </div>
+      <div class="faq-grid">
+        <p class="tblnote" style="margin:0">更多问题？来 <a href="https://github.com/256ericpan/rephone2027/issues" target="_blank" rel="noopener">GitHub Issues</a> 开一个。我们会在工作日 24 小时内首次回应（目标）。</p>
+        <div>
+          <details class="faq2" open>
+            <summary>rePhone 是手机吗？</summary>
+            <div class="faq-body"><p>不是传统手机。它是一台给 Agent 用的口袋 Linux 终端——我们叫它“重新定义手机”：默认 Wi-Fi 6 + BT 5.2，需要蜂窝或 LoRa 时用背包加卡。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>现在能买吗？什么时候发货？</summary>
+            <div class="faq-body"><p>还不能买。Early Access 申请 2027-01-01 开放、01-31 23:59（UTC+8）截止；入选后付费购买样机（价格待定），正式版推出后另赠一台正式机。目标 2027 Q1 按样机就绪情况发货。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>开源到什么程度？哪些文件现在能拿到？</summary>
+            <div class="faq-body"><p>按四层开放：规则与任务 → 设备适配 → 系统与应用 → 外壳与扩展。当前已公开的是本页的规则模拟器；仓库资料（示例、TASKS、模板、许可）正在逐项确认，分批开放。没给到的文件，我们不说“已开源”。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>什么是 Omarchy？为什么强调键位？</summary>
+            <div class="faq-body"><p>Omarchy 是面向开发者的 Arch Linux + Hyprland 桌面发行版。rePhone 用它的键位习惯——Super / Ctrl / Alt / Shift + 方向键 + Fn 层——和终端气质（btop / Tokyo Night）。键位仍是设计方向，未定稿。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>「可替换的背包」到底是什么？</summary>
+            <div class="faq-body"><p>背面到顶部的一块 L 形可拆盖，盖下两个 M.2 位。候选方向：Vision 月蛾访灯 / Audio 屋顶蜂箱 / Radio 野雪教练 / DIY 维修台 / Compute 本地推理。目前没有针脚表、认证或兼容列表，槽名 ≠ 可互换。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>Agent Native 是什么？「模拟来电」真的会打给我吗？</summary>
+            <div class="faq-body"><p>Agent Native 是让 Agent 常驻在设备上，由你写的规则决定它何时找你：CALL 现在找 / DIGEST 稍后摘要 / LOG 只记日志 / UNKNOWN 记录缺失等补齐。本页与示例都是离线模拟——不发起真实通话、不上传数据、不控制机械臂。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>我没有任何硬件，能参与吗？</summary>
+            <div class="faq-body"><p>能。改规则、做复测、投键位票、提背包提案、修文档——都不需要硬件。第一次贡献可以在第一周内完成。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>「跨物种通信器」会翻译动物语言吗？</summary>
+            <div class="faq-body"><p>不会——至少现在不会，也不会这样宣传。它是长期愿景：先把鸟鸣、虫鸣等现场声音变成能回听、能核对的记录；跨物种交流是后续探索，不是翻译能力。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>Early Access 要钱吗？怎么选？</summary>
+            <div class="faq-body"><p>申请不收费，也不保证名额。双人独立评分：真实痛点与替代 30 / 必须上硬件 25 / 7 天可验证实验 25 / 复测材料 20，≥70 进入讨论。入选后付费购买样机；价格待批。</p></div>
+          </details>
+          <details class="faq2">
+            <summary>页面上的实验卡，数据提交到哪？</summary>
+            <div class="faq-body"><p>本页是静态演示：实验卡只保存在你的浏览器（localStorage），不会上传到服务器，也不会自动发邮件。正式报名入口接入后，我们会明确说明数据去向。</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="application" aria-labelledby="app-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">08 · EARLY ACCESS · 实验卡</p>
+        <h2 id="app-title">申请 ＝ 一次 3 分钟的「实验卡」。</h2>
+        <p class="lead">四个关键词各一问；必填只有「任务三问」＋邮箱＋同意。先做一点事，再决定要不要申请。</p>
+      </div>
+      <div class="app-shell">
+        <aside class="app-aside" aria-label="实验卡说明">
+          <h3>怎么填</h3>
+          <ol>
+            <li>选一个参与方向；</li>
+            <li>写一件想交给 Agent 留在现场的事；</li>
+            <li>顺手投一颗键、选一个背包方向、说你愿意先做哪件开源小事；</li>
+            <li>写一句「7 天内别人能照着复现的测试」；</li>
+            <li>留邮箱，同意联系，提交。</li>
+          </ol>
+          <p>不想填也能先玩：<a href="#simulator" style="color:var(--lime)">试试规则模拟器</a>。</p>
+          <div class="kv">
+            截止：2027-01-31 23:59（北京时间）<br>
+            申请阶段不收费 · 不保证名额<br>
+            入选后付费购买样机（价格待定）<br>
+            正式版推出后另赠一台正式机<br>
+            邮箱仅用于本次申请，按邮箱去重
+          </div>
+        </aside>
+        <div class="form-card">
+          <form id="exp-form" novalidate>
+            <ol class="stepper" id="stepper" aria-label="填写进度">
+              <li aria-current="step">1 方向</li>
+              <li>2 实验卡</li>
+              <li>3 三个小选择</li>
+              <li>4 7 天实验</li>
+              <li>5 完成</li>
+            </ol>
+
+            <section class="step-panel" data-step="0" aria-labelledby="step1-title">
+              <h3 id="step1-title">先选一个方向</h3>
+              <p class="sub">你打算以什么身份参与？选一个最主要的。</p>
+              <div class="radio-cards" role="radiogroup" aria-label="参与方向">
+                <label class="radio-card"><input type="radio" name="direction" value="现场观察"><b>现场观察</b><span>带一条能匿名分享的手记</span></label>
+                <label class="radio-card"><input type="radio" name="direction" value="软件开发"><b>软件开发</b><span>改一个输入条件并写下预期</span></label>
+                <label class="radio-card"><input type="radio" name="direction" value="硬件开发"><b>硬件开发</b><span>评估键位、握持或背包方案</span></label>
+                <label class="radio-card"><input type="radio" name="direction" value="试用原型"><b>试用原型</b><span>独立完成掌上与接屏任务</span></label>
+              </div>
+              <label class="checkline" style="margin-top:.5rem"><input type="checkbox" id="reviewer" name="reviewer"> 我也愿意当复测者（别人做完，我来照做一遍）</label>
+            </section>
+
+            <section class="step-panel" data-step="1" aria-labelledby="step2-title" hidden>
+              <h3 id="step2-title">实验卡 · Agent Native</h3>
+              <p class="sub">三问就够。用一句话回答，不用写作文。</p>
+              <div class="field">
+                <label class="flabel" for="q1">① 最近 30 天，你想让 Agent 替你留在现场的一件事是什么？</label>
+                <textarea id="q1" name="q1" required placeholder="例：让它在测试台等那组跑完，有一项失败就叫我。"></textarea>
+              </div>
+              <div class="field">
+                <label class="flabel" for="q2">② 现在怎么解决？为什么不够？</label>
+                <textarea id="q2" name="q2" required placeholder="例：现在靠远程桌面；一离开就得重新连。"></textarea>
+              </div>
+              <div class="field">
+                <label class="flabel" for="q-when">③ 你希望它什么时候找你？</label>
+                <select id="q-when" name="when" required>
+                  <option value="">请选择……</option>
+                  <option value="CALL">CALL · 现在找我（模拟来电）</option>
+                  <option value="DIGEST">DIGEST · 稍后摘要</option>
+                  <option value="LOG">LOG · 只记日志，别打扰</option>
+                  <option value="UNKNOWN">UNKNOWN · 记录缺失时，先等补齐</option>
+                </select>
+                <textarea id="q-msg" name="whenNote" style="margin-top:.45rem" placeholder="一句话补充：什么时刻该找我、什么时刻别打扰（可留空）"></textarea>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step="2" aria-labelledby="step3-title" hidden>
+              <h3 id="step3-title">三个小选择（都可跳过）</h3>
+              <p class="sub">Omarchy 键位、可替换的背包、开源——各投一票。</p>
+              <div class="field">
+                <label class="flabel" for="key-keep">Omarchy · 最想留下的一颗键</label>
+                <select id="key-keep" name="keyKeep">
+                  <option value="">请选择……</option>
+                  <option>ESC</option><option>TAB</option><option>CTRL</option><option>SHIFT</option><option>ENTER</option><option>SPACE</option><option>SUPER</option><option>方向键</option><option>Fn 层</option>
+                </select>
+                <input type="text" id="key-change" name="keyChange" style="margin-top:.45rem" placeholder="最想改的一颗键 / 想加回的一颗键（选填）">
+              </div>
+              <fieldset class="field">
+                <legend>可替换的背包 · 最想接的模组方向</legend>
+                <div class="radio-cards">
+                  <label class="radio-card"><input type="radio" name="module" value="Vision"><b>Vision · 月蛾访灯</b><span>一对时间戳与帧；空帧记为缺失</span></label>
+                  <label class="radio-card"><input type="radio" name="module" value="Audio"><b>Audio · 屋顶蜂箱</b><span>相似天气下比较，才标记变化</span></label>
+                  <label class="radio-card"><input type="radio" name="module" value="Radio"><b>Radio · 野雪教练</b><span>last-seen；区分缺失与零</span></label>
+                  <label class="radio-card"><input type="radio" name="module" value="DIY"><b>DIY · 维修台</b><span>一条 CAN / RS485 状态样例</span></label>
+                  <label class="radio-card"><input type="radio" name="module" value="Compute"><b>Compute · 本地推理</b><span>同一份样例，实测时延</span></label>
+                  <label class="radio-card"><input type="radio" name="module" value="还没想好"><b>还没想好</b><span>先看看别人的两槽怎么分</span></label>
+                </div>
+                <input type="text" id="slot" name="slotPlan" style="margin-top:.45rem" placeholder="两槽怎么分？（选填）例：槽 1 = LoRa，槽 2 = 温湿度采集">
+              </fieldset>
+              <div class="field">
+                <label class="flabel" for="oss">开源 · 你愿意先做哪一件？</label>
+                <select id="oss" name="oss">
+                  <option value="">请选择……</option>
+                  <option>跑示例</option><option>复测</option><option>认领 issue</option><option>提背包提案</option><option>只是看看</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step="3" aria-labelledby="step4-title" hidden>
+              <h3 id="step4-title">7 天实验 ＋ 联系方式</h3>
+              <p class="sub">评审最看这一句：别人 7 天内能不能照着做出来。</p>
+              <div class="field">
+                <label class="flabel" for="q-test">别人 7 天内能照着复现的一个测试（一句话）</label>
+                <textarea id="q-test" name="test" required placeholder="例：把阈值从 2 改成 1，导出的 JSON 交给朋友，看到 CALL。"></textarea>
+              </div>
+              <div class="field">
+                <label class="flabel" for="email">邮箱（仅用于本次申请）</label>
+                <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" required placeholder="you@example.com">
+              </div>
+              <label class="checkline"><input type="checkbox" id="consent" name="consent" required> 我同意项目组用这个邮箱就本次申请联系我（必填）</label>
+              <label class="checkline"><input type="checkbox" id="public-ok" name="publicOk"> 我同意公开我的项目构想与署名（选填）</label>
+              <label class="checkline"><input type="checkbox" id="qa-ok" name="qaOk"> 我想参加 1/8 首场线上答疑（选填）</label>
+            </section>
+
+            <section class="step-panel" data-step="4" aria-labelledby="step5-title" hidden>
+              <div class="success">
+                <h3 id="step5-title">已收到。这是你的实验卡。</h3>
+                <div class="id" id="app-id">rePhone-0000</div>
+                <div class="ring">按你的规则：<b id="succ-code">LOG</b><span id="succ-zh">只记日志</span></div>
+                <p class="sub" id="succ-desc">没有达到阈值 —— 不打扰，先记下来。</p>
+                <h3 style="font-size:.95rem">接下来 3 件事</h3>
+                <ul>
+                  <li>在 GitHub 跑一遍 <span class="mono">call-me-when</span>，把你的规则导出成 JSON；</li>
+                  <li>把 JSON 给一位没看过演示的人，请对方复测一次；</li>
+                  <li>1/8 来首场答疑（30 分钟），带上你的第一个卡点。</li>
+                </ul>
+                <h3 style="font-size:.95rem">你的实验卡 JSON（可复制 / 下载）</h3>
+                <pre id="json-preview" aria-label="实验卡 JSON 预览"></pre>
+                <div class="form-actions">
+                  <button class="btn primary" type="button" id="dl-json">下载 JSON</button>
+                  <button class="btn" type="button" id="copy-json">复制 JSON</button>
+                  <button class="btn ghost" type="button" id="restart-form">重新填写</button>
+                </div>
+                <p class="form-note"><b>这是静态演示页</b>：提交内容只保存在你的浏览器（localStorage），不会上传到服务器，也不会自动发邮件。正式报名入口接入后，这里的编号与记录才生效。<b>申请不收费，也不代表已入选。</b></p>
+              </div>
+            </section>
+
+            <p class="step-error" id="step-error" role="alert" aria-live="assertive"></p>
+            <div class="form-actions" id="form-nav">
+              <button class="btn ghost" type="button" id="btn-prev" hidden>← 上一步</button>
+              <span class="spacer"></span>
+              <button class="btn primary" type="button" id="btn-next">下一步 →</button>
+            </div>
+            <p class="form-note">本页为静态演示：提交只保存在浏览器，不会上传；不收费、不保证名额、不承诺发货日。正式报名入口接入后生效。</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="truth" aria-labelledby="truth-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">09 · WHAT WE CAN SAY TODAY</p>
+        <h2 id="truth-title">现在能说什么，不能说什么。</h2>
+        <p class="lead">先把边界写在前面：这是概念稿，不是已发布产品。</p>
+      </div>
+      <div class="truth-grid">
+        <ul class="truth-list">
+          <li><b>开源：</b>没有硬件也能完成第一次贡献（离线模拟器、三份 recipe、复测模板）；不能说“已开源”，仓库资料与许可逐项确认中。</li>
+          <li><b>Omarchy：</b>键位是设计方向（10 列 × 5 行＋方向键＋Fn 层）；btop 截图为演示环境，不是样机性能证据；不说“官方支持”。</li>
+          <li><b>背包：</b>L 形盖下两个 M.2 位、5 个候选方向；无针脚表、无认证、无兼容列表；<b>槽名 ≠ 可互换</b>。</li>
+          <li><b>Agent Native：</b>网页与仓库里的规则模拟都不发起通话、不上传数据、不控制机械臂；不承诺 7×24、离线大模型或“已验证”。</li>
+          <li><b>招募：</b>申请阶段不收费；入选后付费购买样机（价格待定）；正式版推出后另赠一台正式机；不保证名额、不承诺发货日。</li>
+          <li><b>数据：</b>邮箱仅用于本次申请，按邮箱去重，不公开名单；署名 / 转载 / 剪辑分别取得许可。</li>
+        </ul>
+        <div class="gh-card">
+          <h3>源码与后续更新</h3>
+          <p>本页与后续更新都在这个公开仓库里；也欢迎在 Issues 里丢问题。</p>
+          <span class="repo">github.com/256ericpan/rephone2027</span>
+          <a class="btn" href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">打开 GitHub 仓库 ↗</a>
+          <p style="font-size:11.5px;color:rgba(255,255,255,.55)">rePhone 2027 · Interspecies Communicator · 概念稿 · 产品能力、规格与时间以实测与官方确认为准。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <p><strong>rePhone 2027</strong> · Redefine the next phone, for every species, to every where.<br>
+      第一波 · 开发者社区 · 概念稿 · 开发中。本页所有产品能力、尺寸与时间均为设计目标 / 概念参考，尚待实测与确认；页面数据仅作演示。</p>
+    </div>
+    <div class="footer-links">
+      <a href="#keywords">四个关键词</a>
+      <a href="#simulator">试一条规则</a>
+      <a href="#journey">申请 → 发货</a>
+      <a href="#application">实验卡</a>
+      <a href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图"><img src="" alt=""></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 规则模拟器 ---------- */
+  var SC = {
+    tests: { desc: '三项测试，一项失败。', countLabel: '失败项数', unit: '项失败' },
+    rebot: { desc: '三颗螺钉，还有一件没放进料盘。', countLabel: '未入盘件数', unit: '件未入盘' },
+    field: { desc: '三段候选声段，还不能确定是哪一种鸟。', countLabel: '候选声段数', unit: '段候选声段' }
+  };
+  var sim = { scenario: 'rebot', count: 1, threshold: 2, quiet: false, missing: false };
+
+  var el = function (id) { return document.getElementById(id); };
+  var segButtons = function (container, attr) {
+    return Array.prototype.slice.call(document.querySelectorAll('#' + container + ' button[' + attr + ']'));
+  };
+
+  function evaluate(s) {
+    if (s.missing) {
+      return { code: 'UNKNOWN', zh: '数据缺失，等补齐',
+        desc: '记录缺失时，count 只是占位，不等于 0 —— 无证据不判断。',
+        trace: 'missing = true → UNKNOWN' };
+    }
+    if (s.count < s.threshold) {
+      return { code: 'LOG', zh: '只记日志',
+        desc: '没有达到阈值 —— 不打扰，先记下来。',
+        trace: 'count(' + s.count + ') < threshold(' + s.threshold + ') → LOG' };
+    }
+    if (s.quiet) {
+      return { code: 'DIGEST', zh: '稍后摘要',
+        desc: '达到阈值，但正在勿扰 —— 先攒着，稍后给摘要。',
+        trace: 'count ≥ threshold，quiet = true → DIGEST' };
+    }
+    return { code: 'CALL', zh: '模拟来电',
+      desc: '达到阈值，且不在勿扰 —— 现在找你。',
+      trace: 'count(' + s.count + ') ≥ threshold(' + s.threshold + ')，quiet = false → CALL' };
+  }
+
+  function renderSim() {
+    var sc = SC[sim.scenario];
+    el('scenario-desc').textContent = sc.desc;
+    el('count-label').textContent = sc.countLabel;
+    segButtons('scenario-seg', 'data-scenario').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-scenario') === sim.scenario));
+    });
+    segButtons('count-seg', 'data-count').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-count')) === sim.count));
+    });
+    segButtons('threshold-seg', 'data-threshold').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-threshold')) === sim.threshold));
+    });
+    el('quiet').checked = sim.quiet;
+    el('missing').checked = sim.missing;
+    var r = evaluate(sim);
+    var box = el('result');
+    box.setAttribute('data-code', r.code);
+    el('res-code').textContent = r.code;
+    el('res-zh').textContent = r.zh;
+    el('res-desc').textContent = r.desc;
+    el('res-trace').textContent = r.trace;
+    return r;
+  }
+
+  segButtons('scenario-seg', 'data-scenario').forEach(function (b) {
+    b.addEventListener('click', function () { sim.scenario = b.getAttribute('data-scenario'); renderSim(); });
+  });
+  segButtons('count-seg', 'data-count').forEach(function (b) {
+    b.addEventListener('click', function () { sim.count = Number(b.getAttribute('data-count')); renderSim(); });
+  });
+  segButtons('threshold-seg', 'data-threshold').forEach(function (b) {
+    b.addEventListener('click', function () { sim.threshold = Number(b.getAttribute('data-threshold')); renderSim(); });
+  });
+  el('quiet').addEventListener('change', function () { sim.quiet = this.checked; renderSim(); });
+  el('missing').addEventListener('change', function () { sim.missing = this.checked; renderSim(); });
+  renderSim();
+
+  /* ---------- 实验卡 ---------- */
+  var form = el('exp-form');
+  var panels = Array.prototype.slice.call(form.querySelectorAll('.step-panel'));
+  var stepItems = Array.prototype.slice.call(el('stepper').children);
+  var cur = 0;
+  var TOTAL_INPUT_STEPS = 4;
+  var DRAFT_KEY = 'rephone2027.expcard.v1';
+  var SUBMIT_KEY = 'rephone2027.expcard.submission.v1';
+
+  function showStep(n) {
+    cur = n;
+    panels.forEach(function (p, i) { p.hidden = i !== n; });
+    stepItems.forEach(function (li, i) {
+      if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.classList.toggle('done', i < n);
+    });
+    el('btn-prev').hidden = (n === 0 || n === 4);
+    el('btn-next').hidden = (n === 4);
+    el('btn-next').textContent = (n === TOTAL_INPUT_STEPS - 1) ? '提交实验卡 ✓' : '下一步 →';
+    el('form-nav').style.display = (n === 4) ? 'none' : 'flex';
+    el('step-error').textContent = '';
+    var h = panels[n].querySelector('h3');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+
+  function dirVal() {
+    var r = form.querySelector('input[name="direction"]:checked');
+    return r ? r.value : '';
+  }
+  function radioVal(name) {
+    var r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : '';
+  }
+
+  function collect() {
+    return {
+      format: 'rephone-expcard/1',
+      appId: el('app-id').textContent,
+      direction: dirVal(),
+      reviewer: el('reviewer').checked,
+      agentNative: {
+        task: el('q1').value.trim(),
+        now: el('q2').value.trim(),
+        when: el('q-when').value,
+        whenNote: el('q-msg').value.trim()
+      },
+      omarchy: { keepKey: el('key-keep').value, changeKey: el('key-change').value.trim() },
+      backpack: { module: radioVal('module'), slotPlan: el('slot').value.trim() },
+      openSource: el('oss').value,
+      sevenDayTest: el('q-test').value.trim(),
+      email: el('email').value.trim(),
+      consents: { contact: el('consent').checked, publicCredit: el('public-ok').checked, qa: el('qa-ok').checked },
+      ruleResult: evaluate(sim).code
+    };
+  }
+
+  function saveDraft() {
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(collect())); } catch (e) {}
+  }
+  function restoreDraft() {
+    try {
+      var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (!d) return;
+      var radios = form.querySelectorAll('input[name="direction"]');
+      Array.prototype.forEach.call(radios, function (r) { if (r.value === d.direction) r.checked = true; });
+      el('reviewer').checked = !!d.reviewer;
+      el('q1').value = (d.agentNative && d.agentNative.task) || '';
+      el('q2').value = (d.agentNative && d.agentNative.now) || '';
+      el('q-when').value = (d.agentNative && d.agentNative.when) || '';
+      el('q-msg').value = (d.agentNative && d.agentNative.whenNote) || '';
+      el('key-keep').value = (d.omarchy && d.omarchy.keepKey) || '';
+      el('key-change').value = (d.omarchy && d.omarchy.changeKey) || '';
+      var mr = form.querySelectorAll('input[name="module"]');
+      Array.prototype.forEach.call(mr, function (r) { if (d.backpack && r.value === d.backpack.module) r.checked = true; });
+      el('slot').value = (d.backpack && d.backpack.slotPlan) || '';
+      el('oss').value = d.openSource || '';
+      el('q-test').value = d.sevenDayTest || '';
+      el('email').value = d.email || '';
+      el('consent').checked = !!(d.consents && d.consents.contact);
+      el('public-ok').checked = !!(d.consents && d.consents.publicCredit);
+      el('qa-ok').checked = !!(d.consents && d.consents.qa);
+    } catch (e) {}
+  }
+
+  function validateStep(n) {
+    if (n === 0) {
+      if (!dirVal()) return { ok: false, msg: '请先选一个参与方向。', el: form.querySelector('input[name="direction"]') };
+    }
+    if (n === 1) {
+      if (!el('q1').value.trim()) return { ok: false, msg: '请写下 ① 想让 Agent 留在现场的一件事。', el: el('q1') };
+      if (!el('q2').value.trim()) return { ok: false, msg: '请写下 ② 现在怎么解决、为什么不够。', el: el('q2') };
+      if (!el('q-when').value) return { ok: false, msg: '请选择 ③ 你希望它什么时候找你。', el: el('q-when') };
+    }
+    if (n === 3) {
+      if (!el('q-test').value.trim()) return { ok: false, msg: '请写一句「7 天内别人能照着复现的一个测试」。', el: el('q-test') };
+      var em = el('email').value.trim();
+      if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return { ok: false, msg: '请填一个有效的邮箱。', el: el('email') };
+      if (!el('consent').checked) return { ok: false, msg: '请勾选「同意项目组就本次申请联系我」。', el: el('consent') };
+    }
+    return { ok: true };
+  }
+
+  function nextStep() {
+    var v = validateStep(cur);
+    if (!v.ok) {
+      el('step-error').textContent = v.msg;
+      if (v.el && v.el.focus) v.el.focus();
+      return;
+    }
+    saveDraft();
+    if (cur === TOTAL_INPUT_STEPS - 1) { submit(); return; }
+    showStep(cur + 1);
+  }
+  function prevStep() { if (cur > 0 && cur < 4) showStep(cur - 1); }
+
+  function submit() {
+    var d = collect();
+    if (!d.appId || d.appId === 'rePhone-0000') {
+      d.appId = 'rePhone-' + String(Math.floor(1000 + Math.random() * 9000));
+      el('app-id').textContent = d.appId;
+    }
+    var r = evaluate(sim);
+    el('succ-code').textContent = r.code;
+    el('succ-zh').textContent = r.zh;
+    el('succ-desc').textContent = r.desc;
+    el('json-preview').textContent = JSON.stringify(d, null, 2);
+    try { localStorage.setItem(SUBMIT_KEY, JSON.stringify(d)); } catch (e) {}
+    showStep(4);
+  }
+
+  el('btn-next').addEventListener('click', nextStep);
+  el('btn-prev').addEventListener('click', prevStep);
+  form.addEventListener('submit', function (e) { e.preventDefault(); nextStep(); });
+  form.addEventListener('input', saveDraft);
+  form.addEventListener('change', saveDraft);
+
+  el('restart-form').addEventListener('click', function () {
+    try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(SUBMIT_KEY); } catch (e) {}
+    form.reset();
+    el('app-id').textContent = 'rePhone-0000';
+    showStep(0);
+  });
+
+  el('dl-json').addEventListener('click', function () {
+    var txt = el('json-preview').textContent || '{}';
+    try {
+      var blob = new Blob([txt], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = (el('app-id').textContent || 'expcard') + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    } catch (e) { el('step-error').textContent = '下载失败，请手动复制 JSON。'; }
+  });
+  el('copy-json').addEventListener('click', function () {
+    var txt = el('json-preview').textContent || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { el('copy-json').textContent = '已复制 ✓'; setTimeout(function () { el('copy-json').textContent = '复制 JSON'; }, 1500); });
+    }
+  });
+
+  /* 模拟器 → 实验卡 */
+  el('carry-rule').addEventListener('click', function () {
+    var r = evaluate(sim);
+    el('q-when').value = r.code;
+    if (!el('q-msg').value.trim()) {
+      el('q-msg').value = '当 ' + sim.count + ' ' + SC[sim.scenario].unit + ' 时，按「' + r.code + '」处理。';
+    }
+    saveDraft();
+    showStep(1);
+    el('application').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el('q1').focus({ preventScroll: true });
+  });
+
+  restoreDraft();
+  showStep(0);
+
+  /* 点击图片放大 */
+  var lb = el('lightbox');
+  document.querySelectorAll('img[data-zoom], .hero-media .frame img').forEach(function (im) {
+    im.style.cursor = 'zoom-in';
+    im.addEventListener('click', function () { lb.querySelector('img').src = im.src; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', function () { lb.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+})();
+</script>
+</body>
+</html>
