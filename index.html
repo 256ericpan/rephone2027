@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rePhone 2027 · Interspecies Communicator</title>
-<meta name="description" content="给 Agent 一台自己的手机。探索八款基于 Seeed Studio 模组的可拆背包、核对原厂参数，在浏览器复测现场提醒规则。">
+<meta name="description" content="给 Agent 一台自己的手机。在工作台、林间和灯下，用一台口袋 Linux 终端记录现场。">
 <meta property="og:title" content="rePhone 2027 · Interspecies Communicator">
-<meta property="og:description" content="RK3576 · 54 键 · Linux · 八款基于 Seeed 硬件的背包设计">
+<meta property="og:description" content="RK3576 · 54 键 · Linux · 八款定制背包构想">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://256ericpan.github.io/rephone2027/assets/body-2027.jpg">
 <meta property="og:url" content="https://256ericpan.github.io/rephone2027/">
@@ -16,8 +16,7 @@
   :root{
     --teal:#01343A; --teal-2:#0B4A50; --lime:#B9D936; --lime-soft:#EAF3D7; --lime-line:#C9D8A8;
     --bg:#F5F7F1; --card:#FFFFFF; --ink:#16282A; --muted:#5C6B66; --line:#D7E0CC;
-    --src:#247342; --omarchy:#6B4A9C; --pack:#A14C23; --agent:#0E7490;
-    --call:#B4553A; --digest:#B08A2E; --log:#5E7A2E; --unknown:#5C6B66;
+    --src:#247342; --linux:#6B4A9C; --pack:#A14C23; --agent:#0E7490;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -33,6 +32,13 @@
   .skip{position:absolute;inset-block-start:-100px;inset-inline-start:1rem;background:var(--teal);color:#fff;padding:10px 14px;border-radius:8px;z-index:99}
   .skip:focus{inset-block-start:1rem}
   .mono{font-family:"JetBrains Mono","Cascadia Code",Consolas,"SFMono-Regular",monospace}
+
+  /* status ribbon */
+  .status{background:var(--teal);color:#fff;font-size:11.5px;letter-spacing:.02em}
+  .status .container{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:8px}
+  .status .dot{inline-size:7px;block-size:7px;border-radius:50%;background:var(--lime);flex:none}
+  .status b{color:var(--lime)}
+  .status .right{margin-inline-start:auto;color:rgba(255,255,255,.72)}
 
   /* header */
   .site-header{position:sticky;inset-block-start:0;z-index:40;background:rgba(245,247,241,.92);backdrop-filter:blur(14px);border-block-end:1px solid var(--line)}
@@ -53,15 +59,25 @@
 
   /* hero */
   .hero{padding-block:clamp(2.2rem,5vw,4rem) 3rem;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--teal);background:var(--lime-soft);border:1px solid rgba(143,166,58,.45);padding:6px 12px;border-radius:999px;margin-block-end:1rem}
   h1{font-size:clamp(2.1rem,1.45rem + 2.4vw,3.9rem);line-height:1.07;letter-spacing:-.03em;margin:0 0 .9rem;color:var(--teal);font-weight:850}
+  .hero .latin{font-size:clamp(.82rem,.75rem + .25vw,.98rem);letter-spacing:.02em;color:var(--teal-2);font-weight:600;margin:0 0 1rem;font-family:"JetBrains Mono",Consolas,monospace}
   .lede{font-size:clamp(1rem,.95rem + .25vw,1.14rem);color:var(--muted);max-inline-size:54ch;margin:0 0 .6rem}
   .hero-note{font-size:12.5px;color:var(--muted);margin:0 0 1.2rem;max-inline-size:54ch}
   .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-block-end:1rem}
   .fineprint{font-size:12px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin-block-start:1.6rem}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .stat b{display:block;color:var(--teal);font-size:clamp(.92rem,.85rem + .3vw,1.1rem);letter-spacing:-.02em;line-height:1.25}
+  .stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;margin-block-start:2px}
   .hero-media{position:relative}
   .hero-media .frame{position:relative;border:1px solid var(--line);border-radius:22px;background:#fff;padding:10px;box-shadow:0 24px 70px rgba(1,52,58,.12)}
   .hero-media img{border-radius:14px;inline-size:100%}
+  .hero-media .badge{position:absolute;inset-block-start:20px;inset-inline-start:20px;background:rgba(1,52,58,.86);color:#fff;font-size:10.5px;padding:5px 10px;border-radius:999px;backdrop-filter:blur(8px);letter-spacing:.04em}
   .hero-media figcaption{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:11px;color:var(--muted);padding-block-start:8px}
+  .hero-media .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block-start:10px}
+  .hero-media .mini img{border:1px solid var(--line);border-radius:12px;inline-size:100%;cursor:zoom-in;background:#fff}
+  .hero-media .mini figcaption{grid-column:1/-1;padding:0}
 
   /* sections */
   .section{padding-block:clamp(2.8rem,5.5vw,4.6rem);border-block-start:1px solid var(--line)}
@@ -72,41 +88,60 @@
   .section p{color:var(--muted)}
   .section .lead{font-size:14.5px;color:var(--muted);margin:0}
 
-  /* simulator */
-  .sim{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:1rem;align-items:stretch}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem}
-  .sim h3{font-size:1rem;margin-block-end:.55rem}
-  .seg{display:flex;gap:6px;flex-wrap:wrap}
-  .seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
-  .seg button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-  .seg button:hover{border-color:var(--teal)}
-  .field-note{font-size:12px;color:var(--muted);margin:.3rem 0 .75rem}
-  .sim-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-block:.45rem;border-block-start:1px dashed var(--line)}
-  .sim-row:first-of-type{border-block-start:0}
-  .sim-row .label{font-size:12.5px;color:var(--teal);font-weight:700}
-  .sim-row .hint{font-size:11px;color:var(--muted)}
-  .toggle{display:flex;align-items:center;gap:.5rem;font-size:12.5px;color:var(--teal);font-weight:700;cursor:pointer}
-  .toggle input{inline-size:18px;block-size:18px;accent-color:var(--teal)}
-  .result{border-radius:16px;border:1px solid var(--line);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;background:#fff;transition:background .2s}
-  .result .code{font-family:"JetBrains Mono",Consolas,monospace;font-size:clamp(2rem,1.4rem+2vw,2.9rem);font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--c,var(--teal))}
-  .result .zh{font-size:14px;font-weight:700;color:var(--teal)}
-  .result .desc{font-size:12.5px;color:var(--muted)}
-  .result .trace{font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",Consolas,monospace;background:var(--bg);border-radius:8px;padding:6px 9px;margin-block-start:auto}
-  .result[data-code="CALL"]{--c:var(--call);background:linear-gradient(180deg,#fff 40%,#FBEDE8)}
-  .result[data-code="DIGEST"]{--c:var(--digest);background:linear-gradient(180deg,#fff 40%,#FAF3DF)}
-  .result[data-code="LOG"]{--c:var(--log);background:linear-gradient(180deg,#fff 40%,#F0F5E2)}
-  .result[data-code="UNKNOWN"]{--c:var(--unknown);background:linear-gradient(180deg,#fff 40%,#EEF1F0)}
-  .sim-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block-start:.9rem;align-items:center}
-  .footnote{font-size:11.5px;color:var(--muted);margin-block-start:.9rem}
+  /* keyword cards */
+  .kw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .kw{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.25rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;position:relative;overflow:hidden}
+  .kw::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;inset-inline-end:0;block-size:4px;background:var(--accent)}
+  .kw .top{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+  .kw .en{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--accent);font-family:"JetBrains Mono",Consolas,monospace}
+  .kw h3{font-size:1.28rem;line-height:1.25}
+  .kw p{font-size:13.5px;color:var(--muted);margin:0}
+  .kchips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.15rem 0}
+  .kchips span{font-size:11.5px;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+  .kw .act{font-size:12.5px;color:var(--teal);font-weight:700;margin-block-start:auto;padding-block-start:.35rem}
+  .kw .truth{font-size:11.5px;color:var(--muted);border-block-start:1px dashed var(--line);padding-block-start:.5rem}
+  .kw .truth b{color:#7A6A2A;font-weight:700}
 
   /* journey */
   .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
   .stage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.05rem;display:flex;flex-direction:column;gap:.35rem;min-block-size:100%}
+  .stage .idrow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+  .stage .sid{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;font-weight:800;color:var(--lime);background:var(--teal);border-radius:6px;padding:1px 7px}
   .stage .date{font-size:11px;color:var(--muted);font-family:"JetBrains Mono",Consolas,monospace}
   .stage h3{font-size:1.02rem;margin-block-start:.15rem}
   .stage p{font-size:12.5px;color:var(--muted);margin:0}
+  .stage .take{font-size:11.5px;color:var(--teal);font-weight:700;margin-block-start:auto;padding-block-start:.45rem}
   .journey-note{font-size:12px;color:var(--muted);margin-block-start:.9rem}
 
+  /* tables (specs / roadmap) */
+  .tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+  table.spec{width:100%;border-collapse:collapse;font-size:13px;min-inline-size:640px}
+  table.spec th,table.spec td{padding:9px 12px;text-align:left;border-block-end:1px solid var(--line);vertical-align:top}
+  table.spec th{background:var(--bg);font-size:11px;letter-spacing:.06em;color:var(--muted);font-weight:800;text-transform:uppercase;white-space:nowrap}
+  table.spec tr:last-child td{border-block-end:0}
+  table.spec td:first-child{font-weight:700;color:var(--teal);white-space:nowrap}
+  table.spec td:last-child{color:var(--muted);font-size:12px}
+  .badge2{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+  .badge2.ok{background:var(--lime-soft);color:var(--teal)}
+  .badge2.wip{background:#FBEADF;color:#A14C23}
+  .badge2.plan{background:#E0F2F6;color:#0E7490}
+  .badge2.tbd{background:#EEF1F0;color:var(--muted)}
+  .tblnote{font-size:11.5px;color:var(--muted);margin-block-start:.6rem}
+
+  /* community showcase */
+  .show-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1rem;align-items:start}
+  .build-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.45rem}
+  .build-card .btag{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--green,#5E7A2E);text-transform:uppercase}
+  .build-card h3{font-size:1.15rem}
+  .build-card p{font-size:12.8px;color:var(--muted);margin:0}
+  .build-card .meta{font-size:11.5px;color:var(--muted);font-family:"JetBrains Mono",Consolas,monospace}
+  .build-card .demo{display:flex;flex-wrap:wrap;gap:.4rem;margin-block-start:.3rem}
+  .build-card .demo span{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--teal)}
+  .steps3{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+  .steps3 li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--muted)}
+  .steps3 b{color:var(--teal)}
+
+  /* faq */
   .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:1.2rem;align-items:start}
   details.faq2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 1rem;margin-block-end:.5rem}
   details.faq2 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;font-weight:700;color:var(--teal);font-size:13.5px;padding-block:.78rem}
@@ -138,7 +173,7 @@
   input[type=text],input[type=email],select,textarea{inline-size:100%;border:1px solid #C9D3C2;border-radius:10px;padding:9px 11px;background:#fff;font-size:14px;min-block-size:42px}
   textarea{min-block-size:74px;resize:vertical}
   input[type=text]:focus-visible,input[type=email]:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.seg button:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:2px;border-color:var(--teal)}
-  :is(input,textarea,select):user-invalid{border-color:var(--call)}
+  :is(input,textarea,select):user-invalid{border-color:#a53d29}
   .radio-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
   .radio-card{position:relative;display:block;border:1px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;background:#fff;font-size:13px}
   .radio-card input{position:absolute;opacity:0;pointer-events:none}
@@ -150,15 +185,24 @@
   .checkline input{inline-size:17px;block-size:17px;accent-color:var(--teal);margin-block-start:2px;flex:none}
   .form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block-start:.9rem}
   .form-actions .spacer{margin-inline-start:auto}
-  .step-error{font-size:12.5px;color:var(--call);font-weight:700;min-block-size:1.4em;margin-block-start:.5rem}
+  .step-error{font-size:12.5px;color:#a53d29;font-weight:700;min-block-size:1.4em;margin-block-start:.5rem}
   .form-note{font-size:11.5px;color:var(--muted);margin-block-start:.75rem;border-block-start:1px dashed var(--line);padding-block-start:.65rem}
   .success{display:flex;flex-direction:column;gap:.7rem}
   .success .id{font-family:"JetBrains Mono",Consolas,monospace;font-size:clamp(1.5rem,1.2rem+1vw,2.1rem);font-weight:800;color:var(--teal);letter-spacing:-.02em}
-  .success .ring{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--teal);background:var(--lime-soft);border:1px solid var(--lime-line);border-radius:12px;padding:9px 12px}
-  .success .ring b{font-family:"JetBrains Mono",Consolas,monospace;font-size:16px}
   .success pre{font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-block-size:260px;white-space:pre-wrap;word-break:break-word;color:var(--teal)}
   .success ul{margin:.1rem 0 0;padding-inline-start:1.1rem;font-size:12.5px;color:var(--muted)}
   .success li+li{margin-block-start:3px}
+
+  /* truth & links */
+  .truth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+  .truth-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem}
+  .truth-list li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+  .truth-list b{color:var(--teal)}
+  .gh-card{background:var(--teal);color:#fff;border-radius:18px;padding:1.25rem;display:flex;flex-direction:column;gap:.6rem}
+  .gh-card h3{color:#fff;font-size:1.1rem}
+  .gh-card p{color:rgba(255,255,255,.78);font-size:12.5px;margin:0}
+  .gh-card .repo{font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;color:var(--lime);word-break:break-all}
+  .gh-card .btn{background:var(--lime);border-color:var(--lime);color:var(--teal);align-self:flex-start}
 
   footer{padding-block:2rem 3rem;border-block-start:1px solid var(--line);margin-block-start:2rem}
   .footer-grid{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:flex-start}
@@ -173,114 +217,86 @@
   @media (max-width:980px){
     .hero{grid-template-columns:1fr}
     .hero-media{order:-1}
-    .sim{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .kw-grid{grid-template-columns:1fr}
     .journey{grid-template-columns:repeat(2,minmax(0,1fr))}
     .app-shell{grid-template-columns:1fr}
+    .truth-grid{grid-template-columns:1fr}
+    .show-grid{grid-template-columns:1fr}
     .faq-grid{grid-template-columns:1fr}
     .nav-links{order:3;flex-basis:100%;gap:.6rem}
   }
   @media (max-width:620px){
     .journey{grid-template-columns:1fr}
     .radio-cards{grid-template-columns:1fr}
+    .hero-media .mini{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
     .nav-actions .btn{padding:8px 10px;font-size:12px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .btn:hover,.btn:focus-visible{transform:none}
   }
-/* Product and backpack comparison */
-  :root{--green:#466123}
   [hidden]{display:none!important}
-  [id]{scroll-margin-top:86px}
-  .cover{background:#072f33;color:white}
-  .cover h1{color:#fff;line-height:1.17;font-size:clamp(2.2rem,4.4vw,4rem)}
-  .cover h1 span,.overline,#swap-photo{color:#cbea58}
-  .overline{font-size:.77rem;letter-spacing:.13em;font-weight:700}
-  .cover .lede{color:#deebe7;max-width:25em;margin:1.2em 0 1.6em}
-  .hero{grid-template-columns: .85fr 1.15fr;padding-block:clamp(2.8rem,5vw,5.6rem)}
-  .cover .hero-note,.hero-media figcaption{color:#b9cfcd}
-  .hero-media,.spec-layout figure{margin:0;min-width:0}
-  .hero-media .frame{padding:0;border:0;background:none}
-  .hero-media img{aspect-ratio:2048/1148;object-fit:cover}
-  #swap-photo{border:0;background:none;cursor:pointer;padding:0;font-weight:700}
-  .principles,.resources,.community{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center}
-  .principles{padding:1.2rem 0;justify-content:space-between;font-size:13px;color:var(--muted)}
-  .principles b{color:var(--teal);margin-right:.3rem}
-  #backpacks,#specs,#application{background:#fff}
-  .pack-switch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-bottom:12px}
-  .pack-switch button{background:var(--bg);border:1px solid var(--line);border-radius:12px;font-size:14px;
-    padding:12px 10px;font-weight:bold;cursor:pointer;text-align:left;color:var(--teal)}
-  .pack-switch button small{font:11px/1.5 monospace;display:block;margin-bottom:4px}
-  .pack-switch button[aria-pressed=true]{background:var(--lime);border-color:#88ad27}
+  [id]{scroll-margin-top:80px}
+  .hero-media{margin:0;min-width:0}
+  .hero-media figcaption{align-items:center;font-size:12px}
+  .hero-media .mini{align-items:center;gap:14px;max-width:94%}
+  .hero-media .mini a{font-size:13px;color:var(--teal)}
+  .hero-media .mini small{display:block;color:var(--muted);font-size:11px}
+  .pack-switch{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.45rem;margin-bottom:.8rem}
+  .pack-switch button{background:#fff;border:1px solid var(--line);border-radius:12px;font-size:14px;padding:10px;
+     font-weight:700;cursor:pointer;text-align:left;color:var(--teal)}
+  .pack-switch button small{font:11px/1.6 monospace;display:block;margin-bottom:4px}
+  .pack-switch button[aria-pressed=true]{background:var(--lime-soft);border-color:#90a650}
   .pack-switch button:hover{border-color:var(--teal)}
-  .pack-card{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:38% 1fr;
-    background:#fbfcf9;overflow-wrap:anywhere}
-  .pack-info{background:#092f34;color:white;padding:clamp(1.2rem,2.3vw,2rem)}
-  .pack-info span{color:#ceec57;font-size:13px}
-  .pack-info h3,.cover .lede{ text-wrap:balance }
-  .pack-info h3{font-size:clamp(1.15rem,1.65vw,1.55rem);color:#fff;margin:1rem 0 1.5rem;line-height:1.55}
-  .pack-info ul{font-size:14px;padding:0;list-style:none;color:#dbe9e8}
-  .pack-info li{margin:.5rem 0}
-  .pack-info .wire{font-size:13px;line-height:1.9;color:#c9e4de;border-block:1px solid #305257;padding-block:1rem;margin:1.5rem 0}
-  .pack-url{font-size:12px;margin-left:.65rem;display:inline-block}
-  .pack-details{padding:.8rem clamp(1rem,2vw,1.75rem) 1.2rem}
-  dl{margin:0}
-  dl div{display:grid;grid-template-columns:3.3rem 1fr;gap:5px;border-bottom:1px solid var(--line);padding:11px 0;font-size:14px}
-  dt{font-weight:bold;color:var(--teal)}
-  dd{margin:0;color:#435758}
-  .ref,.resources{color:#0b5d60;font-size:13px}
-  .ref{margin-top:1em}
-  .resources{margin:1rem 0;gap:.55rem 1.4rem;font-weight:700}
-  .faq-body img{margin-top:1.25rem}
-  .spec-layout{display:grid;grid-template-columns:42% 1fr;align-items:start;gap:2.4rem}
-  .spec-layout img{border-radius:18px}
-  .spec-layout figcaption{text-align:center;font:12px/2.5 system-ui;color:var(--muted)}
-  .host div{grid-template-columns:5rem 1fr}
-  .host div:first-child{padding-top:0}
-  .community{padding:1.5em 0 0;justify-content:space-between}
-  .community p,#import-message{font-size:13px;margin:.25em 0}
-  .step-panel,[id=application] .app-shell>*{min-width:0}
-  .seg button{min-height:36px}
-  .stepper{flex-wrap:wrap}
-  .pack-info a:hover{color:var(--lime)}
-  .hero-actions .btn,.try-pack{min-height:44px}
-  .result .trace{overflow-wrap:anywhere}
+  .pack-card{display:grid;grid-template-columns:30% 1fr;gap:clamp(1rem,3vw,3rem);align-items:center;
+     background:var(--card);padding:1.4rem;border:1px solid var(--line);border-radius:18px}
+  .pack-card figure{margin:0}
+  .pack-card img{margin:auto;border-radius:12px}
+  .pack-card figcaption{text-align:center;font-size:12px;color:var(--muted);margin-top:4px}
+  .pack-info{font-size:14px}
+  .pack-info h3{font-size:clamp(1.15rem,1.6vw,1.45rem);line-height:1.5;text-wrap:balance}
+  .pack-info summary,.pack-actions a{cursor:pointer;font-size:13px;color:var(--teal);font-weight:600}
+  .pack-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}
+  .step-panel,.app-shell>*{min-width:0}
+  .nav-links{flex-wrap:nowrap;overflow:auto;white-space:nowrap}
+  .nav-links a{display:block}
   :focus-visible{outline:3px solid #398499;outline-offset:3px}
-  @media(max-width:980px){
-    .hero,.spec-layout{grid-template-columns:1fr}
-    .hero-media{order:0}
-    .hero .lede{max-width:40em}
-    .pack-switch{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .pack-card{grid-template-columns:1fr}
-    .principles{display:grid;grid-template-columns:1fr 1fr;font-size:12px}
-    .nav-links{gap:1.15rem}
+  @media(max-width:1100px){
+    .nav-links{order:3;flex-basis:100%}
     .nav{gap:.45rem}
-    [id]{scroll-margin-top:108px}
-    .spec-layout figure{max-width:580px}
+    .pack-switch{grid-template-columns:repeat(4,minmax(0,1fr))}
+    [id]{scroll-margin-top:110px}
+  }
+  @media(max-width:980px){
+    .hero-media{order:-1;max-width:610px;margin-inline:auto}
+    .hero{gap:1.25rem}
   }
   @media(max-width:620px){
     .container{inline-size:calc(100% - 2rem)}
-    .nav{gap:.45rem .2rem}
-    .nav-links{gap:.75rem;font-size:12px;overflow:auto;flex-wrap:nowrap;white-space:nowrap}
-    .nav-actions{gap:4px}
     .nav-actions .btn{padding:5px 8px;font-size:11px}
     .brand{font-size:14px}
-    .principles b{display:block}
-    .principles{gap:.6rem}
+    .hero{padding-block-start:1.1rem}
+    .status .container{gap:4px}
+    .status .right{margin-inline-start:11px}
+    .hero .latin{font-size:.74rem;text-wrap:balance}
+    .hero .eyebrow{font-size:10px;letter-spacing:.06em}
+    .hero h1{font-size:clamp(1.78rem,7vw,2.25rem);line-height:1.23}
+    .hero-media .mini{max-width:100%;grid-template-columns:38% 1fr}
+    .hero-media figcaption{display:none}
     .pack-switch button{padding:8px 2px;text-align:center;font-size:12px}
     .pack-switch button small{font-size:10px}
-    .pack-details dl div{grid-template-columns:2.3rem 1fr}
-    .host div{grid-template-columns:4rem 1fr}
-    .sim-row,.toggle{flex-wrap:wrap}
-    .hero-media figcaption{gap:.2rem}
-    .hero{padding-block:2rem}
-    .hero .hero-note{font-size:11px}
-    .pack-url{margin:.5em}
+    .pack-card{grid-template-columns:1fr;padding:1rem}
+    .pack-card img{width:215px}
+    table.spec{min-inline-size:0}
+    table.spec td:first-child{white-space:normal;min-width:4.5rem}
+    table.spec td,table.spec th{padding:.48rem;font-size:12px}
+    table.spec .badge2{white-space:normal}
     .app-shell{grid-template-columns:minmax(0,1fr)}
     .stepper li{font-size:10px}
-    .spec-layout{gap:1rem}
   }
-  @media(max-width:380px){
+  @media(max-width:370px){
     .pack-switch{grid-template-columns:repeat(2,minmax(0,1fr))}
     .brand .mark{display:none}
   }
@@ -289,331 +305,427 @@
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
 
+<div class="status">
+  <div class="container">
+    <span class="dot" aria-hidden="true"></span>
+    <span><b>第一波 · 开发者社区</b> · 概念稿 · 产品能力待实测</span>
+    <span class="right">Early Access · 2027.01.01 – 01.31 · 申请免费</span>
+  </div>
+</div>
+
 <header class="site-header">
-  <nav class="container nav" aria-label="主导航">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true">rP</span>rePhone 2027</a>
-    <ul class="nav-links">
-      <li><a href="#backpacks">背包选型</a></li>
-      <li><a href="#simulator">规则演示</a></li>
-      <li><a href="#specs">主机规格</a></li>
-      <li><a href="#roadmap">Early Access</a></li>
-      <li><a href="#faq">FAQ</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a class="btn small ghost" href="https://github.com/256ericpan/rephone2027">GitHub ↗</a>
-      <a class="btn small primary" href="#application">写实验卡</a>
-    </div>
-  </nav>
-</header>
-<main id="main">
-  <div id="top" class="cover">
-    <section class="container hero" aria-labelledby="hero-title">
-      <div>
-        <p class="mono overline">INTERSPECIES COMMUNICATOR</p>
-        <h1 id="hero-title">给 Agent 一台<br>自己的手机<span>。</span></h1>
-        <p class="lede">把它留在工作台、温室或灯下。换个背包，让它听声音、看变化。你决定何时提醒。</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#backpacks">选一个背包 ↓</a>
-          <a class="btn" href="#simulator">试试提醒规则</a>
-        </div>
-        <a class="hero-note" href="#specs">R4 设计目标 · Linux / RK3576 / 54 键 / 双 USB-C</a>
+  <div class="container">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="rePhone 2027 顶部">
+        <span class="mark" aria-hidden="true">rP</span>
+        <span>rePhone 2027</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#keywords">四个关键词</a></li>
+        <li><a href="#backpacks">背包设计</a></li>
+        <li><a href="#journey">申请 → 发货</a></li>
+        <li><a href="#specs">规格</a></li>
+        <li><a href="#roadmap">路线图</a></li>
+        <li><a href="#community">社区作品</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#application">实验卡</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="btn small ghost" href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn small primary" href="#application">填写实验卡</a>
       </div>
-      <figure class="hero-media">
-        <div class="frame">
-          <img id="hero-image" src="assets/body-2027.jpg" width="2048" height="1148" alt="rePhone 正背面概念图，实体全键盘与可拆背盖" fetchpriority="high">
-        </div>
-        <figcaption><span>外观概念图 · 工程参数见规格</span><button type="button" id="swap-photo">查看手持图 ↔</button></figcaption>
-      </figure>
-    </section>
+    </nav>
   </div>
-  <div class="container principles" id="keywords">
-    <span><b>Agent Native</b> 自定提醒规则</span><span><b>Omarchy</b> 键位灵感</span>
-    <span><b>Backpacks</b> 八种选配方案</span><span><b>Open Source</b> 逐项发布计划</span>
-  </div>
+</header>
+
+<main id="main">
+
+  <section class="container hero" id="top" aria-labelledby="hero-title">
+    <div>
+      <div class="eyebrow">REPHONE 2027 · INTERSPECIES COMMUNICATOR</div>
+      <h1 id="hero-title">重新定义手机，<br>为每一个物种，<br>到每一个地方。</h1>
+      <p class="latin">Redefine the next phone, for every species, everywhere.</p>
+      <p class="lede"><b>给 Agent 一台自己的手机。</b>你带着手机走，它留在工作台、温室或灯下，记录那些你没能亲眼看到的瞬间。</p>
+      <p class="hero-note">掌上 Linux，实体全键盘，为不同现场换上专用背包。</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#application">填写实验卡 · Early Access</a>
+        <a class="btn" href="#backpacks">看看八款背包 ↓</a>
+      </div>
+      <p class="fineprint">申请免费。入选后付费购买样机，价格待定。交付目标为 2027 年第一季度。</p>
+      <div class="stats" aria-label="主机设计目标">
+        <div class="stat"><b>4.0″ AMOLED</b><span>1080 × 1240</span></div>
+        <div class="stat"><b>RK3576</b><span>8 核 · 最高 6 TOPS INT8</span></div>
+        <div class="stat"><b>54 键</b><span>实体全键盘 · Agent 键</span></div>
+        <div class="stat"><b>2 × M.2</b><span>Key B + Key M</span></div>
+      </div>
+    </div>
+    <figure class="hero-media">
+      <div class="frame">
+        <span class="badge">CONCEPT · 外观参考</span>
+        <img src="assets/body-2027.jpg" width="2048" height="1148" alt="rePhone 2027 概念参考：透明磨砂壳、荧光黄绿按键、上屏下全键盘，背面可拆扩展模块与双摄">
+      </div>
+      <div class="mini">
+        <img src="assets/hand-2027.jpg" width="2047" height="1151" alt="rePhone 2027 单手握持概念参考" loading="lazy" data-zoom>
+        <div><small>IN HAND · 手持概念图</small><a href="#specs">查看主机规格 →</a></div>
+      </div>
+      <figcaption><span>外观参考 · 概念稿</span><span>尺寸以新版工程与实测为准</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="section" id="keywords" aria-labelledby="kw-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">01 · THE FOUR PILLARS</p>
+        <h2 id="kw-title">四个关键词</h2>
+        <p class="lead">从第一行命令，到留在现场的第一份记录。</p>
+      </div>
+      <div class="kw-grid">
+        <article class="kw" style="--accent:var(--src)">
+          <div class="top"><span class="en">OPEN SOURCE ROADMAP</span></div>
+          <h3>从一份可以复测的实验开始。</h3>
+          <div class="kchips"><span>应用</span><span>设备适配</span><span>系统</span><span>外壳与扩展</span></div>
+          <p>记录一次装配、公开一次失败、让另一位开发者复测。应用、系统和机械设计将按许可确认进度分批开放。</p><p class="act"><a href="#truth">看看已公开的内容 ↓</a></p>
+        </article>
+        <article class="kw" style="--accent:var(--linux)">
+          <div class="top"><span class="en">POCKET LINUX</span></div>
+          <h3>在手里写命令，回桌面继续。</h3>
+          <div class="kchips"><span>54 键</span><span>终端</span><span>外接显示器</span></div>
+          <p>用实体键盘给照片添加注释，调出刚才的记录。回到工作台，接上显示器，在同一个项目里继续。</p><p class="act"><a href="#specs">查看设计目标 ↓</a></p>
+        </article>
+        <article class="kw" style="--accent:var(--pack)">
+          <div class="top"><span class="en">SWAPPABLE BACKPACK</span></div>
+          <h3>一块 L 形背盖，八种现场。</h3>
+          <div class="kchips"><span>视觉</span><span>声学</span><span>无线</span><span>环境</span><span>机器接口</span></div>
+          <p>观察月蛾需要固定镜头，听声辨向需要同步拾音，读取气象站需要有线接口。每款背包都会重新设计内部模组。</p><p class="act"><a href="#backpacks">比较背包外形 ↓</a></p>
+        </article>
+        <article class="kw" style="--accent:var(--agent)">
+          <div class="top"><span class="en">AGENT NATIVE</span></div>
+          <h3>让 Agent 留在你离开的地方。</h3>
+          <div class="kchips"><span>照片</span><span>声音</span><span>设备记录</span></div>
+          <p>夜里，叶知微把镜头对准灯下的白布。清晨，她想看到月蛾落下、停留、再振翅离开的那几帧。照片和拍摄时间都能回查。</p><p class="act"><a href="#application">写下你的任务 ↓</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
   <section class="section" id="backpacks" aria-labelledby="packs-title">
     <div class="container">
       <div class="section-head">
-        <p class="kicker">01 / BACKPACK LAB　·　A0</p>
-        <h2 id="packs-title">选一款背包，试一个现场任务</h2>
-        <p class="lead">八款设计均采用 Seeed Studio 现有模组。点击料号查看原厂参数，切换背包对比接线和验收方法。整机联调待完成。</p>
+        <p class="kicker">02 · SWAPPABLE BACKPACK</p>
+        <h2 id="packs-title">换一个背包，去另一个现场。</h2>
+        <p class="lead">镜头需要视野，麦克风需要独立声道，天线需要净空。选择一种任务，看看它怎样改变背包的形状。</p>
       </div>
-      <noscript>下方列出全部设计。试运行样例与导出实验卡需要开启 JavaScript。</noscript>
+      <noscript>下方列出全部设计。填写实验卡需要开启 JavaScript。</noscript>
 <!-- AUTO:BEGIN -->
 <div class="pack-switch" role="group" aria-label="选择背包">
-<button type="button" data-pack="ARRAY" aria-controls="card-ARRAY" aria-pressed="true"><small>01 / ARRAY</small>声源方向</button>
+<button type="button" data-pack="ARRAY" aria-controls="card-ARRAY" aria-pressed="true"><small>01 / ARRAY</small>声场记录</button>
 <button type="button" data-pack="CLIMATE" aria-controls="card-CLIMATE" aria-pressed="false"><small>02 / CLIMATE</small>微气候</button>
 <button type="button" data-pack="WATCH" aria-controls="card-WATCH" aria-pressed="false"><small>03 / WATCH</small>定点观察</button>
 <button type="button" data-pack="THERMAL" aria-controls="card-THERMAL" aria-pressed="false"><small>04 / THERMAL</small>热分布</button>
-<button type="button" data-pack="MESH" aria-controls="card-MESH" aria-pressed="false"><small>05 / MESH</small>离线报到</button>
+<button type="button" data-pack="MESH" aria-controls="card-MESH" aria-pressed="false"><small>05 / MESH</small>野外报到</button>
 <button type="button" data-pack="STATION" aria-controls="card-STATION" aria-pressed="false"><small>06 / STATION</small>气象站接入</button>
-<button type="button" data-pack="TRACE" aria-controls="card-TRACE" aria-pressed="false"><small>07 / TRACE</small>台架记录</button>
-<button type="button" data-pack="COMPUTE" aria-controls="card-COMPUTE" aria-pressed="false"><small>08 / COMPUTE</small>视觉推理</button>
+<button type="button" data-pack="TRACE" aria-controls="card-TRACE" aria-pressed="false"><small>07 / TRACE</small>机器记录</button>
+<button type="button" data-pack="COMPUTE" aria-controls="card-COMPUTE" aria-pressed="false"><small>08 / COMPUTE</small>边缘视觉</button>
 </div>
 <div id="deck">
-<article class="pack-card" id="card-ARRAY" data-rule="{&quot;label&quot;: &quot;有方向的声段数&quot;, &quot;unit&quot;: &quot;段有方向&quot;, &quot;count&quot;: 2, &quot;threshold&quot;: 2, &quot;desc&quot;: &quot;三次提示音有两次获得方向估计。勾选记录缺失，模拟麦克风被拔下。&quot;}">
+<article class="pack-card" id="card-ARRAY" data-name="声场记录">
+  <figure>
+    <img src="assets/packs/ARRAY.svg" width="336" height="318" alt="ARRAY 背视和侧视草图，56 × 58 × 12 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">ARRAY / P0 · Audio</span>
-    <h3>维修台哪边响了？保留提示音片段，标出可能的声源方向。</h3>
-    <ul><li><a href="https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-p-7087.html">1 × reSpeaker XVF3800 4-Mic Array 44 mm with Case · 100020767</a></li></ul>
-    <p class="wire mono">4 × PDM MEMS → XVF3800 → USB Audio 2.0 + 控制 → C1</p>
-    <button type="button" class="btn primary try-pack" data-try="ARRAY">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=ARRAY#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>四麦环形阵列，44 mm 为麦间距。USB 固件支持回声消除、语音活动检测与到达方向估计。外壳直径和高度待量。</dd></div>
-<div><dt>供电</dt><dd>USB-C 5 V 单路。关闭灯环、灯环点亮和录音分别测峰值。此料号不含扬声器扩展板或 XIAO。</dd></div>
-<div><dt>安装</dt><dd>保留原壳，顶侧可拆夹座配软垫，标出机头 0°。夹持下缘，避开声孔、静音键、指示灯和相机视场。振动大时改桌面小脚架。</dd></div>
-<div><dt>配套</dt><dd>USB 数据线、带方向刻度的夹座、隔振垫。先读录音设备描述符，记录固件、采样率与通道映射。四个麦克风不保证四路原始 USB 音轨。</dd></div>
-<div><dt>事件</dt><dd>按键授权后取 3 个独立声段，每段只标一次。先用语音校准方向，再单测提示音。低置信度只留音频，静音或丢流置 UNKNOWN。</dd></div>
-<div><dt>验收</dt><dd>固定 1 m，每隔 30° 录 3 次，共 36 次。报告环形角误差中位数、无方向次数和误报。静音再做 3 次，新增录音须为 0。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/respeaker_44mm_introduction/">阵列与固件</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#array">GitHub 卡片 ↗</a></div>
+    <p class="kicker">ARRAY · 声场记录</p>
+    <h3>维修台上响了一声，来自左边的电源，还是右边的测试仪？</h3>
+    <p>带时间标记的声音片段与候选方向。</p>
+    <p>四个拾音孔分布在方形面板四角，中心距暂按 44 × 44 mm，水平边距 6 mm、垂直边距 7 mm。四条独立声道采用等长导音孔和软胶隔振，静音键放在侧面。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>4 个数字麦克风，44 mm 麦间距作为布阵参考。四路 48 kHz、16 bit PCM 的原始净数据率约为 3.07 Mbit/s。</p><p>距声源 1 m，每隔 30° 录制三次。分别测手持、桌面以及主机扬声器播放时的角度误差和底噪。检查静音和拔除后采集状态。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="ARRAY">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#array">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=ARRAY#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
-<article class="pack-card" id="card-CLIMATE" data-rule="{&quot;label&quot;: &quot;低湿窗口数&quot;, &quot;unit&quot;: &quot;个低湿窗口&quot;, &quot;count&quot;: 2, &quot;threshold&quot;: 2, &quot;desc&quot;: &quot;设下限 45 %RH，三个窗口中位数为 48、43、42 %RH。&quot;}">
+<article class="pack-card" id="card-CLIMATE" data-name="微气候">
+  <figure>
+    <img src="assets/packs/CLIMATE.svg" width="336" height="318" alt="CLIMATE 背视和侧视草图，38 × 54 × 11 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">CLIMATE / P0 · DIY</span>
-    <h3>育苗架湿度下降，是空气变干了，还是机身发热影响了探头？</h3>
-    <ul><li><a href="https://www.seeedstudio.com/Grove-Temp-Humi-Sensor-SHT40-p-5384.html">1 × Grove SHT40 · 101021032</a></li><li><a href="https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html">1 × XIAO ESP32S3 · 113991114</a></li></ul>
-    <p class="wire mono">SHT40 → 3.3 V I²C → XIAO ESP32S3 → USB CDC → C1</p>
-    <button type="button" class="btn primary try-pack" data-try="CLIMATE">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=CLIMATE#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>探头板 20 × 40 mm。Seeed 标称温度 ±0.2 °C、相对湿度 ±1.8 %RH。装壳后需重新评估误差。</dd></div>
-<div><dt>供电</dt><dd>XIAO 由 USB 5 V 供电。传感器选 3.3 V。模块资料给出平均 32 µA、空闲 1.2 µA，不含桥板、稳压和 USB。</dd></div>
-<div><dt>安装</dt><dd>探头移至通风白色百叶罩，首件离机身 100 mm，避开阳光和手掌。背夹只留桥板。传感器开口远离胶、壳壁与冷凝路径。</dd></div>
-<div><dt>配套</dt><dd>Grove 转接线接 SDA D4、SCL D5、3V3、GND。首轮 100 kHz，核对上拉电压和总线波形。长距离改为近端采集后传数字事件。</dd></div>
-<div><dt>事件</dt><dd>每 10 s 取样，每分钟计算一次湿度中位数，连续观察 3 分钟。每窗至少 4 个有效点。统计低于用户下限的窗口，缺窗置 UNKNOWN。</dd></div>
-<div><dt>验收</dt><dd>与独立参考表并排稳定 15 min，再各做 15 min 熄屏与高负载实验。记录两阶段温差偏移，变化超过 0.5 °C 就重做隔热。拔线不得报 0 %RH。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/Grove-SHT4x/">SHT40 参数</a> · <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/">桥板引脚</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#climate">GitHub 卡片 ↗</a></div>
+    <p class="kicker">CLIMATE · 微气候</p>
+    <h3>育苗盘附近的空气有多湿？把探头移离亮屏发热的机身，再量一次。</h3>
+    <p>同一时间轴上的温度、相对湿度与测点位置。</p>
+    <p>上端设置通风百叶，测量端通过窄颈和开槽与电源区隔开。预留短线分体探头，首轮在距机身 100 mm 处做对照。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>传感器级精度参考 ±0.2 °C 和 ±1.8 %RH。探头板的初始占位参考 20 × 40 mm，整机精度需另测。</p><p>同参考仪并排稳定 15 分钟，比较熄屏、亮屏与推理负载的偏差。重复贴背和分体两种安装，记录自热漂移与恢复时间。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="CLIMATE">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#climate">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=CLIMATE#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
-<article class="pack-card" id="card-WATCH" data-rule="{&quot;label&quot;: &quot;有变化的照片对&quot;, &quot;unit&quot;: &quot;组变化&quot;, &quot;count&quot;: 1, &quot;threshold&quot;: 2, &quot;desc&quot;: &quot;三组时间相邻的照片中，只有一组检测到局部变化。&quot;}">
+<article class="pack-card" id="card-WATCH" data-name="定点观察">
+  <figure>
+    <img src="assets/packs/WATCH.svg" width="336" height="318" alt="WATCH 背视和侧视草图，42 × 54 × 16 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">WATCH / P1 · Vision</span>
-    <h3>镜头对准灯下白布。第二天，只复查出现变化的照片对。</h3>
-    <ul><li><a href="https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html">1 × XIAO ESP32S3 Sense · 113991115</a></li></ul>
-    <p class="wire mono">定焦镜头 → XIAO ESP32S3 Sense → Wi-Fi 局域网 → rePhone</p>
-    <button type="button" class="btn primary try-pack" data-try="WATCH">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=WATCH#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>含扩展板 21 × 17.8 × 15 mm。按定焦 OV5640 设计，到货读取传感器 ID，过渡批次可能为 OV3660。先用自带双摄验证取景需求。</dd></div>
-<div><dt>供电</dt><dd>USB-C 5 V。官方 Webcam Web 示例平均约 140 mA，抓拍峰值约 347 mA，折合约 0.70 / 1.74 W。独立支架用独立电源。</dd></div>
-<div><dt>安装</dt><dd>旋转夹固定到灯架，遮光罩外沿不入画。先试 150 / 300 / 600 mm 三个工作距离，按目标占画面比例和清晰度选定。15 mm 未计支架、插头和散热片。</dd></div>
-<div><dt>配套</dt><dd>数字相机支架、供电线与匹配天线。Wi-Fi 仅走受控局域网，演示用官方相机示例。停用附件麦克风。USB 直出 UVC 视频仍需额外固件验证。</dd></div>
-<div><dt>事件</dt><dd>每 5 s 一帧，锁曝光或记录曝光值。排除整幅画面的亮度突变，再比较同一区域的相邻帧。保留时间与原帧对，缺帧标 UNKNOWN，不自动判定物种。</dd></div>
-<div><dt>验收</dt><dd>拍 10 组静止、10 组移动和 10 组光照变化的照片对，分别报告误触发和漏检。另拔电一次，断连期间不重复上一次照片。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/">相机批次与功耗</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#watch">GitHub 卡片 ↗</a></div>
+    <p class="kicker">WATCH · 定点观察</p>
+    <h3>月蛾什么时候落在灯下，又停留了多久？</h3>
+    <p>同一视角下的到访、停留和离开画面，保留原始时间。</p>
+    <p>圆形短遮光罩设在外侧上部，镜头光轴独立于主机双摄。可调支座锁紧后保留取景刻度，遮光罩计入最大厚度。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>以 500 万像素定焦镜头为光学参考。先比较 150、300 和 600 mm 工作距离。示例间隔 5 秒，连续一小时可得到 720 帧。</p><p>同一机位拍静物、局部移动和整幅亮度变化各 10 组。检查遮挡、焦点和时间连续性，并对照主机双摄的取景效果。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="WATCH">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#watch">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=WATCH#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
-<article class="pack-card" id="card-THERMAL" data-rule="{&quot;label&quot;: &quot;温升超限窗口数&quot;, &quot;unit&quot;: &quot;个温升超限窗口&quot;, &quot;count&quot;: 2, &quot;threshold&quot;: 2, &quot;desc&quot;: &quot;以 5 °C 为示例温升阈值，三个窗口分别为 +2、+6、+7 °C。&quot;}">
+<article class="pack-card" id="card-THERMAL" data-name="热分布">
+  <figure>
+    <img src="assets/packs/THERMAL.svg" width="336" height="318" alt="THERMAL 背视和侧视草图，44 × 52 × 15 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">THERMAL / P1 · Vision</span>
-    <h3>同一块开发板换了散热片，原来的热点还在吗？对比同负载下的热图。</h3>
-    <ul><li><a href="https://www.seeedstudio.com/Grove-Thermal-Imaging-Camera-IR-Array-MLX90640-55-degree-p-4335.html">1 × Grove MLX90640 55° · 114020141</a></li><li><a href="https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html">1 × XIAO ESP32S3 · 113991114</a></li></ul>
-    <p class="wire mono">MLX90640 → I²C 0x33 → XIAO ESP32S3 → USB CDC → C1</p>
-    <button type="button" class="btn primary try-pack" data-try="THERMAL">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=THERMAL#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>32 × 24 像素，55° × 35°，标称刷新率 0.5–64 Hz。0.5 m 处的几何视场约 521 × 315 mm，按 2d × tan(FOV/2) 估算。</dd></div>
-<div><dt>供电</dt><dd>该 SKU 产品页为 3.0–3.6 V、约 18 mA。系列 Wiki 表列 3.3–5 V。两者取交集，探头和 I²C 均用 3.3 V，约 59 mW 仅计探头。</dd></div>
-<div><dt>安装</dt><dd>探头装在前伸开窗座，避开手和机身热气流。窗口不加普通透明盖板。锁定距离和角度，在机外固定支架上做首次标定。</dd></div>
-<div><dt>配套</dt><dd>Grove 转接线接 D4 / D5、3V3、GND。目标 4 张完整温度帧/s，每像素 16 位，净载荷 6,144 B/s。实测双子帧拼接与丢帧。</dd></div>
-<div><dt>事件</dt><dd>以 5 s 为一窗，每窗至少 16 张完整帧。每个有效窗口比较指定区域中位数与基线的差值，连续取 3 窗。遮挡、有效帧不足或基线未就绪置 UNKNOWN。只作相对比较。</dd></div>
-<div><dt>验收</dt><dd>在 0.5 m 固定漫反射靶，采 60 s，目标 240 张整帧。报告实际帧率、坏点与漂移。断开探头后，旧热图必须标为过期。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/Grove-Thermal-Imaging-Camera-IR-Array/">系列对照</a> · <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/">桥板引脚</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#thermal">GitHub 卡片 ↗</a></div>
+    <p class="kicker">THERMAL · 热分布</p>
+    <h3>换了散热片，最热的位置移动了吗？</h3>
+    <p>相同负载、机位与色标下的一对温度分布图。</p>
+    <p>红外窗口设在外侧，避开机身热风与手掌。探头和主板分区，前窗先采用开放结构，保护材料需验证对应波段的透过率。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>32 × 24 热像素，参考视场 55° × 35°。0.5 m 距离的视场约 521 × 315 mm。按每秒 4 张完整温度帧、每像素 16 bit 计算，净载荷 6,144 B/s。</p><p>固定距离、角度和表面材质，静置后连续采集 60 秒。核对实际完整帧数、坏点与漂移，重复装壳前后测试。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="THERMAL">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#thermal">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=THERMAL#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
-<article class="pack-card" id="card-MESH" data-rule="{&quot;label&quot;: &quot;延迟报到次数&quot;, &quot;unit&quot;: &quot;次报到延迟&quot;, &quot;count&quot;: 1, &quot;threshold&quot;: 2, &quot;desc&quot;: &quot;三次报到中一次迟到。勾选记录缺失，模拟最后一包已过期。&quot;}">
+<article class="pack-card" id="card-MESH" data-name="野外报到">
+  <figure>
+    <img src="assets/packs/MESH.svg" width="336" height="318" alt="MESH 背视和侧视草图，42 × 68 × 12 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">MESH / P1 · Radio</span>
-    <h3>野外小组最后一次报到是什么时候？显示最近收到的序号和时间，保留失联状态。</h3>
-    <ul><li><a href="https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html">1 × Wio-SX1262 with XIAO ESP32S3 · 102010611</a></li></ul>
-    <p class="wire mono">独立同频节点 ⇢ LoRa ⇢ SX1262 → SPI → XIAO ESP32S3 → USB CDC → C1</p>
-    <button type="button" class="btn primary try-pack" data-try="MESH">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=MESH#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>套件板面 21 × 17.8 mm，射频覆盖 862–930 MHz。首版仅验证点对点报到。定位、网关和多跳路由均需另行实现。</dd></div>
-<div><dt>供电</dt><dd>USB-C 5 V。分别记录待机、接收与发射峰值，注明频段、发射功率、空中时长和固件版本。禁止用待机值推算整机续航。</dd></div>
-<div><dt>安装</dt><dd>顶部非金属支架固定匹配的 U.FL 天线，馈线做应力释放。对比裸板、装壳和手握时的丢包率。只在当地允许的频段和条件下验证。</dd></div>
-<div><dt>配套</dt><dd>同套件再备 1 套作独立对端，另配两端匹配天线和对端电源。接收端只保存匿名节点 ID、递增序号、RSSI、SNR 和接收时间。</dd></div>
-<div><dt>事件</dt><dd>示例每 60 s 报到。在线时统计最近 3 个报到是否比约定时间晚 10 s 以上。超过 180 s 没有新报文显示上次时间并置 UNKNOWN，不能由此推断人员位置。</dd></div>
-<div><dt>验收</dt><dd>在固定点各收 30 包，再暂停对端 3 min 以上。记录收包率、重复包和恢复时间。旧序号重放不得刷新最近报到时间。无固定距离承诺。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/">套件规格</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#mesh">GitHub 卡片 ↗</a></div>
+    <p class="kicker">MESH · 野外报到</p>
+    <h3>林间没有蜂窝覆盖，在哪个时间点收到了队友最后一条报到？</h3>
+    <p>节点代号、接收时间、序号和链路质量。</p>
+    <p>顶部伸出一段非金属天线窗，射频板紧靠馈点。天线净空与屏蔽区分开，握持区留在下部。图示尺寸仅含背包主体与天线窗。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>低速 LoRa 收发作为无线参考。首轮按两个独立节点、每条 32 字节应用数据评估。频段、发射功率和占空比随区域版本确定。</p><p>固定两端位置，在裸板、合壳和握持状态各接收 30 包。记录丢包、重复、时延及发射电流，对端停机后核对最后有效接收时间。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="MESH">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#mesh">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=MESH#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
-<article class="pack-card" id="card-STATION" data-rule="{&quot;label&quot;: &quot;超过参考线次数&quot;, &quot;unit&quot;: &quot;次风速超过参考线&quot;, &quot;count&quot;: 2, &quot;threshold&quot;: 2, &quot;desc&quot;: &quot;用 8 m/s 作演示参考线，三次读取为 7、9、10 m/s。数据仅用于演示。&quot;}">
+<article class="pack-card" id="card-STATION" data-name="气象站接入">
+  <figure>
+    <img src="assets/packs/STATION.svg" width="336" height="318" alt="STATION 背视和侧视草图，46 × 62 × 17 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">STATION / P1 · DIY</span>
-    <h3>雪场巡检时，读取固定气象站的风速与更新时间。拔线后让过期状态一眼可见。</h3>
-    <ul><li><a href="https://www.seeedstudio.com/RS485-Breakout-Board-for-XIAO-p-6306.html">1 × RS485 Breakout Board for XIAO · 113991354</a></li><li><a href="https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html">1 × XIAO ESP32C3 · 113991054</a></li><li><a href="https://wiki.seeedstudio.com/Getting_Started_with_SenseCAP_ONE_Compact_Weather_Sensor/">1 × SenseCAP ONE S1000 V2 · 101991024</a></li></ul>
-    <p class="wire mono">S1000 V2 → M12 / RS-485 Modbus RTU → XIAO RS485 → ESP32C3 → USB → C1</p>
-    <button type="button" class="btn primary try-pack" data-try="STATION">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=STATION#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>站体 SKU 101991024，V1 为 101990902。M12 八针线转 A / B / GND。按站体配置核对地址、串口参数、风速寄存器和单位。</dd></div>
-<div><dt>供电</dt><dd>桥板提供 5 V 或 12 V 输入选项。原型仅从 XIAO USB 5 V 给桥板供电，先核对开关与反灌。站体和加热器按站点手册独立供电，禁止接入手机电源。</dd></div>
-<div><dt>安装</dt><dd>背包只装桥板。端子朝下，线缆夹在固定底座，预留滴水弯。首版用于干燥同地台架。户外长线需另验隔离、防浪涌和防水。</dd></div>
-<div><dt>配套</dt><dd>另备站体配套 M12 线、站点电源和固定架。按官方例程用 D5 RX / D4 TX、自动换向。9600 8N1 仅作桥板示例，最终跟随站点配置。只读输入寄存器。</dd></div>
-<div><dt>事件</dt><dd>每 10 s 请求一次。对比最近三次有效风速与用户设置，不把无效值换算为静风。连续两次超时标为过期，返回 UNKNOWN。</dd></div>
-<div><dt>验收</dt><dd>与站点配置工具分时读取同一稳定量，核对单位和缩放。回放 30 条已知记录及两次超时，核对过期标记与恢复。不可并挂两个主站。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/XIAO-RS485-Expansion-Board/">转接板与例程</a> · <a href="https://wiki.seeedstudio.com/Getting_Started_with_SenseCAP_ONE_Compact_Weather_Sensor/">站点接线与协议</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#station">GitHub 卡片 ↗</a></div>
+    <p class="kicker">STATION · 气象站接入</p>
+    <h3>野雪教练出发前，怎样把固定站点的风速记录和现场笔记放在一起？</h3>
+    <p>带站点编号、时间、单位和读数来源的气象记录。</p>
+    <p>下方设置带锁接口与线缆固定点。背包只容纳通信和隔离电路，站体、支架与站点电源独立安装。线束由固定支架承重。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>参考 RS-485 与 Modbus RTU。首轮按单站、每 10 秒采一次评估。串口配置、寄存器与单位由实际站点确认。</p><p>先在室内台架与站点工具分时核对 30 组读数，再检查断线、重连与时间同步。户外使用前另验浪涌、密封与接地。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="STATION">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#station">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=STATION#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
-<article class="pack-card" id="card-TRACE" data-rule="{&quot;label&quot;: &quot;未见到位信号的周期&quot;, &quot;unit&quot;: &quot;个周期未到位&quot;, &quot;count&quot;: 1, &quot;threshold&quot;: 1, &quot;desc&quot;: &quot;完整日志中，三次分拣有一次未见到位信号。勾选记录缺失模拟采集器溢出。&quot;}">
+<article class="pack-card" id="card-TRACE" data-name="机器记录">
+  <figure>
+    <img src="assets/packs/TRACE.svg" width="336" height="318" alt="TRACE 背视和侧视草图，46 × 62 × 17 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">TRACE / P0 · DIY</span>
-    <h3>机械臂三次分拣中，哪一次缺少到位信号？把台架日志与动作时间对齐。</h3>
-    <ul><li><a href="https://www.seeedstudio.com/Seeed-Studio-CAN-Bus-Breakout-Board-for-XIAO-and-QT-Py-p-5702.html">1 × CAN Bus Breakout Board for XIAO · 105100001</a></li><li><a href="https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html">1 × XIAO ESP32S3 · 113991114</a></li></ul>
-    <p class="wire mono">台架 CAN → SN65HVD230 → MCP2515 → SPI → XIAO ESP32S3 → USB CDC → C1</p>
-    <button type="button" class="btn primary try-pack" data-try="TRACE">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=TRACE#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>MCP2515 控制器、SN65HVD230 收发器，经典 CAN 最高 1 Mbit/s。P1 可配置 120 Ω 终端，默认开路。无 CAN FD 或电气隔离承诺。</dd></div>
-<div><dt>供电</dt><dd>USB 5 V 供 XIAO，核对扩展板电源脚。总线不向手机供电。首件只接受独立低压测试台，不接车辆、生产机械或带电现场。</dd></div>
-<div><dt>安装</dt><dd>接线端子向外，护罩分隔线头与主板。双绞线在台架端固定。先复核测试台已有两端终端，旁路记录器默认不再增加终端。</dd></div>
-<div><dt>配套</dt><dd>另备两节点测试台和独立分析仪。先离线复放日志。实物须实现只听模式并验证上电、复位和掉电均无发送与 ACK。未验证前保持物理断开。</dd></div>
-<div><dt>事件</dt><dd>按三个已知周期核对到位事件。只有完整记录内的超时才计一次异常。记录器溢出或时钟不同步置 UNKNOWN，禁止自动控制机械臂。</dd></div>
-<div><dt>验收</dt><dd>基准台架生成 1,000 帧并比对时间、遗漏与重复。独立分析仪核对所有电源状态，任何主动发送或 ACK 均停止接入。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/xiao-can-bus-expansion/">控制器与终端</a> · <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/">桥板引脚</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#trace">GitHub 卡片 ↗</a></div>
+    <p class="kicker">TRACE · 机器记录</p>
+    <h3>Johnny 的机械臂有一颗螺钉没入盘。把到位信号和落料画面对齐，回看那一秒。</h3>
+    <p>带时间戳的设备记录与对应视频帧。</p>
+    <p>沿用线缆朝下的外形，采用不同防误插键位。接口区、隔离区和记录区分开，外侧护边保护插头，拉力由台架固定点承担。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>以经典 CAN 最高 1 Mbit/s 为总线设计参考。首轮测试 1,000 帧，分别核对顺序、时间偏差和记录缺口。</p><p>独立台架上由分析仪核对冷启动、复位、掉电均无发送与应答，再比对帧序号和时间偏差。未验证前仅使用离线记录。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="TRACE">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#trace">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=TRACE#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
-<article class="pack-card" id="card-COMPUTE" data-rule="{&quot;label&quot;: &quot;空盘候选窗口数&quot;, &quot;unit&quot;: &quot;个空盘窗口&quot;, &quot;count&quot;: 2, &quot;threshold&quot;: 3, &quot;desc&quot;: &quot;三组检测结果为有料、空盘、空盘。把阈值改成 2，观察提醒。&quot;}">
+<article class="pack-card" id="card-COMPUTE" data-name="边缘视觉">
+  <figure>
+    <img src="assets/packs/COMPUTE.svg" width="336" height="318" alt="COMPUTE 背视和侧视草图，52 × 66 × 15 mm">
+    <figcaption>背视与侧视 · 外形假设，待试装</figcaption>
+  </figure>
   <div class="pack-info">
-    <span class="mono">COMPUTE / P2 · Compute</span>
-    <h3>工位料盘是否空了？先让小板报检测框，再比较它与主机直接推理的成本。</h3>
-    <ul><li><a href="https://www.seeedstudio.com/Grove-Vision-AI-Module-V2-p-5851.html">1 × Grove Vision AI Module V2 · 101021112</a></li><li><a href="https://www.seeedstudio.com/Grove-Vision-AI-V2-Kit-p-5852.html">1 × OV5647-62 CSI · 114110127</a></li><li><a href="https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html">1 × XIAO ESP32S3 · 113991114</a></li></ul>
-    <p class="wire mono">OV5647-62 → CSI → Grove Vision AI V2 → I²C 0x62 → XIAO ESP32S3 → USB CDC → C1</p>
-    <button type="button" class="btn primary try-pack" data-try="COMPUTE">用这组样例试规则 ↓</button>
-    <a class="pack-url" href="https://256ericpan.github.io/rephone2027/?pack=COMPUTE#backpacks">本款链接 ↗</a>
-  </div>
-  <div class="pack-details">
-    <dl><div><dt>器件</dt><dd>Himax WiseEye2 HX6538，双 Cortex-M55 与 Ethos-U55。独立 CSI 相机另配。0x62 为结果接口，图像调试走模块 USB 串口。</dd></div>
-<div><dt>供电</dt><dd>拟从 XIAO USB 5 V 单点供电，按套件接法核对板间电源。调试时分开验证两块板，禁止未经确认并接双 USB 供电。整套峰值待测。</dd></div>
-<div><dt>安装</dt><dd>镜头独立定位，CSI 软排线做圆弧与固定压片，避开卡扣。保留烧录口和复位键。先测堆叠高度，再决定平铺还是叠放。</dd></div>
-<div><dt>配套</dt><dd>匹配的 CSI 排线、镜头固定座。用 Seeed SSCMA 库读检测框、类别和分数。记录模型版本、量化方式和输入尺寸，默认不保存现场原图。</dd></div>
-<div><dt>事件</dt><dd>先在固定 ROI 内验证自备料盘模型。每秒取 5 帧，至少 4 帧判空才计 1 次候选，连续取 3 个窗口。模型未加载、图像过暗或结果超时置 UNKNOWN。附加板的算力不与主机 TOPS 相加。</dd></div>
-<div><dt>验收</dt><dd>各取 50 张有料和空盘图，固定划分与标注。两条路径分别报告误报、漏报、端到端 P95 和每次正确事件能耗。无明确收益则保留主机方案。</dd></div></dl>
-    <div class="ref"><a href="https://wiki.seeedstudio.com/Grove-vision-ai-v2-camera-supported/">相机支持</a> · <a href="https://wiki.seeedstudio.com/grove_vision_ai_v2_software_support/">结果接口</a> · <a href="https://wiki.seeedstudio.com/grove_vision_ai_v2/">安装说明</a> · <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#compute">GitHub 卡片 ↗</a></div>
+    <p class="kicker">COMPUTE · 边缘视觉</p>
+    <h3>工作台上的料盘还剩多少零件？让镜头旁的处理器先给出候选位置。</h3>
+    <p>带位置、置信度和模型版本的检测结果。</p>
+    <p>镜头和计算区分置。背面以纵向筋条扩大换热面积，内部导热片避开握持区与镜头座。镜头窗口和散热筋计入最大厚度。</p>
+    <details><summary>参数参考与验证方法</summary>
+      <p>参考独立视觉处理器与 500 万像素相机。以 320 × 320 RGB 输入、每秒 5 帧作为比较工况，8 bit 每通道的未压缩图像约 1.54 MB/s。</p><p>固定 50 张有料和 50 张空盘图，比较主机与背包两条路径的准确率、P95 延迟、单次正确推理能耗与连续运行温升。</p>
+    </details>
+    <div class="pack-actions">
+      <button type="button" class="btn primary" data-choose="COMPUTE">用这款写实验卡 ↓</button>
+      <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md#compute">设计说明 ↗</a>
+      <a href="https://256ericpan.github.io/rephone2027/?pack=COMPUTE#backpacks">本款链接</a>
+    </div>
   </div>
 </article>
 </div>
 <!-- AUTO:END -->
-      <div class="resources">
-        <a href="hardware/BOM.csv" download>下载核心料表 CSV ↓</a>
-        <a href="https://github.com/256ericpan/rephone2027/tree/main/hardware/fit">两款试装量规 · STL / OpenSCAD</a>
-        <a href="https://github.com/256ericpan/rephone2027/blob/main/hardware/README.md">安装与供电检查</a>
-      </div>
-      <details class="faq2"><summary>尺寸依据与打样顺序</summary>
-        <div class="faq-body">斜线为试装量规，绿色为板框。P0 先测声学、温漂与台架只听，P1 测现场连接，P2 再评估外置推理的收益。主机背部没有麦克风。M.2 两槽的针脚、总线和供电仍需确认。
-        <a href="assets/fit.svg"><img src="assets/fit.svg" alt="XIAO 和 Grove SHT40 的同尺度尺寸图，以及 reSpeaker 麦间距" width="1200" height="432" loading="lazy"></a></div>
-      </details>
+      <p class="tblnote">A1 构想 · 图中为宽 × 高 × 最大厚度，单位 mm。尺寸供比较，工程结构与实际性能待验证。<a href="hardware/dimensions.csv" download>下载参数对照表 ↓</a></p>
     </div>
   </section>
-  <section class="section" id="simulator" aria-labelledby="sim-title">
+  <section class="section" id="journey" aria-labelledby="journey-title">
     <div class="container">
       <div class="section-head">
-        <p class="kicker">02 · TRY A RULE</p>
-        <h2 id="sim-title">什么时候该打断你？</h2>
-        <p class="lead">用三个观察窗口试一次。调整次数与阈值，或从<a href="#backpacks">背包选型</a>载入样例。这里使用手动输入，未连接传感器、模型或真实通话。</p>
+        <p class="kicker">03 · FROM APPLICATION TO SHIPPING</p>
+        <h2 id="journey-title">从申请到第一份作品</h2>
+        <p class="lead">正式报名入口与条款待公布。现在可以先写一张实验卡，想想收到样机后的第一周要做什么。</p>
       </div>
-      <div class="sim">
-        <div class="panel">
-          <h3>场景</h3>
-          <div class="seg" role="group" aria-label="选择场景" id="scenario-seg">
-            <button type="button" data-scenario="tests" aria-pressed="false">开发板测试</button>
-            <button type="button" data-scenario="rebot" aria-pressed="true">机械臂分拣</button>
-            <button type="button" data-scenario="field" aria-pressed="false">晨间观察</button>
-            <button type="button" data-scenario="" id="pack-scenario" aria-pressed="false" hidden></button>
-          </div>
-          <p class="field-note" id="scenario-desc" tabindex="-1">观察三颗螺钉是否全部入盘。</p>
-
-          <div class="sim-row">
-            <div><span class="label" id="count-label">未入盘件数</span><br><span class="hint">0–3，满足条件的观察次数</span></div>
-            <div class="seg" role="group" aria-label="数量" id="count-seg">
-              <button type="button" data-count="0" aria-pressed="false">0</button>
-              <button type="button" data-count="1" aria-pressed="true">1</button>
-              <button type="button" data-count="2" aria-pressed="false">2</button>
-              <button type="button" data-count="3" aria-pressed="false">3</button>
-            </div>
-          </div>
-          <div class="sim-row">
-            <div><span class="label">阈值 threshold</span><br><span class="hint">达到这个数量就提醒</span></div>
-            <div class="seg" role="group" aria-label="阈值" id="threshold-seg">
-              <button type="button" data-threshold="1" aria-pressed="false">1</button>
-              <button type="button" data-threshold="2" aria-pressed="true">2</button>
-              <button type="button" data-threshold="3" aria-pressed="false">3</button>
-            </div>
-          </div>
-          <div class="sim-row">
-            <label class="toggle"><input type="checkbox" id="quiet"> 勿扰（quiet）</label>
-            <label class="toggle"><input type="checkbox" id="missing"> 记录缺失（missing）</label>
-          </div>
-        </div>
-        <div class="result" id="result" data-code="LOG" role="status" aria-live="polite">
-          <span class="code" id="res-code">LOG</span>
-          <span class="zh" id="res-zh">只记日志</span>
-          <span class="desc" id="res-desc">未达到阈值，先记下来。</span>
-          <span class="trace" id="res-trace">missing=false → count(1) &lt; threshold(2) → LOG</span>
-        </div>
+      <div class="journey">
+        <article class="stage">
+          <div class="idrow"><span class="sid">S1</span><span class="date">1/1 – 1/31</span></div>
+          <h3>发现 · 申请</h3>
+          <p>选一个现场，写出任务和七天内可复测的实验。申请计划于北京时间 1 月 31 日 23:59 截止。</p>
+          <span class="take">带走 ▸ 本地实验卡草稿</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S2</span><span class="date">1/25 – 2/10</span></div>
+          <h3>评审 · 确认</h3>
+          <p>双人独立评分（痛点 30 / 必须上硬件 25 / 7 天实验 25 / 复测材料 20）。满 70 分进入讨论。同分优先考虑新场景与接口。</p>
+          <span class="take">带走 ▸ 评审结果</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S3</span><span class="date">2 月 – T−7</span></div>
+          <h3>等待 · 共创 <span class="mono" style="font-size:11px;color:var(--muted)">Build While Waiting</span></h3>
+          <p>带上你的场景，试按键布局、核对背包尺寸，或找同伴复测实验步骤。</p>
+          <span class="take">带走 ▸ 等待期任务卡</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S4</span><span class="date">T−7</span></div>
+          <h3>发货前确认</h3>
+          <p>确认收件信息、键位与语言。入选后付费购买并保留样机，正式版推出后计划另赠一台。</p>
+          <span class="take">带走 ▸ 开箱任务卡</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S5</span><span class="date">T → D21</span></div>
+          <h3>收货 · 第一周实验</h3>
+          <p>D2 首启回访 → D7 第一份可复现实验 → D21 发布作品或失败记录。失败也可署名。</p>
+          <span class="take">带走 ▸ 第一份可复现记录</span>
+        </article>
+        <article class="stage">
+          <div class="idrow"><span class="sid">S6</span><span class="date">D21 – D90</span></div>
+          <h3>分享 · 复测</h3>
+          <p>把过程交给同行重做，记录第一次遇到的困难。把键位与背包建议带回下一版。</p>
+          <span class="take">带走 ▸ 作品卡署名 · 下一批</span>
+        </article>
       </div>
-      <div class="sim-actions">
-        <button class="btn primary" type="button" id="carry-rule">把这条规则带进实验卡 ↓</button>
-        <button class="btn" type="button" id="download-rule">下载规则 JSON</button>
-        <button class="btn" type="button" id="import-rule">导入规则</button>
-        <input id="rule-file" type="file" accept=".json,application/json" hidden>
-        <button class="btn ghost" id="reset-rule" type="button">重置示例</button>
-      </div>
-      <p id="import-message" role="status"></p>
-      <p class="footnote">依次判断　缺失 → UNKNOWN　·　低于阈值 → LOG　·　已达阈值且勿扰 → DIGEST　·　其余 → CALL。分享规则只包含场景、次数、阈值与两个开关。</p>
+      <p class="journey-note">T ＝ 发货周（2027 Q1，按样机就绪情况）。D ＝ 收货日。所有时间以官方确认为准。</p>
     </div>
   </section>
 
-<section class="section" id="specs" aria-labelledby="specs-title">
+  <section class="section" id="specs" aria-labelledby="specs-title">
     <div class="container">
-      <div class="section-head"><p class="kicker">03 / HOST　·　R4</p><h2 id="specs-title">主机与选配件</h2>
-        <p class="lead">以下是主机设计目标。性能、并发能力和量产配置待样机验证。</p>
+      <div class="section-head"><p class="kicker">04 · SPECIFICATIONS</p>
+        <h2 id="specs-title">主机规格</h2><p class="lead">R4 设计目标 · 性能与量产配置待样机验证。</p>
       </div>
-      <div class="spec-layout">
-        <figure><img src="assets/hand-2027.jpg" width="2047" height="1151" alt="rePhone 单手握持概念图" loading="lazy" data-zoom>
-        <figcaption>外观参考 · 背包断电更换</figcaption></figure>
-        <dl class="host">
-          <div><dt>平台</dt><dd>Linux · DSH Runtime。RK3576，4 × A72 最高 2.2 GHz + 4 × A53 最高 2.0 GHz，Mali-G52 MC3，NPU 最高 6 TOPS INT8。</dd></div>
-          <div><dt>存储</dt><dd>8 GB LPDDR5 + 64 GB eMMC，最低选配 4 + 32 GB。microSD / SIM 组合卡槽，并用方式待核。</dd></div>
-          <div><dt>屏幕</dt><dd>4.0 英寸 AMOLED，1080 × 1240，800 nits，五点触控目标。</dd></div>
-          <div><dt>输入</dt><dd>54 键全键盘、电源键、Agent 键、自定义开关和侧滑触摸条。组合键参考 Omarchy。</dd></div>
-          <div><dt>音频</dt><dd><strong>主机 2 个普通麦克风，背部 0 个。</strong> 扬声器 1 W。四麦阵列仅在可选 <a href="?pack=ARRAY#backpacks">ARRAY 背包</a>。</dd></div>
-          <div><dt>影像</dt><dd>2 × IMX219，单摄 800 万像素、1080p30。双路同步与深度能力待测。</dd></div>
-          <div><dt>连接</dt><dd>Wi-Fi 6、蓝牙 5.4、NFC。M.2 Key B 与 Key M 各 1 个。蜂窝和 LoRa 属于扩展方向。</dd></div>
-          <div><dt>USB-C 1</dt><dd>USB 3.2 Gen 1，5 Gbps，DP 1.4 Alt Mode、PD、OTG、Host / Device。</dd></div>
-          <div><dt>USB-C 2</dt><dd>USB 2.0，480 Mbps，PD、传输与调试。双口同时供电待测。</dd></div>
-          <div><dt>电池</dt><dd>3000 mAh。续航按整机负载与背包组合分别验证。</dd></div>
-        </dl>
-      </div>
+      <div class="tablewrap"><table class="spec"><thead><tr><th>项目</th><th>设计目标</th></tr></thead><tbody>
+        <tr><td>平台</td><td>Linux · DSH Runtime。RK3576，4 × A72 最高 2.2 GHz + 4 × A53 最高 2.0 GHz，Mali-G52 MC3，NPU 最高 6 TOPS INT8。</td></tr>
+        <tr><td>存储</td><td>8 GB LPDDR5 + 64 GB eMMC，最低选配 4 + 32 GB。microSD / SIM 组合卡槽，并用方式待核。</td></tr>
+        <tr><td>屏幕</td><td>4.0 英寸 AMOLED，1080 × 1240，800 nits，五点触控目标。</td></tr>
+        <tr><td>输入</td><td>54 键全键盘、电源键、Agent 键、自定义开关和侧滑触摸条。计划提供可选的 Omarchy 风格键位预设。</td></tr>
+        <tr><td>音频</td><td><strong>主机 2 个普通麦克风，背部 0 个。</strong> 扬声器 1 W。四麦阵列仅在可选 <a href="?pack=ARRAY#backpacks">ARRAY 背包</a>。</td></tr>
+        <tr><td>影像</td><td>2 × IMX219，单摄 800 万像素、1080p30。双路同步与深度能力待测。</td></tr>
+        <tr><td>连接</td><td>Wi-Fi 6、蓝牙 5.4、NFC。M.2 Key B 与 Key M 各 1 个。蜂窝和 LoRa 属于扩展方向。</td></tr>
+        <tr><td>USB-C 1</td><td>USB 3.2 Gen 1，5 Gbps，DP 1.4 Alt Mode、PD、OTG、Host / Device。</td></tr>
+        <tr><td>USB-C 2</td><td>USB 2.0，480 Mbps，PD、传输与调试。双口同时供电待测。</td></tr>
+        <tr><td>电池</td><td>3000 mAh。续航按整机负载与背包组合分别验证。</td></tr>
+      </tbody></table></div>
     </div>
   </section>
   <section class="section" id="roadmap" aria-labelledby="roadmap-title">
     <div class="container">
-      <div class="section-head"><p class="kicker">04 / EARLY ACCESS</p><h2 id="roadmap-title">第一周，你想验证什么？</h2>
-      <p class="lead">先写一个能复测的实验。正式报名入口与条款待公布，本页只生成本地草稿。</p></div>
-      <div class="journey" id="journey">
-        <article class="stage"><span class="date">2027.01.01 → 01.31</span><h3>申请计划</h3><p>北京时间 1 月 31 日 23:59 截止。申请免费，名额待定。提交前准备好痛点、现有替代方案和 7 天实验。</p></article>
-        <article class="stage"><span class="date">REVIEW / 100</span><h3>两位评审独立打分</h3><p>痛点与替代 30 分，硬件必要性 25 分，7 天实验 25 分，复测材料 20 分。达到 70 分进入讨论，同分优先覆盖新场景与接口。</p></article>
-        <article class="stage"><span class="date">2027 Q1 · TARGET</span><h3>样机交付目标</h3><p>入选后付费购买样机，价格待定。计划保留样机，正式版推出后另赠一台。以正式条款和样机就绪情况为准。</p></article>
+      <div class="section-head">
+        <p class="kicker">05 · ROADMAP &amp; STATUS</p>
+        <h2 id="roadmap-title">路线图与状态。</h2>
+        <p class="lead">当前可以查看设计并准备实验。硬件接口、样机和工程文件按验证进度更新。</p>
       </div>
-      <p class="journey-note">收货第 2 天回访首启，第 7 天复测，第 21 天分享作品或失败记录。</p>
-      <div class="community" id="community"><div><h3>Build 00　·　Johnny 什么时候应该来电？</h3><p>三颗螺钉，一颗没入盘。把阈值从 2 改成 1，导出规则给同伴，再试一次记录缺失。</p></div><a class="btn dark" href="https://github.com/256ericpan/rephone2027/issues/new?template=backpack.md">提交复测记录 ↗</a></div>
+      <div class="tablewrap">
+        <table class="spec">
+          <thead><tr><th>阶段</th><th>状态</th><th>证据 / 下一步</th></tr></thead>
+          <tbody>
+            <tr><td>背包设计</td><td><span class="badge2 ok">✅ 可查看</span></td><td><a href="#backpacks">八款概念背包与外形假设</a></td></tr>
+            <tr><td>主机和定制模组</td><td><span class="badge2 wip">🔄 设计中</span></td><td>验证握持、装配、功耗与温升</td></tr>
+            <tr><td>公告 · Early Access 开放</td><td><span class="badge2 plan">📅 2027-01-01</span></td><td>确认报名页与条款后发出</td></tr>
+            <tr><td>申请截止</td><td><span class="badge2 plan">📅 2027-01-31 23:59</span></td><td>UTC+8，2 月 1 日 00:00 停收</td></tr>
+            <tr><td>Early Access 发货</td><td><span class="badge2 plan">🎯 目标 2027 Q1</span></td><td>视入选与样机就绪情况</td></tr>
+            <tr><td>工程发布（硬件 / 固件 / SDK）</td><td><span class="badge2 tbd">⏳ 待定</span></td><td>许可逐项确认后分批开放</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tblnote">✅ 现在就能拿到 / 🔄 正在做 / 📅 已排期但未发生 / ⏳ 尚未确定。</p>
+    </div>
+  </section>
+
+  <section class="section" id="community" aria-labelledby="community-title">
+    <div class="container">
+      <div class="section-head"><p class="kicker">06 · COMMUNITY SHOWCASE</p>
+        <h2 id="community-title">社区作品墙</h2><p class="lead">从一个可以交给同伴重做的实验开始。</p></div>
+      <div class="show-grid">
+        <article class="build-card">
+          <span class="btag">BUILD 00 · 团队实验构想</span>
+          <h3>Johnny 的第三颗螺钉去哪了？</h3>
+          <p>三次抓取，料盘里只有两颗螺钉。把到位信号和落料画面对齐，回到夹爪张开的那一秒。</p>
+          <p>同伴只看这份记录，能找到那颗螺钉吗？</p>
+          <div class="demo"><span>TRACE</span><span>时间戳</span><span>视频回放</span></div>
+        </article>
+        <div>
+          <ol class="steps3">
+            <li><b>① 留下现场</b>　写清机位、时间和可重复的操作。</li>
+            <li><b>② 交给同伴</b>　让另一位观察者独立复核，记录意见不同的地方。</li>
+            <li><b>③ 分享结果</b>　带上版本、现象和已去除个人信息的记录。失败也欢迎。</li>
+          </ol>
+          <p class="tblnote"><a href="https://github.com/256ericpan/rephone2027/issues/new?template=backpack.md">提交作品或复测记录 ↗</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head"><p class="kicker">07 · FAQ</p><h2 id="faq-title">常见问题</h2></div>
+      <div class="faq-grid">
+        <div><p class="lead">还有疑问？欢迎到 <a href="https://github.com/256ericpan/rephone2027/issues">GitHub Issues</a> 一起讨论。</p></div>
+        <div>
+          <details class="faq2" open><summary>rePhone 是什么？</summary><div class="faq-body">一台为常驻 Agent 设计的口袋 Linux 终端。你可以把它留在工作台或观察点，回来后直接翻看现场记录。</div></details>
+          <details class="faq2"><summary>跨物种通信器能翻译动物语言吗？</summary><div class="faq-body">目前的重点是留下可复核的现场照片和声音。动物语言翻译仍是探索方向。</div></details>
+          <details class="faq2"><summary>背包内部如何设计？</summary><div class="faq-body">每款都将重新设计电路、连接和外壳。现有设备只用于参考外形与参数。主机背部没有麦克风，四麦阵列仅在选配的 ARRAY 内。</div></details>
+          <details class="faq2"><summary>现在可以购买吗？</summary><div class="faq-body">计划于 2027 年 1 月开放 Early Access 申请，目标第一季度按样机就绪情况发货。价格与正式条款待公布。</div></details>
+          <details class="faq2"><summary>实验卡保存在哪里？</summary><div class="faq-body">草稿只保存在当前浏览器，清除站点数据后无法恢复。可以下载留存。正式报名另行开放。</div></details>
+        </div>
+      </div>
     </div>
   </section>
   <section class="section" id="application" aria-labelledby="app-title">
     <div class="container">
       <div class="section-head">
-        <p class="kicker">05 / EXPERIMENT CARD</p>
+        <p class="kicker">08 · EARLY ACCESS · 实验卡</p>
         <h2 id="app-title">写一张实验卡</h2>
         <p class="lead">只保存在此浏览器。生成草稿不会提交报名，联系方式可留空。</p>
       </div>
@@ -625,22 +737,22 @@
             <li>说明现有办法哪里不够用。</li>
             <li>写出一次成功和一次断连时应该看到的结果。</li>
           </ol>
-          <p>从<a href="#simulator" style="color:var(--lime)">规则演示</a>带入条件，或直接填写。</p>
-          <div class="kv">分享时使用独立的规则 JSON。<br>实验卡可能包含联系方式，请勿公开上传。</div>
+          <p>从<a href="#backpacks" style="color:var(--lime)">背包设计</a>带入一款背包，或直接填写。</p>
+          <div class="kv">实验卡可能包含联系方式，请勿公开上传。</div>
         </aside>
         <div class="form-card">
           <form id="exp-form" novalidate>
             <ol class="stepper" id="stepper" aria-label="填写进度">
               <li aria-current="step">1 方向</li>
               <li>2 实验卡</li>
-              <li>3 键位与背包</li>
+              <li>3 背包与键位</li>
               <li>4 7 天实验</li>
               <li>5 完成</li>
             </ol>
 
             <section class="step-panel" data-step="0" aria-labelledby="step1-title">
               <h3 id="step1-title">先选一个方向</h3>
-              <p class="sub">选择一个主要身份。当前规则会随实验卡一起保存。</p>
+              <p class="sub">选择一个主要身份。</p>
               <div class="radio-cards" role="radiogroup" aria-label="参与方向">
                 <label class="radio-card"><input type="radio" name="direction" value="现场观察"><b>现场观察</b><span>带一条能匿名分享的手记</span></label>
                 <label class="radio-card"><input type="radio" name="direction" value="软件开发"><b>软件开发</b><span>改一个输入条件并写下预期</span></label>
@@ -651,45 +763,38 @@
             </section>
 
             <section class="step-panel" data-step="1" aria-labelledby="step2-title" hidden>
-              <h3 id="step2-title">实验卡 · Agent Native</h3>
+              <h3 id="step2-title">你的现场任务</h3>
               <p class="sub">每个问题用一句话回答。</p>
               <div class="field">
                 <label class="flabel" for="q1">① 最近 30 天，你想让 Agent 替你留在现场的一件事是什么？</label>
-                <textarea id="q1" name="q1" required placeholder="让它在测试台等那组跑完，有一项失败就叫我。"></textarea>
+                <textarea id="q1" name="q1" required placeholder="我想回看月蛾落在白布上的那一刻。"></textarea>
               </div>
               <div class="field">
                 <label class="flabel" for="q2">② 现在怎么解决？为什么不够？</label>
-                <textarea id="q2" name="q2" required placeholder="例如每次离开工位后，都得重新连接远程桌面。"></textarea>
+                <textarea id="q2" name="q2" required placeholder="现在录一整夜的视频，第二天要从头找。"></textarea>
               </div>
               <div class="field">
-                <label class="flabel" for="q-when">③ 你希望它什么时候找你？</label>
-                <select id="q-when" name="when" required>
-                  <option value="">请选择……</option>
-                  <option value="CALL">CALL · 现在找我（模拟来电）</option>
-                  <option value="DIGEST">DIGEST · 稍后摘要</option>
-                  <option value="LOG">LOG · 只记日志，别打扰</option>
-                  <option value="UNKNOWN">UNKNOWN · 记录缺失时，先等补齐</option>
-                </select>
-                <textarea id="q-msg" name="whenNote" style="margin-top:.45rem" placeholder="什么时刻该找我、什么时刻别打扰（可留空）"></textarea>
+                <label class="flabel" for="q-evidence">③ 你希望留下什么，方便回来后核对？</label>
+                <textarea id="q-evidence" name="evidence" required placeholder="到访前后的照片、拍摄时间和一行观察笔记。"></textarea>
               </div>
             </section>
 
             <section class="step-panel" data-step="2" aria-labelledby="step3-title" hidden>
-              <h3 id="step3-title">键位与背包（都可跳过）</h3>
-              <p class="sub">记录你最想保留的键位、背包和参与方式。</p>
+              <h3 id="step3-title">背包与键位（都可跳过）</h3>
+              <p class="sub">记录你背包想法、键位偏好和参与方式。</p>
+              <fieldset class="field">
+                <legend>选择想试的背包</legend>
+                <select id="pack-choice" name="pack" aria-label="背包型号"><option value="">还没想好</option></select>
+                <input type="text" id="slot" name="slotPlan" style="margin-top:.45rem" placeholder="安装、线缆、供电或插槽建议（可留空）">
+              </fieldset>
               <div class="field">
-                <label class="flabel" for="key-keep">Omarchy · 最想留下的一颗键</label>
+                <label class="flabel" for="key-keep">最想留下的一颗键</label>
                 <select id="key-keep" name="keyKeep">
                   <option value="">请选择……</option>
                   <option>ESC</option><option>TAB</option><option>CTRL</option><option>SHIFT</option><option>ENTER</option><option>SPACE</option><option>SUPER</option><option>方向键</option><option>Fn 层</option>
                 </select>
                 <input type="text" id="key-change" name="keyChange" style="margin-top:.45rem" placeholder="最想改的一颗键 / 想加回的一颗键（选填）">
               </div>
-              <fieldset class="field">
-                <legend>选择想试的背包</legend>
-                <select id="pack-choice" name="pack" aria-label="背包型号"><option value="">还没想好</option></select>
-                <input type="text" id="slot" name="slotPlan" style="margin-top:.45rem" placeholder="安装、线缆、供电或插槽建议（可留空）">
-              </fieldset>
               <div class="field">
                 <label class="flabel" for="oss">开源 · 你愿意先做哪一件？</label>
                 <select id="oss" name="oss">
@@ -704,7 +809,7 @@
               <p class="sub">请用一句话告诉复测者如何重复实验。</p>
               <div class="field">
                 <label class="flabel" for="q-test">别人 7 天内能照着复现的一个测试（一句话）</label>
-                <textarea id="q-test" name="test" required placeholder="把阈值从 2 改成 1，导出的 JSON 交给朋友，看到 CALL。"></textarea>
+                <textarea id="q-test" name="test" required placeholder="固定机位拍摄一晚。两人独立标注月蛾到访时间，核对每次记录。"></textarea>
               </div>
               <div class="field">
                 <label class="flabel" for="email">邮箱（选填，仅保存在本地）</label>
@@ -719,9 +824,7 @@
               <div class="success">
                 <h3 id="step5-title">本地实验卡已生成，尚未报名。</h3>
                 <div class="id" id="app-id">rePhone-0000</div>
-                <div class="ring">按你的规则：<b id="succ-code">LOG</b><span id="succ-zh">只记日志</span></div>
-                <p class="sub" id="succ-desc">未达到阈值，先记下来。</p>
-                <p>请保管好本地草稿。需要同伴复测时，回到<a href="#simulator">规则演示</a>单独下载规则。</p>
+                <p>请保存好这份实验计划。对外分享前请先删除联系方式和其他个人信息。</p>
                 <h3 style="font-size:.95rem">你的实验卡 JSON（可复制 / 下载）</h3>
                 <pre id="json-preview" aria-label="实验卡 JSON 预览"></pre>
                 <div class="form-actions">
@@ -746,62 +849,62 @@
     </div>
   </section>
 
-<section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="container faq-grid">
-      <div><p class="kicker">06 / FAQ</p><h2 id="faq-title">动手前的几个问题</h2></div>
-      <div>
-        <details class="faq2"><summary>rePhone 能直接打电话、翻译动物语言吗？</summary><div class="faq-body">当前定位是为 Agent 设计的口袋 Linux 终端。CALL 为规则模拟结果。跨物种观察从可回听、可核对的现场记录起步，尚无动物语言翻译能力。</div></details>
-        <details class="faq2"><summary>已经有 XIAO，能直接装进背包吗？</summary><div class="faq-body">可以先用<a href="https://github.com/256ericpan/rephone2027/tree/main/hardware/fit">试装量规</a>核对板框。上机前还要确认排针、供电、散热、安装空间和软件。现有模块不可按 M.2 槽名直接插接。</div></details>
-        <details class="faq2"><summary>没有真机可以做什么？</summary><div class="faq-body">在<a href="#backpacks">背包选型</a>中选一款，试运行它的样例。下载规则 JSON，请同伴导入并复测。也可以提交键位、安装或文档反馈。</div></details>
-        <details class="faq2"><summary>实验卡保存在哪？</summary><div class="faq-body">仅保存在当前浏览器，清除站点数据会丢失草稿。正式申请另行开放。实验卡可能包含个人信息，复测时只分享规则文件。</div></details>
-        <details class="faq2"><summary>项目的开放范围与许可是什么？</summary><div class="faq-body">目前公开网页代码、背包选型、试装量规和规则样例。后续按规则、设备适配、系统和机械设计分批发布。项目级许可待定，产品图片及第三方资料需单独核对使用权。</div></details>
+  <section class="section" id="truth" aria-labelledby="truth-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">09 · WHAT WE CAN SAY TODAY</p>
+        <h2 id="truth-title">今天开放了什么？</h2>
+        <p class="lead">项目仍在开发中，各类文件的许可将分别确认。</p>
+      </div>
+      <div class="truth-grid">
+        <ul class="truth-list">
+          <li><b>现在可以查看</b>　网页源码、八款背包草图、参数对照表和实验卡。</li>
+          <li><b>正在设计</b>　主机、背盖、内部定制模组与连接接口。</li>
+          <li><b>计划分批发布</b>　应用示例、设备适配、系统镜像和机械源文件。</li>
+          <li><b>正式报名</b>　以正式入口与条款为准。本地实验卡不会提交申请。</li>
+        </ul>
+        <div class="gh-card">
+          <h3>源码与后续更新</h3>
+          <p>本页与后续更新都在这个公开仓库里；也欢迎在 Issues 里丢问题。</p>
+          <span class="repo">github.com/256ericpan/rephone2027</span>
+          <a class="btn" href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">打开 GitHub 仓库 ↗</a>
+          <p style="font-size:11.5px;color:rgba(255,255,255,.55)">rePhone 2027 · Interspecies Communicator · 概念稿 · 产品能力、规格与时间以实测与官方确认为准。</p>
+        </div>
       </div>
     </div>
   </section>
+
 </main>
-<footer id="truth">
+
+<footer>
   <div class="container footer-grid">
-    <p><strong>rePhone 2027</strong> · Redefine the next phone, for every species, everywhere.<br>工程预研 · 主机 R4 / 背包 A0 · 设计与交付计划待验证</p>
+    <div>
+      <p><strong>rePhone 2027</strong> · Redefine the next phone, for every species, everywhere.<br>
+      第一波 · 开发者社区 · 概念稿 · 开发中。本页所有产品能力、尺寸与时间均为设计目标 / 概念参考，尚待实测与确认。页面数据仅作演示。</p>
+    </div>
     <div class="footer-links">
-      <a href="#top">回到顶部 ↑</a><a href="https://github.com/256ericpan/rephone2027">GitHub ↗</a>
-      <a href="https://www.seeedstudio.com/">Seeed Studio ↗</a>
+      <a href="#keywords">四个关键词</a>
+      <a href="#backpacks">背包设计</a>
+      <a href="#journey">申请 → 发货</a>
+      <a href="#application">实验卡</a>
+      <a href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </footer>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="查看大图"><img alt=""></div>
+
 <script>
 (function () {
   'use strict';
-
-  /* ---------- 规则模拟器 ---------- */
-  var SC = {
-    tests: { desc: '统计三项开发板测试中的失败数。', countLabel: '失败项数', unit: '项失败' },
-    rebot: { desc: '观察三颗螺钉是否全部入盘。', countLabel: '未入盘件数', unit: '件未入盘' },
-    field: { desc: '从三段晨间录音中标出值得回听的片段。', countLabel: '候选声段数', unit: '段候选声段' }
-  };
-  var sim = { scenario: 'rebot', count: 1, threshold: 2, quiet: false, missing: false };
-
   var el = function (id) { return document.getElementById(id); };
-  var segButtons = function (container, attr) {
-    return Array.prototype.slice.call(document.querySelectorAll('#' + container + ' button[' + attr + ']'));
-  };
-
-// Each card owns a three-observation scenario. Switching cards alone
-  // leaves the user's rule untouched until the explicit Try action.
   var packButtons = Array.from(document.querySelectorAll('[data-pack]'));
-  var packNames = {};
-  var own = function (obj, key) { return Object.prototype.hasOwnProperty.call(obj, key); };
+  var packNames = Object.create(null);
   packButtons.forEach(function (btn) {
     var id = btn.dataset.pack;
     var card = el('card-' + id);
-    var rule = JSON.parse(card.dataset.rule);
-    var key = id.toLowerCase();
-    packNames[id] = btn.lastChild.textContent;
-    SC[key] = { desc: rule.desc, countLabel: rule.label, unit: rule.unit };
-    var option = document.createElement('option');
-    option.value = id;
-    option.textContent = id + ' · ' + packNames[id];
-    el('pack-choice').appendChild(option);
+    packNames[id] = card.dataset.name;
+    el('pack-choice').add(new Option(id + ' · ' + packNames[id], id));
     btn.addEventListener('click', function () {
       selectPack(id);
       try {
@@ -809,14 +912,13 @@
         url.searchParams.set('pack', id);
         url.hash = 'backpacks';
         history.replaceState(null, '', url);
-      } catch (_) { /* file previews may disallow URL changes */ }
+      } catch (_) { /* Local previews can restrict URL changes. */ }
     });
-    card.querySelector('.try-pack').addEventListener('click', function () {
-      sim = { scenario:key, count:rule.count, threshold:rule.threshold, quiet:false, missing:false };
+    card.querySelector('[data-choose]').addEventListener('click', function () {
       el('pack-choice').value = id;
-      renderSim();
-      location.hash = 'simulator';
-      el('scenario-desc').focus({preventScroll:true});
+      saveDraft();
+      showStep(0);
+      el('application').scrollIntoView({block:'start'});
     });
   });
   function selectPack(id) {
@@ -827,28 +929,8 @@
     });
   }
   var requested = new URLSearchParams(location.search).get('pack');
-  selectPack(own(packNames, requested) ? requested : 'ARRAY');
-  el('swap-photo').addEventListener('click', function () {
-    var img = el('hero-image');
-    var hand = img.src.endsWith('body-2027.jpg');
-    img.src = 'assets/' + (hand ? 'hand' : 'body') + '-2027.jpg';
-    img.alt = hand ? 'rePhone 手持概念图' : 'rePhone 正背面概念图';
-    this.textContent = hand ? '查看正背面 ↔' : '查看手持图 ↔';
-  });
+  selectPack(requested && packNames[requested] ? requested : 'ARRAY');
 
-  function ruleData() {
-    return {format:'call-me-when/1', scenario:sim.scenario, count:sim.count,
-            threshold:sim.threshold, quiet:sim.quiet, missing:sim.missing};
-  }
-  function readRule(d) {
-    if (!d || d.format !== 'call-me-when/1' || typeof d.scenario !== 'string' ||
-        !own(SC, d.scenario) || !Number.isInteger(d.count) || d.count < 0 || d.count > 3 ||
-        !Number.isInteger(d.threshold) || d.threshold < 1 || d.threshold > 3 ||
-        typeof d.quiet !== 'boolean' || typeof d.missing !== 'boolean') {
-      throw new Error('Invalid rule');
-    }
-    return {scenario:d.scenario,count:d.count,threshold:d.threshold,quiet:d.quiet,missing:d.missing};
-  }
   function download(data, name) {
     var blob = new Blob([data], {type:'application/json'});
     var url = URL.createObjectURL(blob);
@@ -860,97 +942,6 @@
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
   }
-  el('download-rule').addEventListener('click', function () {
-    download(JSON.stringify(ruleData(), null, 2), 'rephone-' + sim.scenario + '.json');
-    el('import-message').textContent = '已生成规则文件，只含场景和判断条件。';
-  });
-  el('import-rule').addEventListener('click', function () { el('rule-file').click(); });
-  el('rule-file').addEventListener('change', async function () {
-    var file = this.files[0];
-    if (!file) return;
-    try {
-      if (file.size > 4096) throw new Error('Too large');
-      sim = readRule(JSON.parse(await file.text()));
-      renderSim();
-      el('import-message').textContent = '已按文件中的条件重新计算结果。';
-    } catch (_) {
-      el('import-message').textContent = '请选择网页导出的规则 JSON（4 KB 以内），请勿上传实验卡。';
-    } finally {
-      this.value = '';
-    }
-  });
-  el('reset-rule').addEventListener('click', function () {
-    sim = {scenario:'rebot',count:1,threshold:2,quiet:false,missing:false};
-    renderSim();
-  });
-
-  function evaluate(s) {
-    if (s.missing) {
-      return { code: 'UNKNOWN', zh: '数据缺失，等补齐',
-        desc: '等待新记录，保留上次有效时间。',
-        trace: 'missing = true → UNKNOWN' };
-    }
-    if (s.count < s.threshold) {
-      return { code: 'LOG', zh: '只记日志',
-        desc: '未达到阈值，先记下来。',
-        trace: 'count(' + s.count + ') < threshold(' + s.threshold + ') → LOG' };
-    }
-    if (s.quiet) {
-      return { code: 'DIGEST', zh: '稍后摘要',
-        desc: '达到阈值，但正在勿扰 —— 先攒着，稍后给摘要。',
-        trace: 'count ≥ threshold，quiet = true → DIGEST' };
-    }
-    return { code: 'CALL', zh: '模拟来电',
-      desc: '达到阈值，且不在勿扰 —— 现在找你。',
-      trace: 'count(' + s.count + ') ≥ threshold(' + s.threshold + ')，quiet = false → CALL' };
-  }
-
-  function renderSim() {
-    var sc = SC[sim.scenario];
-    var pack = sim.scenario.toUpperCase();
-    var pick = el('pack-scenario');
-    if (own(packNames, pack)) {
-      pick.hidden = false;
-      pick.dataset.scenario = sim.scenario;
-      pick.textContent = pack + ' · ' + packNames[pack];
-    }
-    el('import-message').textContent = '';
-    el('scenario-desc').textContent = sc.desc;
-    el('count-label').textContent = sc.countLabel;
-    segButtons('scenario-seg', 'data-scenario').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-scenario') === sim.scenario));
-    });
-    segButtons('count-seg', 'data-count').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-count')) === sim.count));
-    });
-    segButtons('threshold-seg', 'data-threshold').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-threshold')) === sim.threshold));
-    });
-    el('quiet').checked = sim.quiet;
-    el('missing').checked = sim.missing;
-    var r = evaluate(sim);
-    var box = el('result');
-    box.setAttribute('data-code', r.code);
-    el('res-code').textContent = r.code;
-    el('res-zh').textContent = r.zh;
-    el('res-desc').textContent = r.desc;
-    el('res-trace').textContent = r.trace;
-    return r;
-  }
-
-  segButtons('scenario-seg', 'data-scenario').forEach(function (b) {
-    b.addEventListener('click', function () { sim.scenario = b.getAttribute('data-scenario'); renderSim(); });
-  });
-  segButtons('count-seg', 'data-count').forEach(function (b) {
-    b.addEventListener('click', function () { sim.count = Number(b.getAttribute('data-count')); renderSim(); });
-  });
-  segButtons('threshold-seg', 'data-threshold').forEach(function (b) {
-    b.addEventListener('click', function () { sim.threshold = Number(b.getAttribute('data-threshold')); renderSim(); });
-  });
-  el('quiet').addEventListener('change', function () { sim.quiet = this.checked; renderSim(); });
-  el('missing').addEventListener('change', function () { sim.missing = this.checked; renderSim(); });
-  renderSim();
-
   /* ---------- 实验卡 ---------- */
   var form = el('exp-form');
   var panels = Array.prototype.slice.call(form.querySelectorAll('.step-panel'));
@@ -982,24 +973,21 @@
   }
   function collect() {
     return {
-      format: 'rephone-expcard/1',
+      format: 'rephone-expcard/2',
       appId: el('app-id').textContent,
       direction: dirVal(),
       reviewer: el('reviewer').checked,
       agentNative: {
         task: el('q1').value.trim(),
         now: el('q2').value.trim(),
-        when: el('q-when').value,
-        whenNote: el('q-msg').value.trim()
+        evidence: el('q-evidence').value.trim()
       },
-      omarchy: { keepKey: el('key-keep').value, changeKey: el('key-change').value.trim() },
+      keyboard: { keepKey: el('key-keep').value, changeKey: el('key-change').value.trim() },
       backpack: { module: el('pack-choice').value, slotPlan: el('slot').value.trim() },
       openSource: el('oss').value,
       sevenDayTest: el('q-test').value.trim(),
       email: el('email').value.trim(),
-      consents: { contact: el('consent').checked, publicCredit: el('public-ok').checked, qa: el('qa-ok').checked },
-      rule: ruleData(),
-      ruleResult: evaluate(sim).code
+      consents: { contact: el('consent').checked, publicCredit: el('public-ok').checked, qa: el('qa-ok').checked }
     };
   }
 
@@ -1015,18 +1003,18 @@
       el('reviewer').checked = !!d.reviewer;
       el('q1').value = (d.agentNative && d.agentNative.task) || '';
       el('q2').value = (d.agentNative && d.agentNative.now) || '';
-      el('q-when').value = (d.agentNative && d.agentNative.when) || '';
-      el('q-msg').value = (d.agentNative && d.agentNative.whenNote) || '';
-      el('key-keep').value = (d.omarchy && d.omarchy.keepKey) || '';
-      el('key-change').value = (d.omarchy && d.omarchy.changeKey) || '';
+      el('q-evidence').value = (d.agentNative && d.agentNative.evidence) || '';
+      // Read earlier drafts without importing obsolete interaction preferences.
+      var keyboard = d.keyboard || Object.values(d).find(function (field) {
+        return field && typeof field.keepKey === 'string';
+      }) || {};
+      el('key-keep').value = keyboard.keepKey || '';
+      el('key-change').value = keyboard.changeKey || '';
       var choice = d.backpack && d.backpack.module;
-      if (choice && !own(packNames, choice)) {
+      if (choice && !packNames[choice]) {
         el('pack-choice').add(new Option('旧版方向 · ' + choice, choice));
       }
       el('pack-choice').value = choice || '';
-      if (d.rule) {
-        try { sim = readRule(d.rule); renderSim(); } catch (_) {}
-      }
       el('slot').value = (d.backpack && d.backpack.slotPlan) || '';
       el('oss').value = d.openSource || '';
       el('q-test').value = d.sevenDayTest || '';
@@ -1044,7 +1032,7 @@
     if (n === 1) {
       if (!el('q1').value.trim()) return { ok: false, msg: '请写下 ① 想让 Agent 留在现场的一件事。', el: el('q1') };
       if (!el('q2').value.trim()) return { ok: false, msg: '请写下 ② 现在怎么解决、为什么不够。', el: el('q2') };
-      if (!el('q-when').value) return { ok: false, msg: '请选择 ③ 你希望它什么时候找你。', el: el('q-when') };
+      if (!el('q-evidence').value.trim()) return { ok: false, msg: '请写下 ③ 希望留下的记录。', el: el('q-evidence') };
     }
     if (n === 3) {
       if (!el('q-test').value.trim()) return { ok: false, msg: '请写一句「7 天内别人能照着复现的一个测试」。', el: el('q-test') };
@@ -1075,13 +1063,10 @@
       d.appId = 'rePhone-' + String(Math.floor(1000 + Math.random() * 9000));
       el('app-id').textContent = d.appId;
     }
-    var r = evaluate(sim);
-    el('succ-code').textContent = r.code;
-    el('succ-zh').textContent = r.zh;
-    el('succ-desc').textContent = r.desc;
     el('json-preview').textContent = JSON.stringify(d, null, 2);
     try { localStorage.setItem(SUBMIT_KEY, JSON.stringify(d)); } catch (e) {}
     showStep(4);
+    form.scrollIntoView({block:'start'});
   }
 
   el('btn-next').addEventListener('click', nextStep);
@@ -1094,7 +1079,6 @@
     try { localStorage.removeItem(DRAFT_KEY); localStorage.removeItem(SUBMIT_KEY); } catch (e) {}
     form.reset();
     el('json-preview').textContent = '';
-    el('q-msg').dataset.auto = '';
     el('app-id').textContent = 'rePhone-0000';
     showStep(0);
   });
@@ -1110,22 +1094,6 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(function () { el('copy-json').textContent = '已复制 ✓'; setTimeout(function () { el('copy-json').textContent = '复制 JSON'; }, 1500); });
     }
-  });
-
-  /* 模拟器 → 实验卡 */
-  el('carry-rule').addEventListener('click', function () {
-    var r = evaluate(sim);
-    var step = dirVal() ? 1 : 0;
-    el('q-when').value = r.code;
-    var pack = sim.scenario.toUpperCase();
-    if (own(packNames, pack)) el('pack-choice').value = pack;
-    if (!el('q-msg').value.trim() || el('q-msg').value === el('q-msg').dataset.auto) {
-      el('q-msg').value = el('q-msg').dataset.auto = SC[sim.scenario].countLabel + '，阈值 ' + sim.threshold + '。' + r.zh + '。';
-    }
-    saveDraft();
-    showStep(step);
-    form.scrollIntoView({ block: 'start' });
-    if (step === 1) el('q1').focus({ preventScroll: true });
   });
 
   var initializing = true;

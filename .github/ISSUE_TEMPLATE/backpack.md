@@ -9,8 +9,8 @@ title: "[Backpack] "
 
 ### Setup / 测试条件
 
-- Pack ID, SKU, board revision and firmware / 背包、料号、板卡与固件版本
-- Simulation, bench or device / 网页模拟、台架或真机
+- Backpack, prototype revision and firmware / 背包、原型与固件版本
+- Concept, bench or device / 设计构想、台架或真机
 - Power source and wiring / 电源与实际接线
 - Dimensions, clearance and cable path / 实测外形、净空与线缆
 

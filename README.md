@@ -1,69 +1,90 @@
 <div align="center">
 
-# rePhone 2027
+# 📱 rePhone 2027
 
-**Interspecies Communicator · Give your agent its own phone.**
+**Interspecies Communicator — a phone for your Agent**
 
-[简体中文](README_zh.md)　·　[Explore backpacks](https://256ericpan.github.io/rephone2027/#backpacks)　·　[Try a rule](https://256ericpan.github.io/rephone2027/#simulator)　·　[Early Access](#early-access)
+**Redefine the next phone, for every species, everywhere.**
 
-<a href="https://256ericpan.github.io/rephone2027/"><img src="assets/body-2027.jpg" alt="Front and back concept views of rePhone with a physical keyboard and removable cover" width="900"></a>
+<img src="./assets/body-2027.jpg" alt="rePhone 2027 concept reference — transparent shell, lime-yellow keys, screen + keyboard, swappable rear module" width="900">
 
-<sub>Concept render　 /　 Linux　 /　 RK3576　 /　 54 physical keys　 /　 Removable backpacks</sub>
+[![Stage: Concept · Early Access](https://img.shields.io/badge/Stage-Concept%20%C2%B7%20Early%20Access-B08A2E.svg)](#roadmap)
+[![Platform: RK3576 · 6 TOPS NPU](https://img.shields.io/badge/Platform-RK3576%20%C2%B7%206%20TOPS%20NPU-205791.svg)](#specs)
+[![OS: Linux + DSH Runtime](https://img.shields.io/badge/OS-Linux%20%2B%20DSH%20Runtime-0E7490.svg)](#specs)
+[![Keyboard · 54 keys](https://img.shields.io/badge/Keyboard-54%20keys-6B4A9C.svg)](#specs)
+[![Backpack · 8 concepts](https://img.shields.io/badge/Backpack-8%20concepts-A14C23.svg)](#backpacks)
+
+**Developer community · Open Source Roadmap · Pocket Linux · Swappable Backpacks · Agent Native**
+
+🌐 [Landing Page](https://256ericpan.github.io/rephone2027/) · 🎒 [Explore Backpacks](https://256ericpan.github.io/rephone2027/#backpacks) · 📝 [Early Access](https://256ericpan.github.io/rephone2027/#application) · 🗺️ [Roadmap](#roadmap) · 💬 [Issues](https://github.com/256ericpan/rephone2027/issues)
+
+[English](README.md) · [简体中文](README_zh.md)
 
 </div>
 
-Leave rePhone at the workbench. When the arm misses a screw, should your agent log it, save it for later, or call you? **You set the rule.** Swap the backpack to follow a different signal, from a sound cue to a weather reading.
+---
 
-> **Developer preview** · The browser demo and design files are available now. The handheld and its backpack integrations are engineering targets awaiting bench tests.
+> **Concept · In development**　Hardware specifications and backpack dimensions are design targets.
 
-## Try it in a minute
+## 📑 Contents
 
-Open [Johnny’s sorting task](https://256ericpan.github.io/rephone2027/#simulator) or open [index.html](index.html) locally after cloning. One of three screws missed the tray.
+- [📖 Introduction](#intro)
+- [🧭 The Four Pillars](#pillars)
+- [🗺️ Roadmap & Status](#roadmap)
+- [⚙️ Specifications](#specs)
+- [🎒 Swappable Backpack](#backpacks)
+- [🌟 Community Showcase](#community)
+- [📝 Early Access](#early-access)
+- [🧱 What Is Open Today](#open)
+- [❓ FAQ](#faq)
+- [📄 License](#license)
+- [🙌 Acknowledgments](#credits)
+- [☎ Contact](#contact)
 
-| Change one thing at a time | Result |
-| --- | --- |
-| Start with one miss and a threshold of two | **LOG** records the miss |
-| Lower the threshold to one | **CALL** simulates a call |
-| Turn on quiet mode | **DIGEST** holds the alert |
-| Mark the observation missing | **UNKNOWN** waits for evidence |
+---
 
-Export the rule JSON and have a teammate import it. The demo uses sample events and runs locally. It makes no calls, controls no hardware and runs no sensor models. The interactive page is in Chinese.
+<a id="intro"></a>
 
-## Swappable backpacks
+## 📖 Introduction
 
-Each design starts with a Seeed Studio part. Follow a **build** for wiring, power, mounting, test criteria and sources, or select a **sample** to try its alert rule.
+**rePhone 2027** is a pocket Linux terminal for agents that stay on the job. It brings an **agent relay**, a **private workspace** and a **field recorder** into one handheld.
 
-| Build | Reference hardware | Sample |
-| --- | --- | --- |
-| [ARRAY](hardware/README.md#array) | reSpeaker XVF3800 · 4 mics, 44 mm pitch | [Locate a sound cue](https://256ericpan.github.io/rephone2027/?pack=ARRAY#backpacks) |
-| [CLIMATE](hardware/README.md#climate) | Grove SHT40 · 20 × 40 mm | [Compare humidity windows](https://256ericpan.github.io/rephone2027/?pack=CLIMATE#backpacks) |
-| [WATCH](hardware/README.md#watch) | XIAO ESP32S3 Sense · fixed-focus camera | [Review a moth visit](https://256ericpan.github.io/rephone2027/?pack=WATCH#backpacks) |
-| [THERMAL](hardware/README.md#thermal) | Grove MLX90640 · 32 × 24, 55° × 35° | [Compare hot spots](https://256ericpan.github.io/rephone2027/?pack=THERMAL#backpacks) |
-| [MESH](hardware/README.md#mesh) | Wio-SX1262 + XIAO ESP32S3 · LoRa peer | [Check the last report](https://256ericpan.github.io/rephone2027/?pack=MESH#backpacks) |
-| [STATION](hardware/README.md#station) | XIAO RS485 + external SenseCAP ONE S1000 V2 | [Spot a stale reading](https://256ericpan.github.io/rephone2027/?pack=STATION#backpacks) |
-| [TRACE](hardware/README.md#trace) | XIAO CAN · MCP2515 + SN65HVD230 | [Review a bench log](https://256ericpan.github.io/rephone2027/?pack=TRACE#backpacks) |
-| [COMPUTE](hardware/README.md#compute) | Grove Vision AI V2 + OV5647-62 | [Flag an empty tray](https://256ericpan.github.io/rephone2027/?pack=COMPUTE#backpacks) |
+**You take your phone. rePhone stays in the field.**
 
-[Parts list with SKUs](hardware/BOM.csv) · [Printable fit gauges](hardware/fit/) · [Submit a field test](https://github.com/256ericpan/rephone2027/issues/new?template=backpack.md)
+At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she wants to see the moment a moon moth landed, how long it stayed and when it flew away. With a different backpack, the same handheld can go back to Johnny’s bench to match a robot arm’s movements to footage of the parts tray.
 
-A0 uses USB or a local network for initial tests. Both M.2 slots stay free. The carrier, pinout and power budget still need validation. The base unit has **two ordinary microphones and none on the back**. The four-mic array belongs to the optional ARRAY backpack.
+<a id="pillars"></a>
 
-<details>
-<summary><strong>Compare the board outlines before printing</strong></summary>
+## 🧭 The Four Pillars
 
-![Top views of XIAO and Grove SHT40 test gauges and the 44 mm microphone spacing reference](assets/fit.svg)
+| Pillar | Design goal | Join in |
+| :--- | :--- | :--- |
+| 🔓 **Open Source Roadmap** | Release apps, adapters, system software and mechanical designs in stages | [Follow the releases](#open) |
+| ⌨️ **Pocket Linux** | Type commands on 54 physical keys and dock at a display | [See the handheld concept](assets/hand-2027.jpg) |
+| 🎒 **Swappable Backpacks** | Fit a dedicated lens, microphone array or field interface | [Compare eight designs](#backpacks) |
+| 🤖 **Agent Native** | Assign a task from the keyboard and review the original images, audio or device records | [Plan a seven-day experiment](https://256ericpan.github.io/rephone2027/#application) |
 
-The hatched areas show the gauges. The 44 mm value describes microphone spacing. Measure the enclosure before designing its clamp.
+<a id="roadmap"></a>
 
-</details>
+## 🗺️ Roadmap & Status
 
-## Host specifications
+| Stage | Status | Next step |
+| :--- | :---: | :--- |
+| Backpack concepts | ✅ Available | [Explore eight designs](https://256ericpan.github.io/rephone2027/#backpacks) |
+| Handheld and custom modules | 🔄 In design | Test grip, interfaces, power and heat |
+| Early Access | 📅 January 2027 | [Application plan](#early-access) |
+| Prototype shipments | 🎯 Q1 2027 | Subject to build readiness |
+| Hardware, firmware and SDK | ⏳ Pending | Confirm licenses before each release |
+
+<a id="specs"></a>
+
+## ⚙️ Specifications
 
 | R4 design target | Configuration |
 | --- | --- |
 | Compute | RK3576 · 4 × Cortex-A72 up to 2.2 GHz + 4 × Cortex-A53 up to 2.0 GHz · Mali-G52 MC3 · up to 6 TOPS INT8 |
 | Memory | 8 GB LPDDR5 + 64 GB eMMC · 4 + 32 GB option · combined microSD/SIM tray |
-| Interface | 4.0″ AMOLED · 1080 × 1240 · 800 nits · 54-key keyboard with Omarchy-inspired shortcuts, Agent key, power key, configurable switch and side touch strip |
+| Interface | 4.0″ AMOLED · 1080 × 1240 · 800 nits · 54-key keyboard with an optional Omarchy-style keymap planned, Agent key, power key, configurable switch and side touch strip |
 | Capture | 2 × IMX219 · 8 MP, 1080p30 per camera · 2 mics · 1 W speaker |
 | Connectivity | Wi-Fi 6 · Bluetooth 5.4 · NFC · one M.2 Key B and one Key M |
 | USB-C 1 | USB 3.2 Gen 1, 5 Gbps · DP 1.4 Alt Mode · PD · OTG / host / device |
@@ -72,7 +93,37 @@ The hatched areas show the gauges. The 44 mm value describes microphone spacing.
 
 [Handheld concept](assets/hand-2027.jpg) · Camera sync, simultaneous USB roles and battery life remain unverified.
 
-## Early Access
+<a id="backpacks"></a>
+
+## 🎒 Swappable Backpack
+
+A detachable **L-shaped cover** wraps from the back to the top. A lens needs a clear view. An array needs an acoustic path. An antenna needs space. Each backpack will have electronics and an enclosure designed for its job.
+
+![Rear and side views of eight backpack concepts at a common scale](assets/backpacks.svg)
+
+*Concept dimensions for comparison. The handheld has two ordinary microphones, both away from the rear panel. Only the optional ARRAY adds four microphones.*
+
+| Direction | Backpack | Field task |
+| :--- | :--- | :--- |
+| **Vision** | [WATCH](hardware/README.md#watch) · [THERMAL](hardware/README.md#thermal) | Review a moth visit or compare heat maps |
+| **Audio** | [ARRAY](hardware/README.md#array) | Locate a sound on the workbench |
+| **Radio** | [MESH](hardware/README.md#mesh) | See when a teammate last checked in |
+| **Field I/O** | [CLIMATE](hardware/README.md#climate) · [STATION](hardware/README.md#station) · [TRACE](hardware/README.md#trace) | Measure a microclimate, read a weather station or align machine logs |
+| **Compute** | [COMPUTE](hardware/README.md#compute) | Count parts near the camera and compare inference costs |
+
+<a id="community"></a>
+
+## 🌟 Community Showcase
+
+**Build 00 · Where did Johnny’s third screw go?**　*Team experiment proposal*
+
+Three picks. Two screws in the tray. Align the arm’s position signal with video of the drop. Find the instant the gripper opens, then give a teammate the same evidence. Can they tell where the screw went?
+
+[Share your build](https://github.com/256ericpan/rephone2027/issues/new?template=backpack.md) with the setup, what happened and a second observer’s findings. Failed experiments are welcome.
+
+<a id="early-access"></a>
+
+## 📝 Early Access
 
 Applications are planned for **January 1–31, 2027**, closing at **23:59 UTC+8**. The [experiment card](https://256ericpan.github.io/rephone2027/#application) saves a local draft only. The official application link and terms are pending.
 
@@ -85,10 +136,51 @@ Selected builders would buy and keep the prototype at a price to be announced an
 
 </details>
 
-## Contribute
+<a id="open"></a>
 
-[Open an issue](https://github.com/256ericpan/rephone2027/issues) with the part revision, inputs, expected result and one failure. Redact private data. For design changes, edit [packs.json](hardware/packs.json), run `python3 tools/sync.py`, then run `node tools/test.mjs`.
+## 🧱 What Is Open Today
 
-Hardware sources, adapters and system images are planned in stages. No project-wide license has been selected. Media and third-party assets have separate terms.
+Explore the [web page source](index.html), [backpack design notes](hardware/README.md) and [dimension study](hardware/dimensions.csv). Device adapters, system images and mechanical sources are planned in stages.
 
-[Seeed Studio](https://www.seeedstudio.com/) · [Omarchy](https://omarchy.org/) · [btop](https://github.com/aristocratos/btop) · [reBot-DevArm](https://github.com/Seeed-Projects/reBot-DevArm)
+<a id="faq"></a>
+
+## ❓ FAQ
+
+<details>
+<summary><b>Does it translate animal language?</b></summary>
+<p>The first goal is a field record you can replay and verify. Animal translation remains an open research question.</p>
+</details>
+
+<details>
+<summary><b>Can I plug in a retail board?</b></summary>
+<p>The backpacks will use custom modules. M.2 pinouts, buses and power delivery still need validation.</p>
+</details>
+
+<details>
+<summary><b>Can I contribute without hardware?</b></summary>
+<p>Describe a field task, the evidence you would want and an experiment someone else could reproduce in a week.</p>
+</details>
+
+<a id="license"></a>
+
+## 📄 License
+
+No project-wide license has been selected. Hardware, software, documentation, data and media will carry their own terms.
+
+<a id="credits"></a>
+
+## 🙌 Acknowledgments
+
+[Seeed Studio](https://www.seeedstudio.com/) · [btop](https://github.com/aristocratos/btop) · [reBot-DevArm](https://github.com/Seeed-Projects/reBot-DevArm)
+
+<a id="contact"></a>
+
+## ☎ Contact
+
+[Questions and builds](https://github.com/256ericpan/rephone2027/issues) · [Draft an experiment](https://256ericpan.github.io/rephone2027/#application)
+
+---
+
+<div align="center">
+<sub>rePhone 2027 · Interspecies Communicator · Concept · In development</sub>
+</div>

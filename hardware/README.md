@@ -1,192 +1,175 @@
-# rePhone · Backpack Lab
+# 🎒 rePhone Backpacks
 
-[English overview](../README.md) · [中文首页](../README_zh.md) · [交互选型](https://256ericpan.github.io/rephone2027/#backpacks) · [核心料表 CSV](BOM.csv) · [试装量规](fit/) · [提交实测](https://github.com/256ericpan/rephone2027/issues/new?template=backpack.md)
+[English](../README.md) · [简体中文](../README_zh.md) · [查看八款背包](https://256ericpan.github.io/rephone2027/#backpacks) · [下载参数对照表](dimensions.csv)
 
-**A0 选型稿** · 下列模组在 Seeed Studio 有产品资料。rePhone 转接、结构、固件和验收均为设计方案，尚未完成整机联调。P0 / P1 / P2 表示建议验证顺序。优先验证 ARRAY 的声学净空、CLIMATE 的自热偏差和 TRACE 的只听边界。
+**A1 · 外形与参数预研**　每款背包计划重新设计内部电路板、连接器和外壳。现有设备仅用作外形与性能参考。具体器件、接口和功耗留给原型验证。
 
-![Board sizes and microphone pitch](../assets/fit.svg)
+![八款背包的背视与侧视草图](../assets/backpacks.svg)
 
-## 接口与试装
+**读图方法**　左侧为背视，右侧为侧视。尺寸按宽 × 高 × 最大厚度排列，单位 mm。八款采用相同比例。尺寸是本轮比较用的空间假设，包含外凸部分，不含主机、共用背盖、线缆和外部设备。开孔与造型为示意。与双摄、侧键、天线和手部的实际间隙尚待整机 CAD 复核。
 
-| 部位 | A0 打样方法 | 转入下一版所需证据 |
-| --- | --- | --- |
-| 载体 | 可拆 L 形盖承载小板托架。底部引线，顶部按用途装探头或天线。双摄、触摸条、开关和按键留空。机身 2 个普通麦克风，背部 0 个 | 实物扫描双摄视场、夹持点、连接器拔插和线缆弯折。概念图不可量尺寸 |
-| 接口 | 先用 Linux 工作台跑独立模组，再单件接 USB-C 1 主机口。串口事件为拟开发的桥接固件。WATCH 走局域网，ARRAY 走 USB Audio | 记录设备描述符、固件版、重连、关机和断电行为。C1 用于采集时不同时承诺外屏。C2 调试和充电另测 |
-| 供电 | 台架先用有独立供电的 USB 集线器和功率计。检查供电方向，再验证主机直供。断电换件 | 测冷启动、空闲、连续运行 30 min 及最坏负载的峰值电流、电压跌落与温升。记录仪表、采样率、环境温度和主机基线 |
-| 两个 M.2 位 | A0 不占 Key B 或 Key M。Grove、XIAO、CSI 与 M.2 接口各自独立 | 等待针脚、电压、卡长、限流、时钟与驱动签核。任何内置方案另画载板 |
-| 现场附件 | 空气探头、远端相机与气象站分离安装。室外长线、重载线束不由手机接口承重 | 加做拉力、手握遮挡、进水路径与热漂移验证。当前不声明防护等级、无线距离或续航 |
+**A1 concept study.** Each backpack will use custom electronics and a purpose-built enclosure. The views show proposed width, height and maximum depth in millimetres at a common scale. The figures exclude the phone, shared cover, cables and separate field equipment. Fit, power and interfaces still require prototype tests.
 
-**如何读卡片**　“器件”取自各款下方的厂商链接。“供电”区分模块数据与整机待测项。安装、触发、样本量、阈值及验收条件均为首轮工程建议。CSV 的数量按单款一套计，另列 MESH 对端和外接站，通用线材与定制件见各卡。采购前复核批次、地区版本和库存。
+## 共用结构
 
-**如何复测**　在每组中取 3 次独立观察，将满足条件的次数映射到 `count`。缺失或过期优先返回 `UNKNOWN`，未达阈值为 `LOG`，达到阈值后按勿扰状态选择 `DIGEST` 或 `CALL`。网页只模拟最后一步。样本由人设定，实际采集、特征处理和推理仍需开发验证。
+- **载体**　可拆 L 形背盖延伸到顶部。双摄视场、侧滑条、实体开关及插拔空间优先保留。主机共两个普通麦克风，背部零麦克风。四麦阵列随 ARRAY 整件拆装。
+- **接口**　主机预留 M.2 Key B 与 Key M 各一处。模组板形、针脚、总线和供电方式待定。换装前断电。
+- **电气验证**　单测启动峰值、待机、典型负载、连续运行 30 分钟后的表面温升，再与主机空载对比。各款按最终电源路径核算，不能用传感器功耗代表整套背包。
+- **尺寸验证**　先检查装配与握持，再测线缆弯折、拆装和天线遮挡。机械接口确认后再发布可打印结构件。
 
 <!-- AUTO:BEGIN -->
-| Build | Bench goal |
-| --- | --- |
-| [ARRAY](#array) | Clip-on four-mic pod. Compare a sound cue at twelve angles and keep a replayable clip. Check the USB channel map first. |
-| [CLIMATE](#climate) | Move a 20 × 40 mm probe away from the phone. Compare temperature bias with the display idle and active. |
-| [WATCH](#watch) | Fix a small camera at the observation point. Save before/after images and flag dropped frames separately from an empty scene. |
-| [THERMAL](#thermal) | Compare two heat maps at the same load. Use the narrow 55° × 35° module at 3.3 V and maintain a fixed working distance. |
-| [MESH](#mesh) | LoRa peer link. Report the age of the latest message and gaps in sequence numbers. No integrated GNSS or gateway. |
-| [STATION](#station) | Connect a separately powered SenseCAP ONE S1000 V2 via a removable RS-485 bridge. Keep the mast, cable load and station supply off the phone. |
-| [TRACE](#trace) | Observe Classical CAN on a separate bench. Require independent proof of silence at boot, during use and on disconnect before any connection to equipment. |
-| [COMPUTE](#compute) | Run detection next to the camera. Compare accuracy, full-path latency and energy per valid event against the onboard NPU. |
+
+| Backpack | Proposed dimensions | Design direction |
+| --- | --- | --- |
+| [ARRAY](#array) | 56 × 58 × 12 mm | Four synchronized microphones · 44 mm pitch study |
+| [CLIMATE](#climate) | 38 × 54 × 11 mm | Vented temperature and humidity probe · detachable sensing tip |
+| [WATCH](#watch) | 42 × 54 × 16 mm | Fixed-focus camera · 5 MP reference · short lens hood |
+| [THERMAL](#thermal) | 44 × 52 × 15 mm | 32 × 24 thermal pixels · 55° × 35° study |
+| [MESH](#mesh) | 42 × 68 × 12 mm | LoRa radio · integrated antenna window · peer link first |
+| [STATION](#station) | 46 × 62 × 17 mm | RS-485 · separate weather station and power supply |
+| [TRACE](#trace) | 46 × 62 × 17 mm | Classical CAN · 1 Mbit/s design target · timestamped capture |
+| [COMPUTE](#compute) | 52 × 66 × 15 mm | Local vision inference · 320 × 320 comparison workload |
 
 ## ARRAY
 
-**声源方向 · P0**　维修台哪边响了？保留提示音片段，标出可能的声源方向。
+**声场记录**　维修台上响了一声，来自左边的电源，还是右边的测试仪？
 
-[1 × reSpeaker XVF3800 4-Mic Array 44 mm with Case · 100020767](https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-p-7087.html)
+![ARRAY concept](../assets/packs/ARRAY.svg)
 
-`4 × PDM MEMS → XVF3800 → USB Audio 2.0 + 控制 → C1`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | 四麦环形阵列，44 mm 为麦间距。USB 固件支持回声消除、语音活动检测与到达方向估计。外壳直径和高度待量。 |
-| 供电 | USB-C 5 V 单路。关闭灯环、灯环点亮和录音分别测峰值。此料号不含扬声器扩展板或 XIAO。 |
-| 安装 | 保留原壳，顶侧可拆夹座配软垫，标出机头 0°。夹持下缘，避开声孔、静音键、指示灯和相机视场。振动大时改桌面小脚架。 |
-| 配套 | USB 数据线、带方向刻度的夹座、隔振垫。先读录音设备描述符，记录固件、采样率与通道映射。四个麦克风不保证四路原始 USB 音轨。 |
-| 事件 | 按键授权后取 3 个独立声段，每段只标一次。先用语音校准方向，再单测提示音。低置信度只留音频，静音或丢流置 UNKNOWN。 |
-| 验收 | 固定 1 m，每隔 30° 录 3 次，共 36 次。报告环形角误差中位数、无方向次数和误报。静音再做 3 次，新增录音须为 0。 |
+| 预估外形 | 56 × 58 × 12 mm |
+| 记录 | 带时间标记的声音片段与候选方向。 |
+| 参数参考 | 4 个数字麦克风，44 mm 麦间距作为布阵参考。四路 48 kHz、16 bit PCM 的原始净数据率约为 3.07 Mbit/s。 |
+| 外形构想 | 四个拾音孔分布在方形面板四角，中心距暂按 44 × 44 mm，水平边距 6 mm、垂直边距 7 mm。四条独立声道采用等长导音孔和软胶隔振，静音键放在侧面。 |
+| 定制模组 | 定制同步采音板与音频处理器，共用采样时钟。优先验证四路原始采集、时间戳和回放，再评估测向。指示灯与采音使能联动。随背包拆下全部阵列器件。 |
+| 首轮验证 | 距声源 1 m，每隔 30° 录制三次。分别测手持、桌面以及主机扬声器播放时的角度误差和底噪。检查静音和拔除后采集状态。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=ARRAY#backpacks) · [阵列与固件](https://wiki.seeedstudio.com/respeaker_44mm_introduction/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=ARRAY#backpacks) · [返回对照表](#共用结构)
 
 ## CLIMATE
 
-**微气候 · P0**　育苗架湿度下降，是空气变干了，还是机身发热影响了探头？
+**微气候**　育苗盘附近的空气有多湿？把探头移离亮屏发热的机身，再量一次。
 
-[1 × Grove SHT40 · 101021032](https://www.seeedstudio.com/Grove-Temp-Humi-Sensor-SHT40-p-5384.html) · [1 × XIAO ESP32S3 · 113991114](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html)
+![CLIMATE concept](../assets/packs/CLIMATE.svg)
 
-`SHT40 → 3.3 V I²C → XIAO ESP32S3 → USB CDC → C1`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | 探头板 20 × 40 mm。Seeed 标称温度 ±0.2 °C、相对湿度 ±1.8 %RH。装壳后需重新评估误差。 |
-| 供电 | XIAO 由 USB 5 V 供电。传感器选 3.3 V。模块资料给出平均 32 µA、空闲 1.2 µA，不含桥板、稳压和 USB。 |
-| 安装 | 探头移至通风白色百叶罩，首件离机身 100 mm，避开阳光和手掌。背夹只留桥板。传感器开口远离胶、壳壁与冷凝路径。 |
-| 配套 | Grove 转接线接 SDA D4、SCL D5、3V3、GND。首轮 100 kHz，核对上拉电压和总线波形。长距离改为近端采集后传数字事件。 |
-| 事件 | 每 10 s 取样，每分钟计算一次湿度中位数，连续观察 3 分钟。每窗至少 4 个有效点。统计低于用户下限的窗口，缺窗置 UNKNOWN。 |
-| 验收 | 与独立参考表并排稳定 15 min，再各做 15 min 熄屏与高负载实验。记录两阶段温差偏移，变化超过 0.5 °C 就重做隔热。拔线不得报 0 %RH。 |
+| 预估外形 | 38 × 54 × 11 mm |
+| 记录 | 同一时间轴上的温度、相对湿度与测点位置。 |
+| 参数参考 | 传感器级精度参考 ±0.2 °C 和 ±1.8 %RH。探头板的初始占位参考 20 × 40 mm，整机精度需另测。 |
+| 外形构想 | 上端设置通风百叶，测量端通过窄颈和开槽与电源区隔开。预留短线分体探头，首轮在距机身 100 mm 处做对照。 |
+| 定制模组 | 定制温湿度探头和低功耗采集板，探头端完成数字采样。每 10 秒保存一组读数并附校准版本。机身温度单独记录。 |
+| 首轮验证 | 同参考仪并排稳定 15 分钟，比较熄屏、亮屏与推理负载的偏差。重复贴背和分体两种安装，记录自热漂移与恢复时间。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=CLIMATE#backpacks) · [SHT40 参数](https://wiki.seeedstudio.com/Grove-SHT4x/) · [桥板引脚](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=CLIMATE#backpacks) · [返回对照表](#共用结构)
 
 ## WATCH
 
-**定点观察 · P1**　镜头对准灯下白布。第二天，只复查出现变化的照片对。
+**定点观察**　月蛾什么时候落在灯下，又停留了多久？
 
-[1 × XIAO ESP32S3 Sense · 113991115](https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html)
+![WATCH concept](../assets/packs/WATCH.svg)
 
-`定焦镜头 → XIAO ESP32S3 Sense → Wi-Fi 局域网 → rePhone`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | 含扩展板 21 × 17.8 × 15 mm。按定焦 OV5640 设计，到货读取传感器 ID，过渡批次可能为 OV3660。先用自带双摄验证取景需求。 |
-| 供电 | USB-C 5 V。官方 Webcam Web 示例平均约 140 mA，抓拍峰值约 347 mA，折合约 0.70 / 1.74 W。独立支架用独立电源。 |
-| 安装 | 旋转夹固定到灯架，遮光罩外沿不入画。先试 150 / 300 / 600 mm 三个工作距离，按目标占画面比例和清晰度选定。15 mm 未计支架、插头和散热片。 |
-| 配套 | 数字相机支架、供电线与匹配天线。Wi-Fi 仅走受控局域网，演示用官方相机示例。停用附件麦克风。USB 直出 UVC 视频仍需额外固件验证。 |
-| 事件 | 每 5 s 一帧，锁曝光或记录曝光值。排除整幅画面的亮度突变，再比较同一区域的相邻帧。保留时间与原帧对，缺帧标 UNKNOWN，不自动判定物种。 |
-| 验收 | 拍 10 组静止、10 组移动和 10 组光照变化的照片对，分别报告误触发和漏检。另拔电一次，断连期间不重复上一次照片。 |
+| 预估外形 | 42 × 54 × 16 mm |
+| 记录 | 同一视角下的到访、停留和离开画面，保留原始时间。 |
+| 参数参考 | 以 500 万像素定焦镜头为光学参考。先比较 150、300 和 600 mm 工作距离。示例间隔 5 秒，连续一小时可得到 720 帧。 |
+| 外形构想 | 圆形短遮光罩设在外侧上部，镜头光轴独立于主机双摄。可调支座锁紧后保留取景刻度，遮光罩计入最大厚度。 |
+| 定制模组 | 重排镜头板、曝光控制和本地缓存。保留曝光时间、增益、帧序号与拍摄时间。固定光照下锁定曝光，便于逐帧比对。 |
+| 首轮验证 | 同一机位拍静物、局部移动和整幅亮度变化各 10 组。检查遮挡、焦点和时间连续性，并对照主机双摄的取景效果。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=WATCH#backpacks) · [相机批次与功耗](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=WATCH#backpacks) · [返回对照表](#共用结构)
 
 ## THERMAL
 
-**热分布 · P1**　同一块开发板换了散热片，原来的热点还在吗？对比同负载下的热图。
+**热分布**　换了散热片，最热的位置移动了吗？
 
-[1 × Grove MLX90640 55° · 114020141](https://www.seeedstudio.com/Grove-Thermal-Imaging-Camera-IR-Array-MLX90640-55-degree-p-4335.html) · [1 × XIAO ESP32S3 · 113991114](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html)
+![THERMAL concept](../assets/packs/THERMAL.svg)
 
-`MLX90640 → I²C 0x33 → XIAO ESP32S3 → USB CDC → C1`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | 32 × 24 像素，55° × 35°，标称刷新率 0.5–64 Hz。0.5 m 处的几何视场约 521 × 315 mm，按 2d × tan(FOV/2) 估算。 |
-| 供电 | 该 SKU 产品页为 3.0–3.6 V、约 18 mA。系列 Wiki 表列 3.3–5 V。两者取交集，探头和 I²C 均用 3.3 V，约 59 mW 仅计探头。 |
-| 安装 | 探头装在前伸开窗座，避开手和机身热气流。窗口不加普通透明盖板。锁定距离和角度，在机外固定支架上做首次标定。 |
-| 配套 | Grove 转接线接 D4 / D5、3V3、GND。目标 4 张完整温度帧/s，每像素 16 位，净载荷 6,144 B/s。实测双子帧拼接与丢帧。 |
-| 事件 | 以 5 s 为一窗，每窗至少 16 张完整帧。每个有效窗口比较指定区域中位数与基线的差值，连续取 3 窗。遮挡、有效帧不足或基线未就绪置 UNKNOWN。只作相对比较。 |
-| 验收 | 在 0.5 m 固定漫反射靶，采 60 s，目标 240 张整帧。报告实际帧率、坏点与漂移。断开探头后，旧热图必须标为过期。 |
+| 预估外形 | 44 × 52 × 15 mm |
+| 记录 | 相同负载、机位与色标下的一对温度分布图。 |
+| 参数参考 | 32 × 24 热像素，参考视场 55° × 35°。0.5 m 距离的视场约 521 × 315 mm。按每秒 4 张完整温度帧、每像素 16 bit 计算，净载荷 6,144 B/s。 |
+| 外形构想 | 红外窗口设在外侧，避开机身热风与手掌。探头和主板分区，前窗先采用开放结构，保护材料需验证对应波段的透过率。 |
+| 定制模组 | 定制热阵列采集板，保留原始子帧、坏点表、环境温度与校准记录。完整帧与显示色标分开存储，便于同条件复核。 |
+| 首轮验证 | 固定距离、角度和表面材质，静置后连续采集 60 秒。核对实际完整帧数、坏点与漂移，重复装壳前后测试。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=THERMAL#backpacks) · [系列对照](https://wiki.seeedstudio.com/Grove-Thermal-Imaging-Camera-IR-Array/) · [桥板引脚](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=THERMAL#backpacks) · [返回对照表](#共用结构)
 
 ## MESH
 
-**离线报到 · P1**　野外小组最后一次报到是什么时候？显示最近收到的序号和时间，保留失联状态。
+**野外报到**　林间没有蜂窝覆盖，在哪个时间点收到了队友最后一条报到？
 
-[1 × Wio-SX1262 with XIAO ESP32S3 · 102010611](https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html)
+![MESH concept](../assets/packs/MESH.svg)
 
-`独立同频节点 ⇢ LoRa ⇢ SX1262 → SPI → XIAO ESP32S3 → USB CDC → C1`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | 套件板面 21 × 17.8 mm，射频覆盖 862–930 MHz。首版仅验证点对点报到。定位、网关和多跳路由均需另行实现。 |
-| 供电 | USB-C 5 V。分别记录待机、接收与发射峰值，注明频段、发射功率、空中时长和固件版本。禁止用待机值推算整机续航。 |
-| 安装 | 顶部非金属支架固定匹配的 U.FL 天线，馈线做应力释放。对比裸板、装壳和手握时的丢包率。只在当地允许的频段和条件下验证。 |
-| 配套 | 同套件再备 1 套作独立对端，另配两端匹配天线和对端电源。接收端只保存匿名节点 ID、递增序号、RSSI、SNR 和接收时间。 |
-| 事件 | 示例每 60 s 报到。在线时统计最近 3 个报到是否比约定时间晚 10 s 以上。超过 180 s 没有新报文显示上次时间并置 UNKNOWN，不能由此推断人员位置。 |
-| 验收 | 在固定点各收 30 包，再暂停对端 3 min 以上。记录收包率、重复包和恢复时间。旧序号重放不得刷新最近报到时间。无固定距离承诺。 |
+| 预估外形 | 42 × 68 × 12 mm |
+| 记录 | 节点代号、接收时间、序号和链路质量。 |
+| 参数参考 | 低速 LoRa 收发作为无线参考。首轮按两个独立节点、每条 32 字节应用数据评估。频段、发射功率和占空比随区域版本确定。 |
+| 外形构想 | 顶部伸出一段非金属天线窗，射频板紧靠馈点。天线净空与屏蔽区分开，握持区留在下部。图示尺寸仅含背包主体与天线窗。 |
+| 定制模组 | 定制低速收发板、匹配网络与电源单元。先验证两点间的短消息，路由和定位单列。节点时间、接收时间和信号强度分别保存。 |
+| 首轮验证 | 固定两端位置，在裸板、合壳和握持状态各接收 30 包。记录丢包、重复、时延及发射电流，对端停机后核对最后有效接收时间。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=MESH#backpacks) · [套件规格](https://wiki.seeedstudio.com/wio_sx1262_with_xiao_esp32s3_kit/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=MESH#backpacks) · [返回对照表](#共用结构)
 
 ## STATION
 
-**气象站接入 · P1**　雪场巡检时，读取固定气象站的风速与更新时间。拔线后让过期状态一眼可见。
+**气象站接入**　野雪教练出发前，怎样把固定站点的风速记录和现场笔记放在一起？
 
-[1 × RS485 Breakout Board for XIAO · 113991354](https://www.seeedstudio.com/RS485-Breakout-Board-for-XIAO-p-6306.html) · [1 × XIAO ESP32C3 · 113991054](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) · [1 × SenseCAP ONE S1000 V2 · 101991024](https://wiki.seeedstudio.com/Getting_Started_with_SenseCAP_ONE_Compact_Weather_Sensor/)
+![STATION concept](../assets/packs/STATION.svg)
 
-`S1000 V2 → M12 / RS-485 Modbus RTU → XIAO RS485 → ESP32C3 → USB → C1`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | 站体 SKU 101991024，V1 为 101990902。M12 八针线转 A / B / GND。按站体配置核对地址、串口参数、风速寄存器和单位。 |
-| 供电 | 桥板提供 5 V 或 12 V 输入选项。原型仅从 XIAO USB 5 V 给桥板供电，先核对开关与反灌。站体和加热器按站点手册独立供电，禁止接入手机电源。 |
-| 安装 | 背包只装桥板。端子朝下，线缆夹在固定底座，预留滴水弯。首版用于干燥同地台架。户外长线需另验隔离、防浪涌和防水。 |
-| 配套 | 另备站体配套 M12 线、站点电源和固定架。按官方例程用 D5 RX / D4 TX、自动换向。9600 8N1 仅作桥板示例，最终跟随站点配置。只读输入寄存器。 |
-| 事件 | 每 10 s 请求一次。对比最近三次有效风速与用户设置，不把无效值换算为静风。连续两次超时标为过期，返回 UNKNOWN。 |
-| 验收 | 与站点配置工具分时读取同一稳定量，核对单位和缩放。回放 30 条已知记录及两次超时，核对过期标记与恢复。不可并挂两个主站。 |
+| 预估外形 | 46 × 62 × 17 mm |
+| 记录 | 带站点编号、时间、单位和读数来源的气象记录。 |
+| 参数参考 | 参考 RS-485 与 Modbus RTU。首轮按单站、每 10 秒采一次评估。串口配置、寄存器与单位由实际站点确认。 |
+| 外形构想 | 下方设置带锁接口与线缆固定点。背包只容纳通信和隔离电路，站体、支架与站点电源独立安装。线束由固定支架承重。 |
+| 定制模组 | 定制隔离供电与 RS-485 收发电路，预留保护器件空间。只读站点数据。外部站体和加热器使用独立电源，电气隔离能力待验证。 |
+| 首轮验证 | 先在室内台架与站点工具分时核对 30 组读数，再检查断线、重连与时间同步。户外使用前另验浪涌、密封与接地。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=STATION#backpacks) · [转接板与例程](https://wiki.seeedstudio.com/XIAO-RS485-Expansion-Board/) · [站点接线与协议](https://wiki.seeedstudio.com/Getting_Started_with_SenseCAP_ONE_Compact_Weather_Sensor/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=STATION#backpacks) · [返回对照表](#共用结构)
 
 ## TRACE
 
-**台架记录 · P0**　机械臂三次分拣中，哪一次缺少到位信号？把台架日志与动作时间对齐。
+**机器记录**　Johnny 的机械臂有一颗螺钉没入盘。把到位信号和落料画面对齐，回看那一秒。
 
-[1 × CAN Bus Breakout Board for XIAO · 105100001](https://www.seeedstudio.com/Seeed-Studio-CAN-Bus-Breakout-Board-for-XIAO-and-QT-Py-p-5702.html) · [1 × XIAO ESP32S3 · 113991114](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html)
+![TRACE concept](../assets/packs/TRACE.svg)
 
-`台架 CAN → SN65HVD230 → MCP2515 → SPI → XIAO ESP32S3 → USB CDC → C1`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | MCP2515 控制器、SN65HVD230 收发器，经典 CAN 最高 1 Mbit/s。P1 可配置 120 Ω 终端，默认开路。无 CAN FD 或电气隔离承诺。 |
-| 供电 | USB 5 V 供 XIAO，核对扩展板电源脚。总线不向手机供电。首件只接受独立低压测试台，不接车辆、生产机械或带电现场。 |
-| 安装 | 接线端子向外，护罩分隔线头与主板。双绞线在台架端固定。先复核测试台已有两端终端，旁路记录器默认不再增加终端。 |
-| 配套 | 另备两节点测试台和独立分析仪。先离线复放日志。实物须实现只听模式并验证上电、复位和掉电均无发送与 ACK。未验证前保持物理断开。 |
-| 事件 | 按三个已知周期核对到位事件。只有完整记录内的超时才计一次异常。记录器溢出或时钟不同步置 UNKNOWN，禁止自动控制机械臂。 |
-| 验收 | 基准台架生成 1,000 帧并比对时间、遗漏与重复。独立分析仪核对所有电源状态，任何主动发送或 ACK 均停止接入。 |
+| 预估外形 | 46 × 62 × 17 mm |
+| 记录 | 带时间戳的设备记录与对应视频帧。 |
+| 参数参考 | 以经典 CAN 最高 1 Mbit/s 为总线设计参考。首轮测试 1,000 帧，分别核对顺序、时间偏差和记录缺口。 |
+| 外形构想 | 沿用线缆朝下的外形，采用不同防误插键位。接口区、隔离区和记录区分开，外侧护边保护插头，拉力由台架固定点承担。 |
+| 定制模组 | 定制只读记录板、隔离电源和硬件时间戳电路。发送通路保持禁用，参考时钟偏差单独记录。先用离线数据开发回放。 |
+| 首轮验证 | 独立台架上由分析仪核对冷启动、复位、掉电均无发送与应答，再比对帧序号和时间偏差。未验证前仅使用离线记录。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=TRACE#backpacks) · [控制器与终端](https://wiki.seeedstudio.com/xiao-can-bus-expansion/) · [桥板引脚](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=TRACE#backpacks) · [返回对照表](#共用结构)
 
 ## COMPUTE
 
-**视觉推理 · P2**　工位料盘是否空了？先让小板报检测框，再比较它与主机直接推理的成本。
+**边缘视觉**　工作台上的料盘还剩多少零件？让镜头旁的处理器先给出候选位置。
 
-[1 × Grove Vision AI Module V2 · 101021112](https://www.seeedstudio.com/Grove-Vision-AI-Module-V2-p-5851.html) · [1 × OV5647-62 CSI · 114110127](https://www.seeedstudio.com/Grove-Vision-AI-V2-Kit-p-5852.html) · [1 × XIAO ESP32S3 · 113991114](https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html)
+![COMPUTE concept](../assets/packs/COMPUTE.svg)
 
-`OV5647-62 → CSI → Grove Vision AI V2 → I²C 0x62 → XIAO ESP32S3 → USB CDC → C1`
-
-| 项目 | A0 |
+| 项目 | A1 设计假设 |
 | --- | --- |
-| 器件 | Himax WiseEye2 HX6538，双 Cortex-M55 与 Ethos-U55。独立 CSI 相机另配。0x62 为结果接口，图像调试走模块 USB 串口。 |
-| 供电 | 拟从 XIAO USB 5 V 单点供电，按套件接法核对板间电源。调试时分开验证两块板，禁止未经确认并接双 USB 供电。整套峰值待测。 |
-| 安装 | 镜头独立定位，CSI 软排线做圆弧与固定压片，避开卡扣。保留烧录口和复位键。先测堆叠高度，再决定平铺还是叠放。 |
-| 配套 | 匹配的 CSI 排线、镜头固定座。用 Seeed SSCMA 库读检测框、类别和分数。记录模型版本、量化方式和输入尺寸，默认不保存现场原图。 |
-| 事件 | 先在固定 ROI 内验证自备料盘模型。每秒取 5 帧，至少 4 帧判空才计 1 次候选，连续取 3 个窗口。模型未加载、图像过暗或结果超时置 UNKNOWN。附加板的算力不与主机 TOPS 相加。 |
-| 验收 | 各取 50 张有料和空盘图，固定划分与标注。两条路径分别报告误报、漏报、端到端 P95 和每次正确事件能耗。无明确收益则保留主机方案。 |
+| 预估外形 | 52 × 66 × 15 mm |
+| 记录 | 带位置、置信度和模型版本的检测结果。 |
+| 参数参考 | 参考独立视觉处理器与 500 万像素相机。以 320 × 320 RGB 输入、每秒 5 帧作为比较工况，8 bit 每通道的未压缩图像约 1.54 MB/s。 |
+| 外形构想 | 镜头和计算区分置。背面以纵向筋条扩大换热面积，内部导热片避开握持区与镜头座。镜头窗口和散热筋计入最大厚度。 |
+| 定制模组 | 重新布局视觉处理器、存储与电源管理。短距图像链路留在背包内，主机读取结果与时间戳。模型与量化方案待选。 |
+| 首轮验证 | 固定 50 张有料和 50 张空盘图，比较主机与背包两条路径的准确率、P95 延迟、单次正确推理能耗与连续运行温升。 |
 
-[试一条规则](https://256ericpan.github.io/rephone2027/?pack=COMPUTE#backpacks) · [相机支持](https://wiki.seeedstudio.com/Grove-vision-ai-v2-camera-supported/) · [结果接口](https://wiki.seeedstudio.com/grove_vision_ai_v2_software_support/) · [安装说明](https://wiki.seeedstudio.com/grove_vision_ai_v2/) · [返回选型](#接口与试装)
+[查看外形](https://256ericpan.github.io/rephone2027/?pack=COMPUTE#backpacks) · [返回对照表](#共用结构)
+
 <!-- AUTO:END -->
 
-## 贡献与核对
+## 参与设计
 
-- 选型依据见 [Seeed XIAO 型号表](https://files.seeedstudio.com/wiki/Seeeduino-XIAO/res/PCN-XIAO_Series_Packaging_Upgrade.pdf) 和各卡链接。主机目标见 [R4 规格](../README_zh.md#主机规格)。
-- 修改 [packs.json](packs.json) 后，在仓库根目录运行 `python3 tools/sync.py` 同步网页、卡片和 CSV。运行 `python3 tools/sync.py --check` 检查一致性，`node tools/test.mjs` 检查模拟规则。
-- 欢迎提交去标识的失败样本、参考读数和改版建议。请移除定位、声音、人脸、凭据和联系方式。硬件图纸、固件与项目许可仍待逐项确认。
+[提交现场需求或复测记录](https://github.com/256ericpan/rephone2027/issues/new?template=backpack.md)，注明设计版本、实测条件、未测项目与数据授权。不要上传私人录音、精确坐标或联系方式。
+
+编辑 [packs.json](packs.json) 后在仓库根目录运行 `python3 tools/sync.py`。运行 `python3 tools/sync.py --check` 和 `node tools/test.mjs` 检查尺寸、页面与跳转。

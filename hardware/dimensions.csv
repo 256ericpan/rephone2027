@@ -1,0 +1,9 @@
+revision,backpack,width_mm,height_mm,max_depth_mm,design_reference,status
+A1,ARRAY,56,58,12,Four synchronized microphones · 44 mm pitch study,concept only
+A1,CLIMATE,38,54,11,Vented temperature and humidity probe · detachable sensing tip,concept only
+A1,WATCH,42,54,16,Fixed-focus camera · 5 MP reference · short lens hood,concept only
+A1,THERMAL,44,52,15,32 × 24 thermal pixels · 55° × 35° study,concept only
+A1,MESH,42,68,12,LoRa radio · integrated antenna window · peer link first,concept only
+A1,STATION,46,62,17,RS-485 · separate weather station and power supply,concept only
+A1,TRACE,46,62,17,Classical CAN · 1 Mbit/s design target · timestamped capture,concept only
+A1,COMPUTE,52,66,15,Local vision inference · 320 × 320 comparison workload,concept only
