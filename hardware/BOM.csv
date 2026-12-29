@@ -1,0 +1,17 @@
+revision,pack,priority,role,qty,sku,part,source,status
+A0,ARRAY,P0,module,1,100020767,reSpeaker XVF3800 4-Mic Array 44 mm with Case,https://www.seeedstudio.com/reSpeaker-XMOS-XVF3800-4-Mics-Array-44mm-With-Case-p-7087.html,proposed
+A0,CLIMATE,P0,module,1,101021032,Grove SHT40,https://www.seeedstudio.com/Grove-Temp-Humi-Sensor-SHT40-p-5384.html,proposed
+A0,CLIMATE,P0,bridge,1,113991114,XIAO ESP32S3,https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html,proposed
+A0,WATCH,P1,module,1,113991115,XIAO ESP32S3 Sense,https://www.seeedstudio.com/XIAO-ESP32S3-Sense-p-5639.html,proposed
+A0,THERMAL,P1,module,1,114020141,Grove MLX90640 55°,https://www.seeedstudio.com/Grove-Thermal-Imaging-Camera-IR-Array-MLX90640-55-degree-p-4335.html,proposed
+A0,THERMAL,P1,bridge,1,113991114,XIAO ESP32S3,https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html,proposed
+A0,MESH,P1,module,1,102010611,Wio-SX1262 with XIAO ESP32S3,https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html,proposed
+A0,MESH,P1,external peer,1,102010611,Wio-SX1262 with XIAO ESP32S3,https://www.seeedstudio.com/Wio-SX1262-with-XIAO-ESP32S3-p-5982.html,proposed
+A0,STATION,P1,module,1,113991354,RS485 Breakout Board for XIAO,https://www.seeedstudio.com/RS485-Breakout-Board-for-XIAO-p-6306.html,proposed
+A0,STATION,P1,bridge,1,113991054,XIAO ESP32C3,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,proposed
+A0,STATION,P1,external station,1,101991024,SenseCAP ONE S1000 V2,https://wiki.seeedstudio.com/Getting_Started_with_SenseCAP_ONE_Compact_Weather_Sensor/,proposed
+A0,TRACE,P0,module,1,105100001,CAN Bus Breakout Board for XIAO,https://www.seeedstudio.com/Seeed-Studio-CAN-Bus-Breakout-Board-for-XIAO-and-QT-Py-p-5702.html,proposed
+A0,TRACE,P0,bridge,1,113991114,XIAO ESP32S3,https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html,proposed
+A0,COMPUTE,P2,module,1,101021112,Grove Vision AI Module V2,https://www.seeedstudio.com/Grove-Vision-AI-Module-V2-p-5851.html,proposed
+A0,COMPUTE,P2,CSI camera,1,114110127,OV5647-62 CSI,https://www.seeedstudio.com/Grove-Vision-AI-V2-Kit-p-5852.html,proposed
+A0,COMPUTE,P2,bridge,1,113991114,XIAO ESP32S3,https://www.seeedstudio.com/XIAO-ESP32S3-p-5627.html,proposed
