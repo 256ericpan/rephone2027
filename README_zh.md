@@ -19,6 +19,10 @@
 
 🌐 [项目主页](https://256ericpan.github.io/rephone2027/) · 🎒 [探索背包](https://256ericpan.github.io/rephone2027/#backpacks) · 📝 [Early Access 实验卡](https://256ericpan.github.io/rephone2027/#application) · 🗺️ [路线图](#roadmap) · 💬 [Issues](https://github.com/256ericpan/rephone2027/issues)
 
+<!-- COMMUNITY:BEGIN -->
+**[Blog](https://www.seeedstudio.com/blog/tag/rephone/)　·　[Discord](https://discord.com/channels/862602258452578314/1270911185683877888)**
+<!-- COMMUNITY:END -->
+
 [English](README.md) · [简体中文](README_zh.md)
 
 </div>
@@ -81,7 +85,7 @@
 | 5–6 月 | 小批试产 |
 | 6–7 月 | 量产 |
 
-[样机申请](#early-access) · [研发日志](https://www.seeedstudio.com/blog/tag/rephone/) · 实际交付时间以验证结果为准。
+[样机申请](#early-access) · [Seeed 博客](https://www.seeedstudio.com/blog/tag/rephone/) · [Discord 讨论区](https://discord.com/channels/862602258452578314/1270911185683877888) · 实际交付时间以验证结果为准。
 <!-- PROGRESS:END -->
 
 <a id="specs"></a>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rePhone 2027 · Interspecies Communicator</title>
-<meta name="description" content="给 Agent 一台自己的手机。在工作台、林间和灯下，用一台口袋 Linux 终端记录现场。">
+<meta name="description" content="在工作台、林间和灯下，用一台口袋 Linux 终端和你的 Agent 记录现场。">
 <meta property="og:title" content="rePhone 2027 · Interspecies Communicator">
 <meta property="og:description" content="RK3576 · 54 键 · Linux · 八款定制背包构想">
 <meta property="og:type" content="website">
@@ -38,7 +38,11 @@
   .status .container{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:8px}
   .status .dot{inline-size:7px;block-size:7px;border-radius:50%;background:var(--lime);flex:none}
   .status b{color:var(--lime)}
-  .status .right{margin-inline-start:auto;color:rgba(255,255,255,.72)}
+  .follow{margin-left:auto;display:flex;gap:8px}
+  .follow a{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:0;font-size:.9rem;padding:7px 15px;border-radius:30px;min-height:38px}
+  .follow a+a{background:#5157ca;color:white}
+  .follow a:hover,.follow a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:640px){.status .follow{width:100%;margin-top:3px}.follow a{flex:1;min-height:42px;padding:5px}}
 
   /* header */
   .site-header{position:sticky;inset-block-start:0;z-index:40;background:rgba(245,247,241,.92);backdrop-filter:blur(14px);border-block-end:1px solid var(--line)}
@@ -290,7 +294,6 @@
     .brand{font-size:14px}
     .hero{padding-block-start:1.1rem}
     .status .container{gap:4px}
-    .status .right{margin-inline-start:11px}
     .hero .latin{font-size:.74rem;text-wrap:balance}
     .hero .eyebrow{font-size:10px;letter-spacing:.06em}
     .hero h1{font-size:clamp(1.78rem,7vw,2.25rem);line-height:1.23}
@@ -322,7 +325,9 @@
     <!-- STATUS:BEGIN -->
     <a href="#roadmap"><b>硬件设计中</b> · 项目进度 2026年12月30日</a>
 <!-- STATUS:END -->
-    <span class="right">Early Access · 2027.01.01 – 01.31 · 申请免费</span>
+    <!-- COMMUNITY:BEGIN -->
+    <div class="follow"><a href="https://www.seeedstudio.com/blog/tag/rephone/" target="_blank" rel="noopener noreferrer">Blog · 博客</a><a href="https://discord.com/channels/862602258452578314/1270911185683877888" target="_blank" rel="noopener noreferrer">Discord · 讨论</a></div>
+<!-- COMMUNITY:END -->
   </div>
 </div>
 
@@ -364,7 +369,7 @@
         <a class="btn primary" href="#application">填写实验卡 · Early Access</a>
         <a class="btn" href="#backpacks">看看八款背包 ↓</a>
       </div>
-      <p class="fineprint">申请免费。入选后付费购买样机，价格待定。交付目标为 2027 年第一季度。</p>
+      <p class="fineprint">2027 年 1 月 1–31 日免费申请。入选后付费购买样机，价格待定。目标在第一季度寄出。</p>
       <div class="stats" aria-label="主机设计目标">
         <div class="stat"><b>4.0″ AMOLED</b><span>1080 × 1240</span></div>
         <div class="stat"><b>RK3576</b><span>8 核 · 最高 6 TOPS INT8</span></div>
@@ -689,7 +694,7 @@
         <li><b>5–6 月</b>小批试产</li>
         <li><b>6–7 月</b>量产</li>
       </ol>
-      <p class="tblnote"><a href="#application">Early Access 实验卡</a> · <a href="https://www.seeedstudio.com/blog/tag/rephone/">研发日志</a> · 样机目标为第一季度寄出，实际交付以验证结果为准。</p>
+      <p class="tblnote"><a href="#application">Early Access 实验卡</a> · <a href="https://www.seeedstudio.com/blog/tag/rephone/" target="_blank" rel="noopener noreferrer">Seeed 博客</a> · <a href="https://discord.com/channels/862602258452578314/1270911185683877888" target="_blank" rel="noopener noreferrer">Discord 讨论区</a> · 样机目标为第一季度寄出，实际交付以验证结果为准。</p>
 <!-- PROGRESS:END -->
     </div>
   </section>

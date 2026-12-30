@@ -18,6 +18,10 @@
 
 🌐 [Landing Page](https://256ericpan.github.io/rephone2027/) · 🎒 [Explore Backpacks](https://256ericpan.github.io/rephone2027/#backpacks) · 📝 [Early Access](https://256ericpan.github.io/rephone2027/#application) · 🗺️ [Roadmap](#roadmap) · 💬 [Issues](https://github.com/256ericpan/rephone2027/issues)
 
+<!-- COMMUNITY:BEGIN -->
+**[Blog](https://www.seeedstudio.com/blog/tag/rephone/)　·　[Discord](https://discord.com/channels/862602258452578314/1270911185683877888)**
+<!-- COMMUNITY:END -->
+
 [English](README.md) · [简体中文](README_zh.md)
 
 </div>
@@ -80,7 +84,7 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 | May–Jun | Pilot production |
 | Jun–Jul | Mass production |
 
-[Early Access](#early-access) · [Build updates](https://www.seeedstudio.com/blog/tag/rephone/) · Shipment depends on validation.
+[Early Access](#early-access) · [Blog](https://www.seeedstudio.com/blog/tag/rephone/) · [Discord](https://discord.com/channels/862602258452578314/1270911185683877888) · Shipment depends on validation.
 <!-- PROGRESS:END -->
 
 <a id="specs"></a>
