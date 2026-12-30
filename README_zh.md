@@ -2,14 +2,14 @@
 
 # 📱 rePhone 2027
 
-**Interspecies Communicator · 跨物种通信器 — 给 Agent 一台自己的手机**
+**Interspecies Communicator · 跨物种通信器**
 
-**Redefine the next phone, for every species, everywhere.**
-**重新定义手机，为每一个物种，到每一个地方。**
+**Redefine the next phone with your agent, for every species, to everywhere.**
+**和你的 Agent 一起重新定义手机，为每一个物种，到每一个地方。**
 
 <img src="./assets/body-2027.jpg" alt="rePhone 2027 概念参考：透明磨砂壳、荧光黄绿按键、上屏下全键盘、背面可拆扩展模块" width="900">
 
-[![Stage: Concept · Early Access](https://img.shields.io/badge/Stage-Concept%20%C2%B7%20Early%20Access-B08A2E.svg)](#roadmap)
+[![Project progress](https://img.shields.io/badge/2027-Project%20progress-226052.svg)](#roadmap)
 [![Platform: RK3576 · 6 TOPS NPU](https://img.shields.io/badge/Platform-RK3576%20%C2%B7%206%20TOPS%20NPU-205791.svg)](#specs)
 [![OS: Linux + DSH Runtime](https://img.shields.io/badge/OS-Linux%20%2B%20DSH%20Runtime-0E7490.svg)](#specs)
 [![Keyboard · 54 keys](https://img.shields.io/badge/Keyboard-54%20keys-6B4A9C.svg)](#specs)
@@ -25,13 +25,16 @@
 
 ---
 
-> **概念稿 · 开发中**　主机和背包均为设计目标，量产参数与交付时间待确认。
+<!-- STATUS:BEGIN -->
+> **[项目进度](#roadmap) · 硬件设计中**　2026年12月30日
+> 下一步用 3D 打印外壳试装 54 键键盘，检查两个 USB-C 接口的开孔与插拔空间。
+<!-- STATUS:END -->
 
 ## 📑 目录
 
 - [📖 简介](#intro)
 - [🧭 四个关键词](#pillars)
-- [🗺️ 路线图与状态](#roadmap)
+- [🗺️ 项目进度](#roadmap)
 - [⚙️ 规格](#specs)
 - [🎒 可替换的背包](#backpacks)
 - [🌟 社区作品墙](#community)
@@ -67,15 +70,19 @@
 
 <a id="roadmap"></a>
 
-## 🗺️ 路线图与状态
+## 🗺️ 项目进度
 
-| 阶段 | 状态 | 下一步 |
-| :--- | :---: | :--- |
-| 背包外形与场景 | ✅ 可查看 | [浏览八款概念设计](https://256ericpan.github.io/rephone2027/#backpacks) |
-| 主机与定制模组 | 🔄 设计中 | 验证握持、接口、功耗和温升 |
-| Early Access | 📅 2027 年 1 月 | [申请安排](#early-access) |
-| 样机发货 | 🎯 2027 Q1 | 视样机就绪情况 |
-| 硬件、固件与 SDK | ⏳ 待定 | 逐项确认许可后发布 |
+<!-- PROGRESS:BEGIN -->
+| 2027 年目标 | 验证节点 |
+| --- | --- |
+| 1 月 4 日 | 研发启动 |
+| 3 月 | 工程验证 · 200 台 |
+| 4 月 | 设计验证后开模 |
+| 5–6 月 | 小批试产 |
+| 6–7 月 | 量产 |
+
+[样机申请](#early-access) · [研发日志](https://www.seeedstudio.com/blog/tag/rephone/) · 实际交付时间以验证结果为准。
+<!-- PROGRESS:END -->
 
 <a id="specs"></a>
 
@@ -133,7 +140,7 @@
 
 申请免费。两位评审独立打分，痛点与替代方案 30 分，硬件必要性 25 分，七天实验 25 分，复测材料 20 分。达到 70 分进入讨论。同分优先覆盖新场景与接口。
 
-入选后付费购买并保留样机，价格待定。正式版推出后计划另赠一台，以正式条款为准。目标在 2027 年第一季度发货。收货第 2 天回访首启，第 7 天完成复测，第 21 天分享成果或失败记录。
+入选后付费购买并保留样机，价格待定。正式版推出后计划另赠一台，以正式条款为准。样机通过验证后，目标于 2027 年第一季度寄出。收货第 2 天回访首启，第 7 天完成复测，第 21 天分享成果或失败记录。
 
 </details>
 
@@ -183,5 +190,5 @@
 ---
 
 <div align="center">
-<sub>rePhone 2027 · Interspecies Communicator · 概念稿 · 开发中</sub>
+<sub>rePhone 2027 · Interspecies Communicator</sub>
 </div>

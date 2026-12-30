@@ -2,13 +2,13 @@
 
 # 📱 rePhone 2027
 
-**Interspecies Communicator — a phone for your Agent**
+**Interspecies Communicator**
 
-**Redefine the next phone, for every species, everywhere.**
+**Redefine the next phone with your agent, for every species, to everywhere.**
 
 <img src="./assets/body-2027.jpg" alt="rePhone 2027 concept reference — transparent shell, lime-yellow keys, screen + keyboard, swappable rear module" width="900">
 
-[![Stage: Concept · Early Access](https://img.shields.io/badge/Stage-Concept%20%C2%B7%20Early%20Access-B08A2E.svg)](#roadmap)
+[![Project progress](https://img.shields.io/badge/2027-Project%20progress-226052.svg)](#roadmap)
 [![Platform: RK3576 · 6 TOPS NPU](https://img.shields.io/badge/Platform-RK3576%20%C2%B7%206%20TOPS%20NPU-205791.svg)](#specs)
 [![OS: Linux + DSH Runtime](https://img.shields.io/badge/OS-Linux%20%2B%20DSH%20Runtime-0E7490.svg)](#specs)
 [![Keyboard · 54 keys](https://img.shields.io/badge/Keyboard-54%20keys-6B4A9C.svg)](#specs)
@@ -24,13 +24,16 @@
 
 ---
 
-> **Concept · In development**　Hardware specifications and backpack dimensions are design targets.
+<!-- STATUS:BEGIN -->
+> **[Project progress](#roadmap) · Hardware design**　30 Dec 2026
+> Next, we’ll check the fit of the 54-key keyboard and both USB-C ports in a 3D-printed shell.
+<!-- STATUS:END -->
 
 ## 📑 Contents
 
 - [📖 Introduction](#intro)
 - [🧭 The Four Pillars](#pillars)
-- [🗺️ Roadmap & Status](#roadmap)
+- [🗺️ Project progress](#roadmap)
 - [⚙️ Specifications](#specs)
 - [🎒 Swappable Backpack](#backpacks)
 - [🌟 Community Showcase](#community)
@@ -66,15 +69,19 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 
 <a id="roadmap"></a>
 
-## 🗺️ Roadmap & Status
+## 🗺️ Project progress
 
-| Stage | Status | Next step |
-| :--- | :---: | :--- |
-| Backpack concepts | ✅ Available | [Explore eight designs](https://256ericpan.github.io/rephone2027/#backpacks) |
-| Handheld and custom modules | 🔄 In design | Test grip, interfaces, power and heat |
-| Early Access | 📅 January 2027 | [Application plan](#early-access) |
-| Prototype shipments | 🎯 Q1 2027 | Subject to build readiness |
-| Hardware, firmware and SDK | ⏳ Pending | Confirm licenses before each release |
+<!-- PROGRESS:BEGIN -->
+| 2027 target | Milestone |
+| --- | --- |
+| Jan 4 | Engineering kickoff |
+| Mar | 200-unit EVT |
+| Apr | DVT before tooling |
+| May–Jun | Pilot production |
+| Jun–Jul | Mass production |
+
+[Early Access](#early-access) · [Build updates](https://www.seeedstudio.com/blog/tag/rephone/) · Shipment depends on validation.
+<!-- PROGRESS:END -->
 
 <a id="specs"></a>
 
@@ -132,7 +139,7 @@ Applications are planned for **January 1–31, 2027**, closing at **23:59 UTC+8*
 
 Applications are free. Two reviewers score the problem and alternatives (30), need for hardware (25), seven-day test (25) and replication materials (20). Scores of 70 or more enter discussion. Ties favor new use cases or interfaces.
 
-Selected builders would buy and keep the prototype at a price to be announced and receive an additional production unit once released, subject to final terms. Q1 2027 is the shipping target. The plan includes a day-two check-in, a reproducible result by day seven and a write-up by day 21.
+Selected builders would buy and keep the prototype at a price to be announced and receive an additional production unit once released, subject to final terms. We aim to ship prototypes in Q1 2027 after validation. The plan includes a day-two check-in, a reproducible result by day seven and a write-up by day 21.
 
 </details>
 
@@ -182,5 +189,5 @@ No project-wide license has been selected. Hardware, software, documentation, da
 ---
 
 <div align="center">
-<sub>rePhone 2027 · Interspecies Communicator · Concept · In development</sub>
+<sub>rePhone 2027 · Interspecies Communicator</sub>
 </div>
