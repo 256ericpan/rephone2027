@@ -15,15 +15,11 @@
 [![Keyboard · 54 keys](https://img.shields.io/badge/Keyboard-54%20keys-6B4A9C.svg)](#specs)
 [![Backpack · 8 concepts](https://img.shields.io/badge/Backpack-8%20concepts-A14C23.svg)](#backpacks)
 
-**第一波 · 开发者社区 — 开源计划 · 掌上 Linux · 可替换的背包 · Agent Native**
-
-🌐 [项目主页](https://256ericpan.github.io/rephone2027/) · 🎒 [探索背包](https://256ericpan.github.io/rephone2027/#backpacks) · 📝 [Early Access 实验卡](https://256ericpan.github.io/rephone2027/#application) · 🗺️ [路线图](#roadmap) · 💬 [Issues](https://github.com/256ericpan/rephone2027/issues)
-
 <!-- COMMUNITY:BEGIN -->
-**[Blog](https://www.seeedstudio.com/blog/tag/rephone/)　·　[Discord](https://discord.com/channels/862602258452578314/1270911185683877888)**
+[Blog](https://www.seeedstudio.com/blog/tag/rephone/) · [Discord](https://discord.com/channels/862602258452578314/1587641169964302366) · [GitHub](https://github.com/256ericpan/rephone2027) · **[申请 Early Access](https://rephone-interspecies.seeedstudio-2069.chatgpt.site/?apply=1&utm_source=github#apply)**
 <!-- COMMUNITY:END -->
 
-[English](README.md) · [简体中文](README_zh.md)
+[项目主页](https://256ericpan.github.io/rephone2027/) · [English](README.md) · [简体中文](README_zh.md)
 
 </div>
 
@@ -31,7 +27,7 @@
 
 <!-- STATUS:BEGIN -->
 > **[项目进度](#roadmap) · 硬件设计中**　2026年12月30日
-> 下一步用 3D 打印外壳试装 54 键键盘，检查两个 USB-C 接口的开孔与插拔空间。
+> 低功耗管理采用 RK3576 片上 PMU。下一步用 3D 打印外壳试装键盘，核对双 USB-C 开孔。
 <!-- STATUS:END -->
 
 ## 📑 目录
@@ -85,7 +81,7 @@
 | 5–6 月 | 小批试产 |
 | 6–7 月 | 量产 |
 
-[样机申请](#early-access) · [Seeed 博客](https://www.seeedstudio.com/blog/tag/rephone/) · [Discord 讨论区](https://discord.com/channels/862602258452578314/1270911185683877888) · 实际交付时间以验证结果为准。
+样机通过验证后，计划于第一季度寄出。
 <!-- PROGRESS:END -->
 
 <a id="specs"></a>
@@ -94,7 +90,7 @@
 
 | R4 设计目标 | 配置 |
 | --- | --- |
-| 计算 | RK3576 · 4 × Cortex-A72 最高 2.2 GHz + 4 × Cortex-A53 最高 2.0 GHz · Mali-G52 MC3 · NPU 最高 6 TOPS INT8 |
+| 计算 | RK3576 · 4 × Cortex-A72 最高 2.2 GHz + 4 × Cortex-A53 最高 2.0 GHz · Mali-G52 MC3 · NPU 最高 6 TOPS INT8 · 片上 PMU 管理低功耗 |
 | 存储 | 8 GB LPDDR5 + 64 GB eMMC，最低选配 4 + 32 GB，microSD / SIM 组合卡槽 |
 | 屏幕与输入 | 4.0 英寸 AMOLED · 1080 × 1240 · 800 nits · 54 键全键盘，计划提供可选的 Omarchy 风格键位预设。另有 Agent 键、电源键、自定义开关和侧滑触摸条 |
 | 音视频 | 2 × IMX219，单摄 800 万像素、1080p30 · 双麦 · 1 W 扬声器 |
@@ -108,6 +104,10 @@
 <a id="backpacks"></a>
 
 ## 🎒 可替换的背包
+
+<!-- VOTE:BEGIN -->
+[为你想要的背包投票，或提交新建议](https://rephone-interspecies.seeedstudio-2069.chatgpt.site/?vote=1&utm_source=github#vote) · 主页需访问密码
+<!-- VOTE:END -->
 
 一块可拆卸的 **L 形背盖** 从机背延伸到顶部。镜头需要视野，麦克风需要声道，天线需要净空。每款背包都会围绕自己的任务重新设计内部模组。
 
@@ -137,7 +137,7 @@
 
 ## 📝 Early Access
 
-计划 **2027 年 1 月 1 日开放，1 月 31 日 23:59（北京时间）截止**。[实验卡](https://256ericpan.github.io/rephone2027/#application) 仅保存本地草稿。正式报名入口和条款待公布。
+计划 **2027 年 1 月 1 日开放，1 月 31 日 23:59（北京时间）截止**。[实验卡](https://256ericpan.github.io/rephone2027/#application) 仅保存本地草稿。进入申请表需主页访问密码。
 
 <details>
 <summary>评审、样机与首周计划</summary>
