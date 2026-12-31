@@ -38,12 +38,12 @@
   .status .container{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:8px}
   .status .dot{inline-size:7px;block-size:7px;border-radius:50%;background:var(--lime);flex:none}
   .status b{color:var(--lime)}
-  .follow{margin-left:auto;display:flex;gap:8px}
-  .follow a{display:inline-flex;align-items:center;justify-content:center;background:var(--lime);color:var(--ink);text-decoration:none;font-weight:750;letter-spacing:0;font-size:.9rem;padding:7px 15px;border-radius:30px;min-height:38px}
-  .follow a+a{background:#5157ca;color:white}
+  .follow{margin-left:auto;display:flex;gap:clamp(14px,2vw,24px);align-items:center;font-size:.9rem}
+  .follow a{display:inline-flex;align-items:center;color:#edf5f4;min-height:40px;white-space:nowrap;text-decoration:none}
+  .follow a:last-child{color:var(--lime);font-weight:700}
   .follow a:hover,.follow a:focus-visible{text-decoration:underline;text-underline-offset:4px}
-  @media(max-width:640px){.status .follow{width:100%;margin-top:3px}.follow a{flex:1;min-height:42px;padding:5px}}
-
+  @media(max-width:680px){.status .follow{width:100%;justify-content:space-between;gap:4px;font-size:.875rem}.status .container{padding-bottom:0}}
+  @media(max-width:360px){.status .container{inline-size:calc(100% - 1.35rem)}.status .follow{font-size:.84rem}}
   /* header */
   .site-header{position:sticky;inset-block-start:0;z-index:40;background:rgba(245,247,241,.92);backdrop-filter:blur(14px);border-block-end:1px solid var(--line)}
   .nav{display:flex;align-items:center;gap:1rem;padding-block:12px;flex-wrap:wrap}
@@ -326,7 +326,7 @@
     <a href="#roadmap"><b>硬件设计中</b> · 项目进度 2026年12月30日</a>
 <!-- STATUS:END -->
     <!-- COMMUNITY:BEGIN -->
-    <div class="follow"><a href="https://www.seeedstudio.com/blog/tag/rephone/" target="_blank" rel="noopener noreferrer">Blog · 博客</a><a href="https://discord.com/channels/862602258452578314/1270911185683877888" target="_blank" rel="noopener noreferrer">Discord · 讨论</a></div>
+    <div class="follow"><a href="https://www.seeedstudio.com/blog/tag/rephone/" target="_blank" rel="noopener noreferrer">Blog</a><a href="https://discord.com/channels/862602258452578314/1587641169964302366" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://rephone-interspecies.seeedstudio-2069.chatgpt.site/?apply=1&amp;utm_source=github#apply" target="_blank" rel="noopener noreferrer">申请 Early Access</a></div>
 <!-- COMMUNITY:END -->
   </div>
 </div>
@@ -349,8 +349,7 @@
         <li><a href="#application">实验卡</a></li>
       </ul>
       <div class="nav-actions">
-        <a class="btn small ghost" href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="btn small primary" href="#application">填写实验卡</a>
+        <a class="btn small ghost" href="#application">实验卡草稿</a>
       </div>
     </nav>
   </div>
@@ -366,10 +365,10 @@
       <p class="lede">你带着手机走，它留在工作台、温室或灯下，记录那些你没能亲眼看到的瞬间。</p>
       <p class="hero-note">掌上 Linux，实体全键盘，为不同现场换上专用背包。</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#application">填写实验卡 · Early Access</a>
+        <a class="btn primary" href="#application">写一张实验卡</a>
         <a class="btn" href="#backpacks">看看八款背包 ↓</a>
       </div>
-      <p class="fineprint">2027 年 1 月 1–31 日免费申请。入选后付费购买样机，价格待定。目标在第一季度寄出。</p>
+      <p class="fineprint">2027 年 1 月 1–31 日免费申请，预览期需访问密码。入选后付费购买样机，价格待定。</p>
       <div class="stats" aria-label="主机设计目标">
         <div class="stat"><b>4.0″ AMOLED</b><span>1080 × 1240</span></div>
         <div class="stat"><b>RK3576</b><span>8 核 · 最高 6 TOPS INT8</span></div>
@@ -431,6 +430,9 @@
         <p class="kicker">02 · SWAPPABLE BACKPACK</p>
         <h2 id="packs-title">换一个背包，去另一个现场。</h2>
         <p class="lead">镜头需要视野，麦克风需要独立声道，天线需要净空。选择一种任务，看看它怎样改变背包的形状。</p>
+<!-- VOTE:BEGIN -->
+        <p class="tblnote"><a href="https://rephone-interspecies.seeedstudio-2069.chatgpt.site/?vote=1&amp;utm_source=github#vote" target="_blank" rel="noopener noreferrer">为你想要的背包投票，或提交新建议 ↗</a> · 主页需访问密码</p>
+<!-- VOTE:END -->
       </div>
       <noscript>下方列出全部设计。填写实验卡需要开启 JavaScript。</noscript>
 <!-- AUTO:BEGIN -->
@@ -615,7 +617,7 @@
       <div class="section-head">
         <p class="kicker">03 · FROM APPLICATION TO SHIPPING</p>
         <h2 id="journey-title">从申请到第一份作品</h2>
-        <p class="lead">正式报名入口与条款待公布。现在可以先写一张实验卡，想想收到样机后的第一周要做什么。</p>
+        <p class="lead">在主站提交 Early Access 申请，预览期需访问密码。这里的实验卡只保存草稿。</p>
       </div>
       <div class="journey">
         <article class="stage">
@@ -665,7 +667,7 @@
         <h2 id="specs-title">主机规格</h2><p class="lead">R4 设计目标 · 性能与量产配置待样机验证。</p>
       </div>
       <div class="tablewrap"><table class="spec"><thead><tr><th>项目</th><th>设计目标</th></tr></thead><tbody>
-        <tr><td>平台</td><td>Linux · DSH Runtime。RK3576，4 × A72 最高 2.2 GHz + 4 × A53 最高 2.0 GHz，Mali-G52 MC3，NPU 最高 6 TOPS INT8。</td></tr>
+        <tr><td>平台</td><td>Linux · DSH Runtime。RK3576，4 × A72 最高 2.2 GHz + 4 × A53 最高 2.0 GHz，Mali-G52 MC3，NPU 最高 6 TOPS INT8。低功耗状态由片上 PMU 管理。</td></tr>
         <tr><td>存储</td><td>8 GB LPDDR5 + 64 GB eMMC，最低选配 4 + 32 GB。microSD / SIM 组合卡槽，并用方式待核。</td></tr>
         <tr><td>屏幕</td><td>4.0 英寸 AMOLED，1080 × 1240，800 nits，五点触控目标。</td></tr>
         <tr><td>输入</td><td>54 键全键盘、电源键、Agent 键、自定义开关和侧滑触摸条。计划提供可选的 Omarchy 风格键位预设。</td></tr>
@@ -684,7 +686,7 @@
       <div class="section-head">
         <p class="kicker">05 · PROJECT PROGRESS　/　<time datetime="2026-12-30">2026年12月30日</time></p>
         <h2 id="roadmap-title">硬件设计中</h2>
-        <p class="lead">下一步用 3D 打印外壳试装 54 键键盘，检查两个 USB-C 接口的开孔与插拔空间。</p>
+        <p class="lead">低功耗管理采用 RK3576 片上 PMU。下一步用 3D 打印外壳试装键盘，核对双 USB-C 开孔。</p>
       </div>
       <h3>2027 年目标</h3>
       <ol class="goals">
@@ -694,7 +696,7 @@
         <li><b>5–6 月</b>小批试产</li>
         <li><b>6–7 月</b>量产</li>
       </ol>
-      <p class="tblnote"><a href="#application">Early Access 实验卡</a> · <a href="https://www.seeedstudio.com/blog/tag/rephone/" target="_blank" rel="noopener noreferrer">Seeed 博客</a> · <a href="https://discord.com/channels/862602258452578314/1270911185683877888" target="_blank" rel="noopener noreferrer">Discord 讨论区</a> · 样机目标为第一季度寄出，实际交付以验证结果为准。</p>
+      <p class="tblnote">样机通过验证后，计划于第一季度寄出。</p>
 <!-- PROGRESS:END -->
     </div>
   </section>
@@ -732,7 +734,7 @@
           <details class="faq2"><summary>跨物种通信器能翻译动物语言吗？</summary><div class="faq-body">目前的重点是留下可复核的现场照片和声音。动物语言翻译仍是探索方向。</div></details>
           <details class="faq2"><summary>背包内部如何设计？</summary><div class="faq-body">每款都将重新设计电路、连接和外壳。现有设备只用于参考外形与参数。主机背部没有麦克风，四麦阵列仅在选配的 ARRAY 内。</div></details>
           <details class="faq2"><summary>现在可以购买吗？</summary><div class="faq-body">计划于 2027 年 1 月开放 Early Access 申请，目标第一季度按样机就绪情况发货。价格与正式条款待公布。</div></details>
-          <details class="faq2"><summary>实验卡保存在哪里？</summary><div class="faq-body">草稿只保存在当前浏览器，清除站点数据后无法恢复。可以下载留存。正式报名另行开放。</div></details>
+          <details class="faq2"><summary>实验卡保存在哪里？</summary><div class="faq-body">草稿只保存在当前浏览器，清除站点数据后无法恢复。可以下载留存。请在主站提交申请。</div></details>
         </div>
       </div>
     </div>
@@ -876,7 +878,7 @@
           <li><b>现在可以查看</b>　网页源码、八款背包草图、参数对照表和实验卡。</li>
           <li><b>正在设计</b>　主机、背盖、内部定制模组与连接接口。</li>
           <li><b>计划分批发布</b>　应用示例、设备适配、系统镜像和机械源文件。</li>
-          <li><b>正式报名</b>　以正式入口与条款为准。本地实验卡不会提交申请。</li>
+          <li><b>正式报名</b>　请从页首的 Early Access 入口进入主站。实验卡只保存在本地。</li>
         </ul>
         <div class="gh-card">
           <h3>源码与后续更新</h3>
@@ -902,7 +904,6 @@
       <a href="#backpacks">背包设计</a>
       <a href="#journey">申请 → 发货</a>
       <a href="#application">实验卡</a>
-      <a href="https://github.com/256ericpan/rephone2027" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </footer>
