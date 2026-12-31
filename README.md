@@ -25,7 +25,7 @@
 ---
 
 <!-- STATUS:BEGIN -->
-> **[Project progress](#roadmap) · Hardware design**　30 Dec 2026
+> **[Project progress](#roadmap) · Hardware design**　31 Dec 2026
 > The RK3576’s on-chip PMU manages low-power states. Next up is a 3D-printed fit check for the keyboard and both USB-C ports.
 <!-- STATUS:END -->
 
@@ -75,12 +75,12 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 | 2027 target | Milestone |
 | --- | --- |
 | Jan 4 | Engineering kickoff |
-| Mar | 200-unit EVT |
-| Apr | DVT before tooling |
-| May–Jun | Pilot production |
-| Jun–Jul | Mass production |
+| Mar 5 | 200-unit EVT |
+| Apr 12 | Design validation (DVT) |
+| Jun 7 | Pilot run complete |
+| Jul 1 | Mass production complete |
 
-Prototype shipments are targeted for Q1, subject to validation.
+**Early Access** · We unveil rePhone and open applications on Jan 1. Apply by Jan 31 at 23:59 (UTC+8). We aim to ship prototypes in Q1 after validation.
 <!-- PROGRESS:END -->
 
 <a id="specs"></a>
