@@ -72,15 +72,17 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 ## 🗺️ Project progress
 
 <!-- PROGRESS:BEGIN -->
-| 2027 target | Milestone |
-| --- | --- |
-| Jan 4 | Engineering kickoff |
-| **After CES** | **Reveal & Early Access** |
-| Mar 5 | 200-unit EVT |
-| Apr 12 | Design validation (DVT) |
-| Jun 7 | Pilot run complete |
-| **Jun 16** | **Mass production starts · First-batch preorders open** |
-| Jul 1 | First batch complete |
+| Year | Date | Milestone |
+| --- | --- | --- |
+| 2026 | Aug 19 | Product planning began |
+|  | Nov 22 | Research began |
+| 2027 targets | Jan 4 | Engineering kickoff |
+|  | **After CES** | **Reveal & Early Access** |
+|  | Mar 5 | 200-unit EVT |
+|  | Apr 12 | Design validation (DVT) |
+|  | Jun 7 | Pilot run complete |
+|  | **Jun 16** | **Mass production starts · First-batch preorders open** |
+|  | Jul 1 | First batch complete |
 
 **Early Access** · Apply by Jan 31 at 23:59 (UTC+8). We aim to ship prototypes in Q1 after validation.
 <!-- PROGRESS:END -->
