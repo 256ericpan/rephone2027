@@ -118,12 +118,13 @@
   .journey-note{font-size:12px;color:var(--muted);margin-block-start:.9rem}
 
   #roadmap .section-head{margin-bottom:1.5rem}
-  #roadmap .goals{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;padding:0;gap:1rem;margin:0 0 1rem}
+  #roadmap .goals{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;padding:0;gap:1rem;margin:0 0 1rem}
   #roadmap .goals li{border-top:2px solid var(--line);padding:1rem 0;color:var(--teal);font-size:1rem}
-  #roadmap .goals b{display:block;font-size:1.3rem;margin-bottom:.3rem}
+  #roadmap .goals b{display:block;font-size:1.13rem;margin-bottom:.3rem;white-space:nowrap}
+  #roadmap .goals .launch{border-top-color:var(--teal);color:var(--ink);font-weight:700}
   #roadmap .tblnote{font-size:.9rem}
   .status .container>a{color:white;text-decoration:underline;text-underline-offset:3px;font-size:.875rem}
-  @media(max-width:820px){
+  @media(max-width:1000px){
     #roadmap .goals{display:block}
     #roadmap .goals li{display:grid;grid-template-columns:38% auto;align-items:center;padding:.6rem 0}
     #roadmap .goals b{margin:0;font-size:1.05rem}
@@ -368,7 +369,7 @@
         <a class="btn primary" href="#application">写一张实验卡</a>
         <a class="btn" href="#backpacks">看看八款背包 ↓</a>
       </div>
-      <p class="fineprint">2027 年 1 月 1–31 日免费申请，预览期需访问密码。入选后付费购买样机，价格待定。</p>
+      <p class="fineprint">CES 2027 后开放免费申请，1 月 31 日截止，预览期需访问密码。入选后付费购买样机，价格待定。</p>
       <div class="stats" aria-label="主机设计目标">
         <div class="stat"><b>4.0″ AMOLED</b><span>1080 × 1240</span></div>
         <div class="stat"><b>RK3576</b><span>8 核 · 最高 6 TOPS INT8</span></div>
@@ -621,7 +622,7 @@
       </div>
       <div class="journey">
         <article class="stage">
-          <div class="idrow"><span class="sid">S1</span><span class="date">1/1 – 1/31</span></div>
+          <div class="idrow"><span class="sid">S1</span><span class="date">CES 后 – 1/31</span></div>
           <h3>发现 · 申请</h3>
           <p>选一个现场，写出任务和七天内可复测的实验。申请计划于北京时间 1 月 31 日 23:59 截止。</p>
           <span class="take">带走 ▸ 本地实验卡草稿</span>
@@ -691,12 +692,14 @@
       <h3>2027 年目标</h3>
       <ol class="goals">
         <li><b>1 月 4 日</b>研发启动</li>
+        <li class="launch"><b>CES 后</b>发布 · Early Access</li>
         <li><b>3 月 5 日</b>工程验证 · 200 台</li>
         <li><b>4 月 12 日</b>设计验证 · DVT</li>
         <li><b>6 月 7 日</b>试产完成</li>
-        <li><b>7 月 1 日</b>量产完成</li>
+        <li class="launch"><b>6 月 16 日</b>正式发售 · 首批预订</li>
+        <li><b>7 月 1 日</b>首批量产完成</li>
       </ol>
-      <p class="tblnote"><strong>Early Access</strong> · 1 月 1 日发布 rePhone 并开放申请，1 月 31 日 23:59（北京时间）截止。样机通过验证后，计划于第一季度寄出。</p>
+      <p class="tblnote"><strong>Early Access</strong> · 1 月 31 日 23:59（北京时间）截止申请。样机通过验证后，计划于第一季度寄出。 首批预订随量产启动，发货日期另行公布。</p>
 <!-- PROGRESS:END -->
     </div>
   </section>
@@ -733,7 +736,7 @@
           <details class="faq2" open><summary>rePhone 是什么？</summary><div class="faq-body">一台为常驻 Agent 设计的口袋 Linux 终端。你可以把它留在工作台或观察点，回来后直接翻看现场记录。</div></details>
           <details class="faq2"><summary>跨物种通信器能翻译动物语言吗？</summary><div class="faq-body">目前的重点是留下可复核的现场照片和声音。动物语言翻译仍是探索方向。</div></details>
           <details class="faq2"><summary>背包内部如何设计？</summary><div class="faq-body">每款都将重新设计电路、连接和外壳。现有设备只用于参考外形与参数。主机背部没有麦克风，四麦阵列仅在选配的 ARRAY 内。</div></details>
-          <details class="faq2"><summary>现在可以购买吗？</summary><div class="faq-body">计划于 2027 年 1 月开放 Early Access 申请，目标第一季度按样机就绪情况发货。价格与正式条款待公布。</div></details>
+          <details class="faq2"><summary>现在可以购买吗？</summary><div class="faq-body">CES 2027 后开放 Early Access 申请。计划于 6 月 16 日量产启动时开放首批预订。价格和发货日期另行公布。</div></details>
           <details class="faq2"><summary>实验卡保存在哪里？</summary><div class="faq-body">草稿只保存在当前浏览器，清除站点数据后无法恢复。可以下载留存。请在主站提交申请。</div></details>
         </div>
       </div>
