@@ -75,12 +75,14 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 | 2027 target | Milestone |
 | --- | --- |
 | Jan 4 | Engineering kickoff |
+| **After CES** | **Reveal & Early Access** |
 | Mar 5 | 200-unit EVT |
 | Apr 12 | Design validation (DVT) |
 | Jun 7 | Pilot run complete |
-| Jul 1 | Mass production complete |
+| **Jun 16** | **Mass production starts · First-batch preorders open** |
+| Jul 1 | First batch complete |
 
-**Early Access** · We unveil rePhone and open applications on Jan 1. Apply by Jan 31 at 23:59 (UTC+8). We aim to ship prototypes in Q1 after validation.
+**Early Access** · Apply by Jan 31 at 23:59 (UTC+8). We aim to ship prototypes in Q1 after validation.
 <!-- PROGRESS:END -->
 
 <a id="specs"></a>
@@ -136,7 +138,7 @@ Three picks. Two screws in the tray. Align the arm’s position signal with vide
 
 ## 📝 Early Access
 
-Applications are planned for **January 1–31, 2027**, closing at **23:59 UTC+8**. The [experiment card](https://256ericpan.github.io/rephone2027/#application) saves a local draft only. The application form requires the preview password.
+Applications open **after CES 2027** and close **January 31 at 23:59 (UTC+8)**. The [experiment card](https://256ericpan.github.io/rephone2027/#application) saves a local draft only. The application form requires the preview password.
 
 <details>
 <summary>Selection, hardware and first-week milestones</summary>
