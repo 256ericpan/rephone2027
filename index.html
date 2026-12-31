@@ -118,6 +118,9 @@
   .journey-note{font-size:12px;color:var(--muted);margin-block-start:.9rem}
 
   #roadmap .section-head{margin-bottom:1.5rem}
+  #roadmap .origins{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 3rem;margin-bottom:1.2rem;padding-bottom:1.2rem;border-bottom:1px solid var(--line)}
+  #roadmap .origins time{font-weight:700;color:var(--teal);margin-right:.5rem}
+  @media(max-width:720px){#roadmap .origins{display:grid}#roadmap .origins time{display:inline-block;min-width:6.25rem}}
   #roadmap .goals{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));list-style:none;padding:0;gap:1rem;margin:0 0 1rem}
   #roadmap .goals li{border-top:2px solid var(--line);padding:1rem 0;color:var(--teal);font-size:1rem}
   #roadmap .goals b{display:block;font-size:1.13rem;margin-bottom:.3rem;white-space:nowrap}
@@ -688,6 +691,11 @@
         <p class="kicker">05 · PROJECT PROGRESS　/　<time datetime="2026-12-31">2026年12月31日</time></p>
         <h2 id="roadmap-title">硬件设计中</h2>
         <p class="lead">低功耗管理采用 RK3576 片上 PMU。下一步用 3D 打印外壳试装键盘，核对双 USB-C 开孔。</p>
+      </div>
+      <div class="origins">
+        <h3>2026 年</h3>
+        <span><time datetime="2026-08-19">8 月 19 日</time> 产品策划启动</span>
+        <span><time datetime="2026-11-22">11 月 22 日</time> 预研启动</span>
       </div>
       <h3>2027 年目标</h3>
       <ol class="goals">
