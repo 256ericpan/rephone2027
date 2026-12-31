@@ -14,15 +14,11 @@
 [![Keyboard · 54 keys](https://img.shields.io/badge/Keyboard-54%20keys-6B4A9C.svg)](#specs)
 [![Backpack · 8 concepts](https://img.shields.io/badge/Backpack-8%20concepts-A14C23.svg)](#backpacks)
 
-**Developer community · Open Source Roadmap · Pocket Linux · Swappable Backpacks · Agent Native**
-
-🌐 [Landing Page](https://256ericpan.github.io/rephone2027/) · 🎒 [Explore Backpacks](https://256ericpan.github.io/rephone2027/#backpacks) · 📝 [Early Access](https://256ericpan.github.io/rephone2027/#application) · 🗺️ [Roadmap](#roadmap) · 💬 [Issues](https://github.com/256ericpan/rephone2027/issues)
-
 <!-- COMMUNITY:BEGIN -->
-**[Blog](https://www.seeedstudio.com/blog/tag/rephone/)　·　[Discord](https://discord.com/channels/862602258452578314/1270911185683877888)**
+[Blog](https://www.seeedstudio.com/blog/tag/rephone/) · [Discord](https://discord.com/channels/862602258452578314/1587641169964302366) · [GitHub](https://github.com/256ericpan/rephone2027) · **[Apply for Early Access](https://rephone-interspecies.seeedstudio-2069.chatgpt.site/?apply=1&utm_source=github#apply)**
 <!-- COMMUNITY:END -->
 
-[English](README.md) · [简体中文](README_zh.md)
+[Project page](https://256ericpan.github.io/rephone2027/) · [English](README.md) · [简体中文](README_zh.md)
 
 </div>
 
@@ -30,7 +26,7 @@
 
 <!-- STATUS:BEGIN -->
 > **[Project progress](#roadmap) · Hardware design**　30 Dec 2026
-> Next, we’ll check the fit of the 54-key keyboard and both USB-C ports in a 3D-printed shell.
+> The RK3576’s on-chip PMU manages low-power states. Next up is a 3D-printed fit check for the keyboard and both USB-C ports.
 <!-- STATUS:END -->
 
 ## 📑 Contents
@@ -84,7 +80,7 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 | May–Jun | Pilot production |
 | Jun–Jul | Mass production |
 
-[Early Access](#early-access) · [Blog](https://www.seeedstudio.com/blog/tag/rephone/) · [Discord](https://discord.com/channels/862602258452578314/1270911185683877888) · Shipment depends on validation.
+Prototype shipments are targeted for Q1, subject to validation.
 <!-- PROGRESS:END -->
 
 <a id="specs"></a>
@@ -93,7 +89,7 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 
 | R4 design target | Configuration |
 | --- | --- |
-| Compute | RK3576 · 4 × Cortex-A72 up to 2.2 GHz + 4 × Cortex-A53 up to 2.0 GHz · Mali-G52 MC3 · up to 6 TOPS INT8 |
+| Compute | RK3576 · 4 × Cortex-A72 up to 2.2 GHz + 4 × Cortex-A53 up to 2.0 GHz · Mali-G52 MC3 · up to 6 TOPS INT8 · On-chip PMU for low-power states |
 | Memory | 8 GB LPDDR5 + 64 GB eMMC · 4 + 32 GB option · combined microSD/SIM tray |
 | Interface | 4.0″ AMOLED · 1080 × 1240 · 800 nits · 54-key keyboard with an optional Omarchy-style keymap planned, Agent key, power key, configurable switch and side touch strip |
 | Capture | 2 × IMX219 · 8 MP, 1080p30 per camera · 2 mics · 1 W speaker |
@@ -107,6 +103,10 @@ At dusk, Zhiwei points the camera at a white sheet under a lamp. By morning, she
 <a id="backpacks"></a>
 
 ## 🎒 Swappable Backpack
+
+<!-- VOTE:BEGIN -->
+[Vote for the backpack you wanted!](https://rephone-interspecies.seeedstudio-2069.chatgpt.site/?vote=1&utm_source=github#vote) · Suggest a new idea on the password-protected project page.
+<!-- VOTE:END -->
 
 A detachable **L-shaped cover** wraps from the back to the top. A lens needs a clear view. An array needs an acoustic path. An antenna needs space. Each backpack will have electronics and an enclosure designed for its job.
 
@@ -136,7 +136,7 @@ Three picks. Two screws in the tray. Align the arm’s position signal with vide
 
 ## 📝 Early Access
 
-Applications are planned for **January 1–31, 2027**, closing at **23:59 UTC+8**. The [experiment card](https://256ericpan.github.io/rephone2027/#application) saves a local draft only. The official application link and terms are pending.
+Applications are planned for **January 1–31, 2027**, closing at **23:59 UTC+8**. The [experiment card](https://256ericpan.github.io/rephone2027/#application) saves a local draft only. The application form requires the preview password.
 
 <details>
 <summary>Selection, hardware and first-week milestones</summary>
